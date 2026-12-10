@@ -8,15 +8,15 @@ msgstr ""
 "Project-Id-Version: pods\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-20 14:59+0000\n"
-"PO-Revision-Date: 2026-05-16 09:11+0000\n"
-"Last-Translator: Karl <karl.jaago@ra.ee>\n"
+"PO-Revision-Date: 2026-12-11 15:51+0000\n"
+"Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/pods/main/et/>\n"
 "Language: et\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.6.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: data/com.github.marhkb.Pods.desktop.in.in:2
 #: data/com.github.marhkb.Pods.metainfo.xml.in.in:7 src/main.rs:119
@@ -28,9 +28,8 @@ msgstr "Pods"
 
 #: data/com.github.marhkb.Pods.desktop.in.in:3
 #: data/com.github.marhkb.Pods.metainfo.xml.in.in:8
-#, fuzzy
 msgid "Manage your containers"
-msgstr "Sinu Podmani konteinerite haldus"
+msgstr "Halda omi konteinereid"
 
 #: data/com.github.marhkb.Pods.desktop.in.in:8
 msgid "Podman;Docker;Container;Image;Pod;Volume;"
@@ -110,9 +109,8 @@ msgid "Sort direction for containers"
 msgstr "Viga konteineri kustutamisel"
 
 #: data/com.github.marhkb.Pods.gschema.xml.in:106
-#, fuzzy
 msgid "sort attribute for containers"
-msgstr "Luua pode ja konteinereid."
+msgstr "järjestuse atribuut konteinerite jaoks"
 
 #: data/com.github.marhkb.Pods.gschema.xml.in:111
 #, fuzzy
@@ -209,7 +207,7 @@ msgstr ""
 
 #: data/com.github.marhkb.Pods.metainfo.xml.in.in:24
 msgid "Rename containers."
-msgstr "Nimeta ümber konteinereid."
+msgstr "Muuda konteinerite nimesid."
 
 #: data/com.github.marhkb.Pods.metainfo.xml.in.in:34
 msgid "Pods main window"
@@ -236,17 +234,16 @@ msgid "Specify the minimum log level"
 msgstr "Määratle minimaalne logimistase"
 
 #: src/model/container_copy_from_action.rs:105
-#, fuzzy
 msgid "Container has been removed"
-msgstr "Konteiner on kustutatud"
+msgstr "Konteiner on eemaldatud"
 
 #: src/model/container_create_action.rs:153
 msgid "Container Created"
-msgstr ""
+msgstr "Konteiner on loodud"
 
 #: src/model/container_health_status.rs:35
 msgid "Healthy"
-msgstr ""
+msgstr "Heas korras"
 
 #: src/model/container_health_status.rs:36
 msgid "Checking"
@@ -318,10 +315,9 @@ msgstr "Pole teada"
 
 #: src/model/engine_type.rs:31 src/view/scalable_text_view_page.rs:310
 msgid "Docker"
-msgstr ""
+msgstr "Docker"
 
 #: src/model/engine_type.rs:32 src/view/scalable_text_view_page.rs:311
-#, fuzzy
 msgid "Podman"
 msgstr "Podman"
 
@@ -337,7 +333,7 @@ msgstr ""
 #: src/view/image_details_page.rs:372 src/view/scalable_text_view_page.rs:465
 #: src/view/top_page.rs:534 src/view/top_page.rs:539
 msgid "Error"
-msgstr ""
+msgstr "Viga"
 
 #: src/utils.rs:120
 #, fuzzy, rust-format
@@ -542,9 +538,8 @@ msgid "Copy from “{}”"
 msgstr "Loo pod <b>{}</b>"
 
 #: src/view/action_row.rs:366
-#, fuzzy
 msgid "Copy from Container"
-msgstr "Kopeerin faile konteinerisse…"
+msgstr "Kopeeri konteinerist"
 
 #: src/view/action_row.rs:370
 #, fuzzy, rust-format
@@ -552,9 +547,8 @@ msgid "Copy to “{}”"
 msgstr "Loo pod <b>{}</b>"
 
 #: src/view/action_row.rs:371 src/view/container_copy_to_opts_dialog.blp:25
-#, fuzzy
 msgid "Copy to Container"
-msgstr "Kopeerin faile konteinerisse…"
+msgstr "Kopeeri konteinerisse"
 
 #: src/view/action_row.rs:373 src/view/action_row.rs:380
 #: src/view/action_row.rs:394
@@ -612,7 +606,7 @@ msgstr "Pole teada"
 #: src/view/actions_button.blp:12 src/view/actions_sidebar.blp:14
 #: src/view/client_view.blp:83 src/view/client_view.blp:302
 msgid "Actions"
-msgstr ""
+msgstr "Tegevused"
 
 #: src/view/actions_sidebar.blp:21 src/view/actions_sidebar.blp:24
 msgid "Clear Finished Actions"
@@ -629,7 +623,7 @@ msgstr ""
 #: src/view/client_view.blp:35 src/view/client_view.blp:40
 #: src/view/client_view.blp:386
 msgid "Home"
-msgstr ""
+msgstr "Avaleht"
 
 #: src/view/client_view.blp:54 src/view/client_view.blp:57
 #: src/view/client_view.blp:293 src/view/connections_sidebar.blp:14
@@ -646,7 +640,7 @@ msgstr ""
 #: src/view/top_page.blp:14 src/view/top_page.blp:17
 #: src/view/volumes_panel.blp:113 src/view/volumes_panel.blp:116
 msgid "Search"
-msgstr ""
+msgstr "Otsi"
 
 #: src/view/client_view.blp:73
 msgctxt "app name"
@@ -660,7 +654,7 @@ msgstr "Podid"
 #: src/view/pods_panel.blp:15 src/view/search_panel.blp:44
 #: src/view/volume_details_page.blp:155 src/view/volumes_panel.blp:21
 msgid "Containers"
-msgstr ""
+msgstr "Konteinerid"
 
 #: src/view/client_view.blp:111 src/view/containers_count_bar.blp:62
 #: src/view/containers_count_bar.blp:72
@@ -699,7 +693,7 @@ msgstr "Eemaldan pode"
 #: src/view/images_panel.blp:105 src/view/images_panel.blp:151
 #: src/view/images_panel.blp:298 src/view/search_panel.blp:68
 msgid "Images"
-msgstr ""
+msgstr "Tõmmised"
 
 #: src/view/client_view.blp:202
 #, fuzzy
@@ -736,11 +730,11 @@ msgstr "Viga logide salvestamisel"
 
 #: src/view/client_view.blp:313
 msgid "Content"
-msgstr ""
+msgstr "Sisu"
 
 #: src/view/client_view.rs:246
 msgid "Info"
-msgstr ""
+msgstr "Teave"
 
 #: src/view/connection.rs:22
 msgid "There are ongoing actions whose progress will be irretrievably lost"
@@ -749,7 +743,7 @@ msgstr ""
 #: src/view/connection_chooser_page.blp:19
 #: src/view/connection_chooser_page.blp:22
 msgid "Filter"
-msgstr ""
+msgstr "Filtreeri"
 
 #: src/view/connection_chooser_page.blp:46
 #, fuzzy
@@ -897,7 +891,7 @@ msgstr ""
 
 #: src/view/connection_creation_dialog.blp:385
 msgid "Color"
-msgstr ""
+msgstr "Värv"
 
 #: src/view/connection_creation_dialog.blp:386
 msgid "Set the color of this connection"
@@ -997,7 +991,7 @@ msgstr "Uus ühendus"
 #: src/view/pods_panel.blp:357 src/view/pods_panel.blp:360
 #: src/view/volumes_panel.blp:244
 msgid "Delete"
-msgstr ""
+msgstr "Kustuta"
 
 #: src/view/connection_row.blp:101
 #, fuzzy
@@ -1026,9 +1020,8 @@ msgid "Could not switch connection"
 msgstr ""
 
 #: src/view/container.rs:77 src/view/container.rs:120
-#, fuzzy
 msgid "Could not rename container"
-msgstr "Nimeta ümber konteinereid."
+msgstr "Konteineri nime muutmine ei õnnestunud"
 
 #: src/view/container.rs:78
 msgid "Container has been deleted"
@@ -1068,9 +1061,8 @@ msgid "Could not start container"
 msgstr "Viga konteineri käivitamisel"
 
 #: src/view/container.rs:182 src/view/containers_panel.rs:831
-#, fuzzy
 msgid "Could not stop container"
-msgstr "Kopeerin faile konteinerisse…"
+msgstr "Konteineri töö peatamine ei õnnestunud"
 
 #: src/view/container.rs:183 src/view/containers_panel.rs:829
 #, fuzzy
@@ -1101,7 +1093,7 @@ msgstr "Viga konteineri kustutamisel"
 #: src/view/container_card.blp:93 src/view/container_card.blp:96
 #: src/view/container_properties_group.blp:42
 msgid "Rename"
-msgstr ""
+msgstr "Muuda nime"
 
 #: src/view/container_card.blp:141
 msgid "CPU"
@@ -1198,17 +1190,17 @@ msgstr ""
 
 #: src/view/container_commit_opts_dialog.blp:50
 msgid "Author"
-msgstr ""
+msgstr "Autor"
 
 #: src/view/container_commit_opts_dialog.blp:59
 #: src/view/container_commit_opts_dialog.blp:62
 msgid "Fetch Username"
-msgstr ""
+msgstr "Laadi/tuvasta kasutajanimi"
 
 #: src/view/container_commit_opts_dialog.blp:71
 #: src/view/image_history_page.rs:168
 msgid "Comment"
-msgstr ""
+msgstr "Kommentaar"
 
 #: src/view/container_commit_opts_dialog.blp:76
 msgid "Repository"
@@ -1216,11 +1208,11 @@ msgstr ""
 
 #: src/view/container_commit_opts_dialog.blp:81 src/view/images_panel.blp:38
 msgid "Tag"
-msgstr ""
+msgstr "Silt"
 
 #: src/view/container_commit_opts_dialog.blp:85
 msgid "Format"
-msgstr ""
+msgstr "Vorming"
 
 #: src/view/container_commit_opts_dialog.blp:90
 msgid "Pause the container before committing it"
@@ -1246,13 +1238,12 @@ msgid "Add Change"
 msgstr "Muuda"
 
 #: src/view/container_commit_opts_dialog.rs:260
-#, fuzzy
 msgid "Could not fetch user name"
-msgstr "Viga kasutajanime laadimisel/tuvastamisel"
+msgstr "Kasutajanime laadimine/tuvastamine ei õnnestunud"
 
 #: src/view/container_copy_from_action_view.blp:13
 msgid "Written"
-msgstr ""
+msgstr "Kirjutatud"
 
 #: src/view/container_copy_from_action_view.rs:105
 #: src/view/container_copy_from_opts_dialog.blp:16
@@ -1292,14 +1283,12 @@ msgid "Tar Archive"
 msgstr "Tar-arhiiv on loodud"
 
 #: src/view/container_copy_to_action_view.blp:9
-#, fuzzy
 msgid "Creating tar archive"
-msgstr "Loo tar-arhiiv…"
+msgstr "Loon tar-arhiivi"
 
 #: src/view/container_copy_to_action_view.blp:16
-#, fuzzy
 msgid "Unwrapping tar archive"
-msgstr "Loo tar-arhiiv…"
+msgstr "Pakin tar-arhiivi lahti"
 
 #: src/view/container_copy_to_action_view.blp:23
 #, fuzzy
@@ -1343,7 +1332,7 @@ msgstr ""
 
 #: src/view/container_create_opts_dialog.blp:48
 msgid "_Run"
-msgstr ""
+msgstr "_Käivita"
 
 #: src/view/container_create_opts_dialog.blp:76
 #: src/view/container_create_opts_dialog.blp:97
@@ -1352,7 +1341,7 @@ msgstr ""
 #: src/view/pod_create_opts_dialog.blp:66
 #: src/view/pod_create_opts_dialog.blp:87
 msgid "Details"
-msgstr ""
+msgstr "Üksikasjad"
 
 #: src/view/container_create_opts_dialog.blp:81
 #: src/view/container_create_opts_dialog.blp:204
@@ -1408,7 +1397,7 @@ msgstr ""
 #: src/view/container_create_opts_dialog.blp:138
 #: src/view/container_properties_group.rs:111
 msgid "Always"
-msgstr ""
+msgstr "Alati"
 
 #: src/view/container_create_opts_dialog.blp:139
 #: src/view/container_properties_group.rs:113
@@ -1449,7 +1438,7 @@ msgstr "Käsk"
 #: src/view/container_details_page.blp:239 src/view/image_details_page.blp:116
 #: src/view/pod_create_opts_dialog.blp:123 src/view/pod_details_page.blp:247
 msgid "Ports"
-msgstr ""
+msgstr "Pordid"
 
 #: src/view/container_create_opts_dialog.blp:231
 msgid "Environment Variables"
@@ -1606,11 +1595,11 @@ msgstr "Konteineri seisundikontroll"
 
 #: src/view/container_health_check_page.blp:19
 msgid "Configuration"
-msgstr ""
+msgstr "Seadistus"
 
 #: src/view/container_health_check_page.blp:22
 msgid "Status"
-msgstr ""
+msgstr "Olek"
 
 #: src/view/container_health_check_page.blp:50
 msgid "Failing Streak"
@@ -1642,9 +1631,8 @@ msgid "Could not run health check"
 msgstr "Viga seisundikontrolli tegemisel"
 
 #: src/view/container_log_page.blp:13 src/view/scalable_text_view_page.blp:13
-#, fuzzy
 msgid "_Save as File…"
-msgstr "_Salvesta failina"
+msgstr "_Salvesta failina…"
 
 #: src/view/container_log_page.blp:20
 msgid "Show _Timestamps"
@@ -1760,9 +1748,8 @@ msgstr "Omadused"
 
 #: src/view/container_properties_group.blp:26 src/view/pod_details_page.blp:198
 #: src/view/volume_details_page.blp:53
-#, fuzzy
 msgid "Copy name to clipboard"
-msgstr "Kopeeri lõikelauale"
+msgstr "Kopeeri nimi lõikelauale"
 
 #: src/view/container_properties_group.blp:39
 msgid "Rename (F2)"
@@ -1771,7 +1758,7 @@ msgstr "Muuda nime (F2)"
 #: src/view/container_properties_group.blp:55
 #: src/view/image_details_page.blp:58 src/view/pod_details_page.blp:210
 msgid "ID"
-msgstr ""
+msgstr "Tunnus"
 
 #: src/view/container_properties_group.blp:68
 #: src/view/image_details_page.blp:70 src/view/pod_details_page.blp:222
@@ -1790,7 +1777,7 @@ msgstr "Käsk"
 
 #: src/view/container_properties_group.blp:105
 msgid "Size"
-msgstr ""
+msgstr "Suurus"
 
 #: src/view/container_properties_group.blp:114
 msgid "Download Files (Ctrl+D)"
@@ -2103,15 +2090,15 @@ msgstr ""
 
 #: src/view/device_row.blp:77
 msgid "Readable"
-msgstr ""
+msgstr "Loetav"
 
 #: src/view/device_row.blp:81 src/view/mount_row.blp:116
 msgid "Writable"
-msgstr ""
+msgstr "Kirjutatav"
 
 #: src/view/device_row.blp:85
 msgid "mknod"
-msgstr ""
+msgstr "mknod"
 
 #: src/view/image.rs:25
 #, fuzzy
@@ -2143,7 +2130,7 @@ msgstr ""
 
 #: src/view/image_build_opts_dialog.blp:49
 msgid "Image Name"
-msgstr ""
+msgstr "Tõmmise nimi"
 
 #: src/view/image_build_opts_dialog.blp:88
 msgid "Build Context Directory"
@@ -2151,7 +2138,7 @@ msgstr ""
 
 #: src/view/image_build_opts_dialog.blp:93
 msgid "Select…"
-msgstr ""
+msgstr "Vali…"
 
 #: src/view/image_build_opts_dialog.blp:100
 msgid "Containerfile Path Relative to Build Context Directory"
@@ -2191,7 +2178,7 @@ msgstr ""
 
 #: src/view/image_details_page.blp:152 src/view/image_history_page.rs:172
 msgid "Tags"
-msgstr ""
+msgstr "Sildid"
 
 #. Translators: "{}" are placeholders for storage space.
 #: src/view/image_details_page.rs:200
@@ -2277,7 +2264,7 @@ msgstr "Tõukan tõmmist"
 
 #: src/view/image_pull_opts_dialog.blp:39
 msgid "_Pull"
-msgstr ""
+msgstr "_Tõuka"
 
 #: src/view/image_row.blp:25
 #, fuzzy
@@ -2287,7 +2274,7 @@ msgstr "{} valitud tõmmis"
 #: src/view/image_search_response_row.blp:29
 #: src/view/image_search_response_row.blp:32
 msgid "Official"
-msgstr ""
+msgstr "Ametlik"
 
 #: src/view/image_search_response_row.blp:56
 #, fuzzy
@@ -2296,11 +2283,11 @@ msgstr "Käivita"
 
 #: src/view/images_panel.blp:16
 msgid "_Pull…"
-msgstr ""
+msgstr "_Tõmba…"
 
 #: src/view/images_panel.blp:21
 msgid "_Build…"
-msgstr ""
+msgstr "_Kompileeri…"
 
 #: src/view/images_panel.blp:65 src/view/images_panel.blp:68
 msgid "Create Image"
@@ -2347,14 +2334,12 @@ msgid "Pull or build an image to get started"
 msgstr ""
 
 #: src/view/images_panel.blp:333
-#, fuzzy
 msgid "_Pull Image…"
-msgstr "Tõukan tõmmist"
+msgstr "_Tõuka tõmmist…"
 
 #: src/view/images_panel.blp:345
-#, fuzzy
 msgid "_Build Image…"
-msgstr "Kompileerin tõmmist"
+msgstr "_Kompileerin tõmmist…"
 
 #: src/view/images_panel.rs:272
 msgid "1 image, used"
@@ -2422,7 +2407,7 @@ msgstr "Laadin tõmmiseid alla"
 
 #: src/view/info_panel.blp:44 src/view/info_panel.blp:146
 msgid "Version"
-msgstr ""
+msgstr "Versioon"
 
 #: src/view/info_panel.blp:50
 msgid "System"
@@ -2434,16 +2419,16 @@ msgstr ""
 
 #: src/view/info_panel.blp:66
 msgid "Kernel"
-msgstr ""
+msgstr "Kernel"
 
 #: src/view/info_panel.blp:75
 msgid "Architecture"
-msgstr ""
+msgstr "Arhitektuur"
 
 #: src/view/info_panel.blp:84 src/view/pod_create_opts_dialog.blp:96
 #: src/view/pod_create_opts_dialog.rs:139 src/view/pod_details_page.blp:242
 msgid "Hostname"
-msgstr ""
+msgstr "Hostinimi"
 
 #: src/view/info_panel.blp:93
 msgid "CPUs"
@@ -2451,12 +2436,12 @@ msgstr ""
 
 #: src/view/info_panel.blp:108
 msgid "Storage"
-msgstr ""
+msgstr "Andmeruum"
 
 #: src/view/info_panel.blp:115 src/view/info_panel.blp:137
 #: src/view/volume_details_page.blp:124
 msgid "Driver"
-msgstr ""
+msgstr "Draiver"
 
 #: src/view/info_panel.blp:124
 msgid "Root"
@@ -2474,7 +2459,7 @@ msgstr "Podi üksikasjad"
 #: src/view/key_val_row.blp:18 src/view/key_val_row.blp:21
 #: src/view/key_val_row.rs:142
 msgid "Key"
-msgstr ""
+msgstr "Võti"
 
 #: src/view/key_val_row.blp:22
 #, fuzzy
@@ -2484,7 +2469,7 @@ msgstr "Keskkonnamuutujad"
 #: src/view/key_val_row.blp:29 src/view/key_val_row.blp:32
 #: src/view/key_val_row.rs:142 src/view/value_row.rs:100
 msgid "Value"
-msgstr ""
+msgstr "Väärtus"
 
 #: src/view/key_val_row.blp:33
 msgid "Value for the current key"
@@ -2497,7 +2482,7 @@ msgstr "Eemalda"
 
 #: src/view/mount_row.blp:82
 msgid "Type"
-msgstr ""
+msgstr "Tüüp"
 
 #: src/view/mount_row.blp:93
 msgid "Bind"
@@ -2510,7 +2495,7 @@ msgstr ""
 
 #: src/view/mount_row.blp:120
 msgid "SELinux"
-msgstr ""
+msgstr "SELinux"
 
 #: src/view/mount_row.blp:124
 msgid "No Label"
@@ -2518,11 +2503,11 @@ msgstr ""
 
 #: src/view/mount_row.blp:125
 msgid "Shared"
-msgstr ""
+msgstr "Jahatud"
 
 #: src/view/mount_row.blp:126
 msgid "Private"
-msgstr ""
+msgstr "Privaatne"
 
 #: src/view/pod.rs:42 src/view/pods_panel.rs:697
 #, fuzzy
@@ -2580,7 +2565,7 @@ msgstr "Loo pod"
 #: src/view/pod_create_opts_dialog.blp:39
 #: src/view/volume_create_opts_dialog.blp:39
 msgid "_Create"
-msgstr ""
+msgstr "_Loo"
 
 #: src/view/pod_create_opts_dialog.blp:76
 #: src/view/pod_create_opts_dialog.blp:176
@@ -2597,12 +2582,12 @@ msgstr "Podi loomise käsk"
 
 #: src/view/pod_create_opts_dialog.blp:133
 msgid "Devices"
-msgstr ""
+msgstr "Seadmed"
 
 #: src/view/pod_create_opts_dialog.blp:143
 #: src/view/pod_create_opts_dialog.blp:147
 msgid "Hosts"
-msgstr ""
+msgstr "Hostid"
 
 #: src/view/pod_create_opts_dialog.blp:185
 msgid "Disable Infra"
@@ -2614,7 +2599,7 @@ msgstr ""
 
 #: src/view/pod_create_opts_dialog.rs:140
 msgid "IP"
-msgstr ""
+msgstr "IP-aadress"
 
 #: src/view/pod_create_opts_dialog.rs:146
 msgid "Add Host"
@@ -2749,19 +2734,19 @@ msgstr "Portide vastendamine"
 
 #: src/view/port_binding_creation_row.blp:84
 msgid "Protocol"
-msgstr ""
+msgstr "Protokoll"
 
 #: src/view/port_binding_creation_row.blp:88
 msgid "TCP"
-msgstr ""
+msgstr "TCP"
 
 #: src/view/port_binding_creation_row.blp:89
 msgid "UDP"
-msgstr ""
+msgstr "UDP"
 
 #: src/view/port_binding_creation_row.blp:90
 msgid "SCTP"
-msgstr ""
+msgstr "SCTP"
 
 #: src/view/port_binding_creation_row.blp:96
 msgid "IP Address"
@@ -2781,7 +2766,7 @@ msgstr ""
 
 #: src/view/port_binding_row.blp:25
 msgid "Host"
-msgstr ""
+msgstr "Host"
 
 #: src/view/port_binding_row.blp:82 src/view/port_binding_row.blp:85
 msgid "Open in Browser"
@@ -2797,7 +2782,7 @@ msgstr ""
 
 #: src/view/repo_tag_add_dialog.blp:12
 msgid "_Add"
-msgstr ""
+msgstr "_Lisa"
 
 #: src/view/repo_tag_add_dialog.blp:23
 msgid "Repository Tag"
@@ -2814,7 +2799,7 @@ msgstr ""
 
 #: src/view/repo_tag_push_opts_dialog.blp:44
 msgid "_Push"
-msgstr ""
+msgstr "_Tõuka"
 
 #: src/view/repo_tag_push_opts_dialog.blp:51
 msgid "Options"
@@ -2831,7 +2816,7 @@ msgstr ""
 #: src/view/repo_tag_push_opts_dialog.blp:70
 #: src/view/repo_tag_push_opts_dialog.blp:76
 msgid "Login"
-msgstr ""
+msgstr "Logi sisse"
 
 #: src/view/repo_tag_push_opts_dialog.blp:71
 msgid "Some registries require authentication"
@@ -2852,11 +2837,11 @@ msgstr ""
 
 #: src/view/repo_tag_push_opts_dialog.blp:108
 msgid "Username"
-msgstr ""
+msgstr "Kasutajanimi"
 
 #: src/view/repo_tag_push_opts_dialog.blp:114
 msgid "Password"
-msgstr ""
+msgstr "Salasõna"
 
 #: src/view/repo_tag_push_opts_dialog.blp:126
 msgid "Save Credentials"
@@ -3001,7 +2986,7 @@ msgstr ""
 #: src/view/shortcuts.blp:34
 msgctxt "shortcut window"
 msgid "Search"
-msgstr ""
+msgstr "Otsi"
 
 #: src/view/shortcuts.blp:40
 msgctxt "shortcut window"
@@ -3021,12 +3006,12 @@ msgstr ""
 #: src/view/shortcuts.blp:54
 msgctxt "shortcut window"
 msgid "Container"
-msgstr ""
+msgstr "Konteiner"
 
 #: src/view/shortcuts.blp:57
 msgctxt "shortcut window"
 msgid "Rename"
-msgstr ""
+msgstr "Muuda nime"
 
 #: src/view/shortcuts.blp:62
 msgctxt "shortcut window"
@@ -3066,7 +3051,7 @@ msgstr ""
 #: src/view/shortcuts.blp:97
 msgctxt "shortcut window"
 msgid "Terminal"
-msgstr ""
+msgstr "Terminal"
 
 #: src/view/shortcuts.blp:115
 #, fuzzy
@@ -3112,7 +3097,7 @@ msgstr ""
 
 #: src/view/top_page.rs:141
 msgid "PPID"
-msgstr ""
+msgstr "PPID"
 
 #: src/view/top_page.rs:148
 msgid "%CPU"
@@ -3124,7 +3109,7 @@ msgstr ""
 
 #: src/view/top_page.rs:162
 msgid "TTY"
-msgstr ""
+msgstr "TTY"
 
 #: src/view/top_page.rs:169
 #, fuzzy
@@ -3212,7 +3197,7 @@ msgstr ""
 
 #: src/view/volumes_panel.blp:15
 msgid "Age"
-msgstr ""
+msgstr "Vanus"
 
 #: src/view/volumes_panel.blp:53 src/view/volumes_panel.blp:56
 #, fuzzy
@@ -3342,11 +3327,11 @@ msgstr ""
 
 #: src/widget/date_time_row.blp:84
 msgid "AM"
-msgstr ""
+msgstr "el"
 
 #: src/widget/date_time_row.blp:85
 msgid "PM"
-msgstr ""
+msgstr "pl"
 
 #: src/widget/date_time_row.rs:151
 msgid "Invalid date format"
@@ -3367,7 +3352,7 @@ msgstr ""
 #: src/widget/random_name_entry_row.blp:13
 #: src/widget/random_name_entry_row.blp:17
 msgid "Generate Random Name"
-msgstr ""
+msgstr "Tekita juhuslik nimi"
 
 #: src/widget/source_view_search_widget.blp:18
 msgid "Previous Match (Ctrl+Shift+G)"
