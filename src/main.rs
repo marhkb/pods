@@ -13,6 +13,7 @@ mod view;
 mod widget;
 
 use std::ops::ControlFlow;
+use std::path::Path;
 use std::path::PathBuf;
 use std::str::FromStr;
 use std::sync::OnceLock;
@@ -111,7 +112,7 @@ fn main() {
             crate::init();
 
             // Prepare i18n
-            gettextrs::bindtextdomain(config::GETTEXT_PACKAGE, config::LOCALEDIR)
+            gettextrs::bindtextdomain(config::GETTEXT_PACKAGE, localedir())
                 .expect("Unable to bind the text domain");
             gettextrs::textdomain(config::GETTEXT_PACKAGE)
                 .expect("Unable to switch to the text domain");
@@ -119,15 +120,15 @@ fn main() {
             glib::set_application_name(&gettext("Pods"));
 
             gio::resources_register(
-                &gio::Resource::load(config::RESOURCES_FILE)
+                &gio::Resource::load(pkgdatadir().join("resources.gresource"))
                     .expect("Could not load gresource file"),
             );
             gio::resources_register(
-                &gio::Resource::load(config::APPDATA_RESOURCES_FILE)
+                &gio::Resource::load(pkgdatadir().join("appdata-resources.gresource"))
                     .expect("Could not load gresource file"),
             );
             gio::resources_register(
-                &gio::Resource::load(config::UI_RESOURCES_FILE)
+                &gio::Resource::load(pkgdatadir().join("ui-resources.gresource"))
                     .expect("Could not load UI gresource file"),
             );
 
@@ -179,8 +180,60 @@ fn setup_cli(app: Application) -> Application {
     app
 }
 
+/// Directory containing the bundled data files (the GResource bundles).
+///
+/// When running as an AppImage the AppImage is mounted at a random location
+/// exposed through the `APPDIR` environment variable, so the compiled-in
+/// prefix does not point at the bundled files on the user's system. Resolve
+/// the directory relative to the mount point in that case and fall back to
+/// the compiled-in directory otherwise (native installs and Flatpak, where
+/// the prefix is stable).
+fn pkgdatadir() -> PathBuf {
+    let appdir = std::env::var_os("APPDIR").map(PathBuf::from);
+    appimage_share_dir(appdir.as_deref(), "pods")
+        .filter(|dir| dir.join("resources.gresource").is_file())
+        .unwrap_or_else(|| PathBuf::from(config::PKGDATADIR))
+}
+
+/// Directory containing the translations.
+///
+/// See [`pkgdatadir`] for why this is resolved relative to `APPDIR` when
+/// running as an AppImage.
+fn localedir() -> PathBuf {
+    let appdir = std::env::var_os("APPDIR").map(PathBuf::from);
+    appimage_share_dir(appdir.as_deref(), "locale")
+        .unwrap_or_else(|| PathBuf::from(config::LOCALEDIR))
+}
+
+fn appimage_share_dir(appdir: Option<&Path>, component: &str) -> Option<PathBuf> {
+    let dir = appdir?.join("usr").join("share").join(component);
+    dir.is_dir().then_some(dir)
+}
+
 fn init() {
     model::init_gobjects();
     view::init_gobjects();
     widget::init_gobjects();
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn appimage_share_dir_is_none_without_appdir() {
+        assert_eq!(appimage_share_dir(None, "pods"), None);
+    }
+
+    #[test]
+    fn appimage_share_dir_resolves_below_appdir() {
+        let root = std::env::temp_dir().join(format!("pods-appimage-test-{}", std::process::id()));
+        let pods = root.join("usr").join("share").join("pods");
+        std::fs::create_dir_all(&pods).unwrap();
+
+        assert_eq!(appimage_share_dir(Some(&root), "pods"), Some(pods));
+        assert_eq!(appimage_share_dir(Some(&root), "missing"), None);
+
+        std::fs::remove_dir_all(&root).unwrap();
+    }
 }

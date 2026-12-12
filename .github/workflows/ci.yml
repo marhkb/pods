@@ -104,3 +104,32 @@ jobs:
           manifest-path: build-aux/com.github.marhkb.Pods.Devel.json
           run-tests: true
           arch: ${{ matrix.arch }}
+
+  appimage:
+    name: AppImage
+    runs-on: ubuntu-latest
+    container: fedora:44
+    needs: [check-commit-style, typos, rustfmt, blueprintformat, cargo-deny]
+    steps:
+      # actions/checkout needs git in the container image.
+      - name: Install git
+        run: |
+          dnf install -y git
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          dnf install -y \
+            meson ninja-build cargo rustc pkgconf-pkg-config \
+            glib2-devel gtk4-devel libadwaita-devel gtksourceview5-devel vte291-devel \
+            blueprint-compiler desktop-file-utils gettext-devel \
+            librsvg2-devel librsvg2-tools gobject-introspection-devel \
+            file findutils curl squashfs-tools gcc
+      - name: Build AppImage
+        run: build-aux/build-appimage.sh
+      - name: Upload AppImage
+        uses: actions/upload-artifact@v4
+        with:
+          name: pods-appimage
+          path: "*.AppImage"
+          if-no-files-found: error
