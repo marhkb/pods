@@ -5,10 +5,10 @@
       "resolved": "ghcr.io/devcontainers/features/common-utils@sha256:dbf431d6b42d55cde50fa1df75c7f7c3999a90cde6d73f7a7071174b3c3d0cc4",
       "integrity": "sha256:dbf431d6b42d55cde50fa1df75c7f7c3999a90cde6d73f7a7071174b3c3d0cc4"
     },
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {
-      "version": "2.17.0",
-      "resolved": "ghcr.io/devcontainers/features/docker-in-docker@sha256:25b9f05705ffba7dbe503230ac76081419306f8c8bc88e0ce78c4ecd99a0c78c",
-      "integrity": "sha256:25b9f05705ffba7dbe503230ac76081419306f8c8bc88e0ce78c4ecd99a0c78c"
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
+      "version": "1.11.0",
+      "resolved": "ghcr.io/devcontainers/features/docker-outside-of-docker@sha256:7e91ad401969374e320343c36866565260db6a579acec214df46e9682b4b3a52",
+      "integrity": "sha256:7e91ad401969374e320343c36866565260db6a579acec214df46e9682b4b3a52"
     },
     "ghcr.io/stuartleeks/dev-container-features/shell-history:0": {
       "version": "0.0.6",
