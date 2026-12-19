@@ -38,6 +38,8 @@ mod imp {
         pub(super) host_path: OnceCell<String>,
 
         #[template_child]
+        pub(super) toast_overlay: TemplateChild<adw::ToastOverlay>,
+        #[template_child]
         pub(super) host_path_row: TemplateChild<adw::ActionRow>,
         #[template_child]
         pub(super) container_path_row: TemplateChild<adw::EntryRow>,
@@ -155,7 +157,7 @@ impl ContainerCopyToOptsDialog {
 
         utils::show_open_file_dialog(
             request,
-            self,
+            &*self.imp().toast_overlay,
             clone!(
                 #[weak(rename_to = obj)]
                 self,
