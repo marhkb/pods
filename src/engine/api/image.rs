@@ -31,7 +31,10 @@ impl Image {
     pub(crate) async fn inspect(&self) -> anyhow::Result<engine::dto::ImageInspection> {
         match self {
             Self::Docker { docker, id } => docker
-                .inspect_image(id)
+                .inspect_image(
+                    id,
+                    Option::<bollard::query_parameters::InspectImageOptions>::None,
+                )
                 .await
                 .map_err(anyhow::Error::from)
                 .map(Into::into),
@@ -46,8 +49,12 @@ impl Image {
     pub(crate) async fn json(&self) -> anyhow::Result<String> {
         match self {
             Self::Docker { docker, id } => docker
-                .inspect_image(id)
+                .inspect_image(
+                    id,
+                    Option::<bollard::query_parameters::InspectImageOptions>::None,
+                )
                 .await
+                .map(|_| ())
                 .map_err(anyhow::Error::from)
                 .and_then(|response| {
                     serde_json::to_string_pretty(&response).map_err(anyhow::Error::from)

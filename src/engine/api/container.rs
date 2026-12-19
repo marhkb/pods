@@ -257,6 +257,7 @@ impl Container {
             Self::Docker { docker, id } => docker
                 .start_container(id, None)
                 .await
+                .map(|_| ())
                 .map_err(anyhow::Error::from),
             Self::Podman(container) => container.start(None).await.map_err(anyhow::Error::from),
         }
@@ -267,6 +268,7 @@ impl Container {
             Self::Docker { docker, id } => docker
                 .stop_container(id, None)
                 .await
+                .map(|_| ())
                 .map_err(anyhow::Error::from),
             Self::Podman(container) => container
                 .stop(&Default::default())

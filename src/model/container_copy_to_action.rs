@@ -1,15 +1,16 @@
 use std::cell::Cell;
 use std::cell::OnceCell;
-use std::ffi::OsStr;
 use std::path::PathBuf;
 
 use adw::prelude::*;
+use anyhow::Context;
 use futures::future;
 use futures::stream;
 use glib::Properties;
 use glib::clone;
 use glib::subclass::prelude::*;
 use gtk::glib;
+use tar_codec::ArchiveBuilder;
 
 use crate::model;
 use crate::model::prelude::*;
@@ -96,25 +97,29 @@ impl ContainerCopyToAction {
             let directory = self.directory();
 
             async move {
-                let mut ar = tokio_tar::Builder::new(Vec::new());
+                let mut encoder = tar_codec::TarEncoder::new(Vec::new()).builder();
 
                 future::Abortable::new(
                     async move {
-                        let host_path = PathBuf::from(host_path);
-                        let file_name = host_path.file_name();
                         if directory {
-                            ar.append_dir_all(
-                                file_name.unwrap_or_else(|| OsStr::new(".")),
-                                &host_path,
-                            )
-                            .await
+                            encoder
+                                .add_directory_all(&host_path)
+                                .await
+                                .context("Failed to encode directory as tar archive")
                         } else {
-                            match tokio::fs::File::open(&host_path).await {
-                                Ok(mut file) => ar.append_file(file_name.unwrap(), &mut file).await,
-                                Err(e) => Err(e),
+                            match tar_codec::FilePayload::from_path(&host_path).await {
+                                Ok(file) => encoder
+                                    .add_file(
+                                        PathBuf::from(host_path).file_name().unwrap(),
+                                        file,
+                                        tar_codec::EntryMetadata::default(),
+                                    )
+                                    .await
+                                    .context("Failed to encode file as tar archive"),
+                                Err(e) => Err(e.into()),
                             }
                         }
-                        .map(|_| ar)
+                        .map(|_| encoder)
                     },
                     abort_registration,
                 )
@@ -124,22 +129,22 @@ impl ContainerCopyToAction {
         .defer(clone!(
             #[weak(rename_to = obj)]
             self,
-            move |result| if let Ok(result) = result {
-                match result {
-                    Ok(ar) => {
+            move |encoder| if let Ok(encoder) = encoder {
+                match encoder {
+                    Ok(encoder) => {
                         obj.set_ongoing_state(ContainerCopyToActionOngoingState::UnwrapTar);
 
                         let abort_registration = obj.setup_abort_handle();
                         rt::Promise::new(future::Abortable::new(
-                            ar.into_inner(),
+                            encoder.finish_into_inner(),
                             abort_registration,
                         ))
                         .defer(clone!(
                             #[weak]
                             obj,
-                            move |result| if let Ok(result) = result {
-                                match result {
-                                    Ok(buf) => {
+                            move |encoder| if let Ok(encoder) = encoder {
+                                match encoder {
+                                    Ok(encoder) => {
                                         obj.set_ongoing_state(
                                             ContainerCopyToActionOngoingState::CopyBytes,
                                         );
@@ -156,7 +161,10 @@ impl ContainerCopyToAction {
                                             let container_path = obj.container_path();
                                             async move {
                                                 stream::Abortable::new(
-                                                    api.copy_to(container_path, buf),
+                                                    api.copy_to(
+                                                        container_path,
+                                                        encoder.into_inner(),
+                                                    ),
                                                     abort_registration,
                                                 )
                                                 .await

@@ -16,50 +16,52 @@ template $PdsContainerCopyFromOptsDialog: Adw.Dialog {
   title: _("Copy From Container");
   width-request: 360;
 
-  Adw.ToolbarView {
-    [top]
-    Adw.HeaderBar {
-      show-end-title-buttons: false;
-      show-start-title-buttons: false;
+  Adw.ToastOverlay toast_overlay {
+    Adw.ToolbarView {
+      [top]
+      Adw.HeaderBar {
+        show-end-title-buttons: false;
+        show-start-title-buttons: false;
 
-      [start]
-      Button cancel_button {
-        action-name: "win.close";
-        label: _("_Cancel");
-        use-underline: true;
-      }
-
-      [end]
-      Button copy_button {
-        styles [
-          "suggested-action",
-        ]
-
-        action-name: "container-copy-from-opts-dialog.copy";
-        label: _("_Copy");
-        use-underline: true;
-      }
-    }
-
-    Adw.PreferencesPage {
-      Adw.PreferencesGroup {
-        Adw.EntryRow container_path_row {
-          activates-default: true;
-          title: _("Container Path (“/” if empty)");
+        [start]
+        Button cancel_button {
+          action-name: "win.close";
+          label: _("_Cancel");
+          use-underline: true;
         }
 
-        Adw.ActionRow host_path_row {
-          notify::subtitle => $on_host_path_row_changed() swapped;
-          activatable: false;
-          title: _("Host Path");
-          subtitle: _("Select a destination tar archive on the host");
+        [end]
+        Button copy_button {
+          styles [
+            "suggested-action",
+          ]
 
-          [suffix]
-          Button {
-            action-name: "container-copy-from-opts-dialog.select-host-path";
-            label: _("Select _Path…");
-            use-underline: true;
-            valign: center;
+          action-name: "container-copy-from-opts-dialog.copy";
+          label: _("_Copy");
+          use-underline: true;
+        }
+      }
+
+      Adw.PreferencesPage {
+        Adw.PreferencesGroup {
+          Adw.EntryRow container_path_row {
+            activates-default: true;
+            title: _("Container Path (“/” if empty)");
+          }
+
+          Adw.ActionRow host_path_row {
+            notify::subtitle => $on_host_path_row_changed() swapped;
+            activatable: false;
+            title: _("Host Path");
+            subtitle: _("Select a destination tar archive on the host");
+
+            [suffix]
+            Button {
+              action-name: "container-copy-from-opts-dialog.select-host-path";
+              label: _("Select _Path…");
+              use-underline: true;
+              valign: center;
+            }
           }
         }
       }

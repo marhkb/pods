@@ -9,6 +9,7 @@ flatpak build \
   "${manifest_finish_args[@]}" \
   --with-appdir \
   --allow=devel \
+  --socket=session-bus \
   --bind-mount="${XDG_RUNTIME_DIR}"/doc="${XDG_RUNTIME_DIR}"/doc/by-app/"${id}" \
   --bind-mount=/run/flatpak/at-spi-bus="${XDG_RUNTIME_DIR}"/at-spi/bus \
   --bind-mount=/run/host/fonts=/usr/share/fonts \
