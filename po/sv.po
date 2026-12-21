@@ -8,15 +8,16 @@ msgstr ""
 "Project-Id-Version: pods\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-20 14:59+0000\n"
-"PO-Revision-Date: 2026-09-21 14:51+0000\n"
-"Last-Translator: Samuel <pettersson.samuel@proton.me>\n"
+"PO-Revision-Date: 2026-12-21 19:43+0000\n"
+"Last-Translator: Daniel Nylander "
+"<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/pods/main/sv/>\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.10.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: data/com.github.marhkb.Pods.desktop.in.in:2
 #: data/com.github.marhkb.Pods.metainfo.xml.in.in:7 src/main.rs:119
@@ -33,7 +34,7 @@ msgstr "Hantera dina containrar"
 
 #: data/com.github.marhkb.Pods.desktop.in.in:8
 msgid "Podman;Docker;Container;Image;Pod;Volume;"
-msgstr ""
+msgstr "Podman; Docker;Container;Image;Pod;Volym;"
 
 #: data/com.github.marhkb.Pods.gschema.xml.in:6
 #: data/com.github.marhkb.Pods.gschema.xml.in:7
@@ -47,7 +48,7 @@ msgstr "Fönstrets standardhöjd"
 
 #: data/com.github.marhkb.Pods.gschema.xml.in:16
 msgid "Default window maximized behaviour"
-msgstr ""
+msgstr "Förvalt fönster maximerat beteende"
 
 #: data/com.github.marhkb.Pods.gschema.xml.in:21
 msgid "The uuid of the connection that was used the last time"
@@ -150,6 +151,8 @@ msgid ""
 "Pods lets you manage your Podman and Docker containers, pods, images and "
 "volumes, whether they run locally or on a remote machine."
 msgstr ""
+"Poddar låter dig hantera dina Podman och Docker behållare, poddar, bilder "
+"och volymer, oavsett om de kör lokalt eller på en fjärrmaskin."
 
 #: data/com.github.marhkb.Pods.metainfo.xml.in.in:11
 msgid "With Pods you can, among other things:"
@@ -213,7 +216,7 @@ msgstr "Poddar huvudfönster"
 
 #: data/com.github.marhkb.Pods.metainfo.xml.in.in:530
 msgid "Marcus Behrendt"
-msgstr ""
+msgstr "Marcus Behrendt"
 
 #: src/application.rs:196
 msgid "translator-credits"
@@ -394,9 +397,8 @@ msgid "<none>"
 msgstr "<ingen>"
 
 #: src/utils.rs:360
-#, fuzzy
 msgid "Could not open file dialog"
-msgstr "Fel när fildialogen öppnades"
+msgstr "Kunde inte öppna fildialogruta"
 
 #: src/view/action_dialog.blp:98 src/view/connection.rs:26
 #: src/view/connection_creation_dialog.blp:33 src/view/container.rs:95
@@ -457,24 +459,20 @@ msgid "Container Removed"
 msgstr "Container borttagen"
 
 #: src/view/action_dialog.rs:367
-#, fuzzy
 msgid "Container cannot be committed because it has been removed"
-msgstr "Container kan inte bli incheckad eftersom den har blivit borttagen."
+msgstr "Container kan inte användas eftersom den har tagits bort"
 
 #: src/view/action_dialog.rs:381 src/view/action_dialog.rs:397
-#, fuzzy
 msgid "Files cannot be copied anymore because the container has been removed"
-msgstr ""
-"Filer kan inte kopieras längre eftersom containern har blivit borttagen."
+msgstr "Filer kan inte kopieras längre eftersom behållaren har tagits bort"
 
 #: src/view/action_dialog.rs:418
 msgid "Tag Removed"
 msgstr "Tagg borttagen"
 
 #: src/view/action_dialog.rs:418
-#, fuzzy
 msgid "Cannot push removed tag"
-msgstr "Kan inte skicka borttagen tagg."
+msgstr "Kan inte trycka på borttagen tagg"
 
 #: src/view/action_dialog.rs:440
 msgid "Close"
@@ -520,7 +518,7 @@ msgstr "Blev färdig efter {}"
 #: src/view/action_row.rs:360
 #, rust-format
 msgid "Commit “{}”"
-msgstr ""
+msgstr "Tillförsel av {}"
 
 #: src/view/action_row.rs:361 src/view/container_commit_action_view.rs:69
 #: src/view/container_commit_opts_dialog.blp:16
@@ -528,30 +526,28 @@ msgid "Commit Container"
 msgstr "Checka in container"
 
 #: src/view/action_row.rs:365
-#, fuzzy, rust-format
+#, rust-format
 msgid "Copy from “{}”"
-msgstr "Kopiera från <b>{}</b>"
+msgstr "Kopiera från {}"
 
 #: src/view/action_row.rs:366
-#, fuzzy
 msgid "Copy from Container"
-msgstr "Kopiera från container"
+msgstr "Kopiera från behållaren"
 
 #: src/view/action_row.rs:370
-#, fuzzy, rust-format
+#, rust-format
 msgid "Copy to “{}”"
-msgstr "Kopiera till <b>{}</b>"
+msgstr "Kopiera till {}"
 
 #: src/view/action_row.rs:371 src/view/container_copy_to_opts_dialog.blp:25
-#, fuzzy
 msgid "Copy to Container"
-msgstr "Kopiera till container"
+msgstr "Kopiera till behållare"
 
 #: src/view/action_row.rs:373 src/view/action_row.rs:380
 #: src/view/action_row.rs:394
 #, rust-format
 msgid "Create “{}”"
-msgstr ""
+msgstr "Skapa {}"
 
 #: src/view/action_row.rs:378 src/view/containers_prune_action_view.rs:97
 #: src/view/containers_prune_opts_dialog.blp:14
@@ -566,17 +562,17 @@ msgstr "Rensa poddar"
 #: src/view/action_row.rs:384
 #, rust-format
 msgid "Build “{}”"
-msgstr ""
+msgstr "Bygg {}"
 
 #: src/view/action_row.rs:386
 #, rust-format
 msgid "Pull “{}”"
-msgstr ""
+msgstr "Tryck på {}"
 
 #: src/view/action_row.rs:389
 #, rust-format
 msgid "Push “{}”"
-msgstr ""
+msgstr "Tryck på {}"
 
 #: src/view/action_row.rs:391 src/view/images_prune_action_view.rs:97
 #: src/view/images_prune_opts_dialog.blp:14
@@ -584,9 +580,8 @@ msgid "Prune Images"
 msgstr "Rensa images"
 
 #: src/view/action_row.rs:395
-#, fuzzy
 msgid "Create Anonymous Volume"
-msgstr "Skapa anonym"
+msgstr "Skapa anonym volym"
 
 #: src/view/action_row.rs:398 src/view/volumes_prune_action_view.rs:97
 #: src/view/volumes_prune_opts_dialog.blp:14
@@ -612,7 +607,7 @@ msgstr "Inga åtgärder"
 
 #: src/view/actions_sidebar.blp:42
 msgid "Operations like pulling images will appear here"
-msgstr ""
+msgstr "Operationer som att dra bilder visas här"
 
 #: src/view/client_view.blp:35 src/view/client_view.blp:40
 #: src/view/client_view.blp:386
@@ -652,36 +647,30 @@ msgstr "Containrar"
 
 #: src/view/client_view.blp:111 src/view/containers_count_bar.blp:62
 #: src/view/containers_count_bar.blp:72
-#, fuzzy
 msgid "Running Containers"
-msgstr "Rensa containrar"
+msgstr "Löpande behållare"
 
 #: src/view/client_view.blp:122 src/view/containers_count_bar.blp:39
 #: src/view/containers_count_bar.blp:49
-#, fuzzy
 msgid "Not Running Containers"
-msgstr "Rensa containrar"
+msgstr "Inte köra containrar"
 
 #: src/view/client_view.blp:133 src/view/containers_count_bar.blp:16
 #: src/view/containers_count_bar.blp:26
-#, fuzzy
 msgid "Dead Containers"
-msgstr "Containrar"
+msgstr "Döda containrar"
 
 #: src/view/client_view.blp:159
-#, fuzzy
 msgid "Running Pods"
-msgstr "Kör"
+msgstr "Köra poddar"
 
 #: src/view/client_view.blp:170
-#, fuzzy
 msgid "Not Running Pods"
-msgstr "Rensa containrar"
+msgstr "Kör inte poddar"
 
 #: src/view/client_view.blp:181
-#, fuzzy
 msgid "Degraded Pods"
-msgstr "Nedgraderad"
+msgstr "Nedbrytbara pommes frites"
 
 #: src/view/client_view.blp:190 src/view/client_view.rs:244
 #: src/view/images_panel.blp:105 src/view/images_panel.blp:151
@@ -690,14 +679,12 @@ msgid "Images"
 msgstr "Images"
 
 #: src/view/client_view.blp:202
-#, fuzzy
 msgid "Used Images"
-msgstr "Images"
+msgstr "Använda bilder"
 
 #: src/view/client_view.blp:213
-#, fuzzy
 msgid "Untagged Images"
-msgstr "Rensa images"
+msgstr "Otagna bilder"
 
 #: src/view/client_view.blp:222 src/view/client_view.rs:245
 #: src/view/container_create_opts_dialog.blp:221
@@ -708,18 +695,16 @@ msgid "Volumes"
 msgstr "Volymer"
 
 #: src/view/client_view.blp:234
-#, fuzzy
 msgid "Used Volumes"
-msgstr "Volymer"
+msgstr "Använda volymer"
 
 #: src/view/client_view.blp:245
-#, fuzzy
 msgid "Unused Volumes"
-msgstr "Rensa volymer"
+msgstr "Oanvända volymer"
 
 #: src/view/client_view.blp:273
 msgid "Loading"
-msgstr ""
+msgstr "Läser in"
 
 #: src/view/client_view.blp:313
 msgid "Content"
@@ -764,9 +749,8 @@ msgid "New Connection"
 msgstr "Ny anslutning"
 
 #: src/view/connection_chooser_page.rs:173
-#, fuzzy
 msgid "Could not establish connection"
-msgstr "Misslyckades etablera anslutning"
+msgstr "Kunde inte upprätta anslutning"
 
 #: src/view/connection_creation_dialog.blp:53
 #: src/view/connection_creation_dialog.rs:245
@@ -903,9 +887,8 @@ msgid "Visit the {} for more information."
 msgstr "Besök den {} för mer information."
 
 #: src/view/connection_creation_dialog.rs:244
-#, fuzzy
 msgid "Connect to New Instance?"
-msgstr "Acceptera anslutning till ny instans"
+msgstr "Ansluta till nya instans?"
 
 #: src/view/connection_custom_info_page.blp:10
 msgid "Custom Connection"
@@ -931,7 +914,6 @@ msgid "Podman Root Connection"
 msgstr "Podman rot-anslutning"
 
 #: src/view/connection_custom_info_page.blp:73
-#, fuzzy
 msgid ""
 "You can’t connect to the Podman root instance directly, because it is "
 "currently not possible to connect to the Podman root instance directly, as "
@@ -939,14 +921,15 @@ msgid ""
 "normal users. However, there is a workaround using a systemd unit. Save the "
 "following snippet:"
 msgstr ""
-"Tyvärr är det inte möjligt att ansluta till rot-Podman-instansen direkt, då "
-"<span weight=\"bold\">/run/podman/podman.sock</span> inte är läsbart för "
-"normala användare. Däremot finns det en lösning genom en systemd-unit. Spara "
-"följande text:"
+"Du kan inte ansluta till Podman root instansen direkt, eftersom det för "
+"närvarande inte är möjligt att ansluta till Podman root instansen direkt, "
+"eftersom <span weight=\"bold\"> /run/podman/podman.sock </span> inte är "
+"läsbar för normala användare. Det finns dock en lösning med hjälp av en "
+"systemenhet. Spara följande text:"
 
 #: src/view/connection_custom_info_page.blp:191
 msgid "Warning"
-msgstr ""
+msgstr "Varning"
 
 #: src/view/connection_custom_info_page.blp:197
 msgid ""
@@ -976,18 +959,16 @@ msgid "systemd unit content copied"
 msgstr "systemd unit-innehåll koperiat"
 
 #: src/view/connection_custom_info_page.rs:153
-#, fuzzy
 msgid "Socket activation command copied"
-msgstr "socket-aktiveringskommando kopierat"
+msgstr "Kommando för aktivering av uttag kopierat"
 
 #: src/view/connection_custom_info_page.rs:161
 msgid "URL copied"
 msgstr "URL kopierad"
 
 #: src/view/connection_row.blp:26
-#, fuzzy
 msgid "Active Connection"
-msgstr "Ny anslutning"
+msgstr "Aktiv anslutning"
 
 #: src/view/connection_row.blp:79 src/view/connection_row.blp:82
 #: src/view/container_card.blp:470 src/view/container_card.blp:473
@@ -1001,9 +982,8 @@ msgid "Delete"
 msgstr "Radera"
 
 #: src/view/connection_row.blp:101
-#, fuzzy
 msgid "Connecting"
-msgstr "Anslutningar"
+msgstr "Anslutande"
 
 #: src/view/connection_row.rs:98
 msgid "Local connection"
@@ -1014,23 +994,20 @@ msgid "New Connection (Ctrl+Shift+N)"
 msgstr "Ny anslutning (Ctrl+Shift+N)"
 
 #: src/view/connections_sidebar.rs:99
-#, fuzzy
 msgid "Switch Connection?"
-msgstr "Ny anslutning"
+msgstr "Växla anslutning?"
 
 #: src/view/connections_sidebar.rs:100
 msgid "_Switch"
-msgstr ""
+msgstr "_Switch"
 
 #: src/view/connections_sidebar.rs:112
-#, fuzzy
 msgid "Could not switch connection"
-msgstr "Misslyckades byta anslutning"
+msgstr "Kunde inte byta anslutning"
 
 #: src/view/container.rs:77 src/view/container.rs:120
-#, fuzzy
 msgid "Could not rename container"
-msgstr "Byta namn på containrar."
+msgstr "Kunde inte byta namn på behållare"
 
 #: src/view/container.rs:78
 msgid "Container has been deleted"
@@ -1063,44 +1040,37 @@ msgstr ""
 #: src/view/pods_panel.rs:816 src/view/volume.rs:57
 #: src/view/volumes_panel.rs:661
 msgid "_Delete"
-msgstr ""
+msgstr "_Ta bort"
 
 #: src/view/container.rs:181 src/view/container_log_page.rs:676
 #: src/view/containers_panel.rs:903
-#, fuzzy
 msgid "Could not start container"
-msgstr "Misslyckades att starta container"
+msgstr "Kunde inte starta behållare"
 
 #: src/view/container.rs:182 src/view/containers_panel.rs:831
-#, fuzzy
 msgid "Could not stop container"
-msgstr "Kopiera till container"
+msgstr "Kunde inte stoppa behållaren"
 
 #: src/view/container.rs:183 src/view/containers_panel.rs:829
-#, fuzzy
 msgid "Could not kill container"
-msgstr "Misslyckades att döda container"
+msgstr "Kunde inte döda behållare"
 
 #: src/view/container.rs:184 src/view/containers_panel.rs:861
-#, fuzzy
 msgid "Could not restart container"
-msgstr "Misslyckades att starta om container"
+msgstr "Kunde inte starta om behållare"
 
 #: src/view/container.rs:185 src/view/containers_panel.rs:931
-#, fuzzy
 msgid "Could not pause container"
-msgstr "Misslyckades att pausa container"
+msgstr "Kunde inte pausa behållaren"
 
 #: src/view/container.rs:186 src/view/container_log_page.rs:690
 #: src/view/containers_panel.rs:888
-#, fuzzy
 msgid "Could not resume container"
-msgstr "Misslyckades att återstarta container"
+msgstr "Kunde inte återuppta behållare"
 
 #: src/view/container.rs:187 src/view/containers_panel.rs:988
-#, fuzzy
 msgid "Could not delete container"
-msgstr "Misslyckades att radera container"
+msgstr "Kunde inte ta bort behållare"
 
 #: src/view/container_card.blp:93 src/view/container_card.blp:96
 #: src/view/container_properties_group.blp:42
@@ -1109,32 +1079,31 @@ msgstr "Byt namn"
 
 #: src/view/container_card.blp:141
 msgid "CPU"
-msgstr ""
+msgstr "CPU-processor"
 
 #: src/view/container_card.blp:163 src/view/container_resources.blp:84
 #: src/view/info_panel.blp:102
 msgid "Memory"
-msgstr ""
+msgstr "Minnet"
 
 #: src/view/container_card.blp:183 src/view/container_resources.blp:133
 msgid "Network"
-msgstr ""
+msgstr "Nätverk"
 
 #: src/view/container_card.blp:231 src/view/container_resources.blp:218
 msgid "Disk"
-msgstr ""
+msgstr "Diskett"
 
 #: src/view/container_card.blp:312
-#, fuzzy
 msgid "No Ports"
-msgstr "Inga port-mappningar"
+msgstr "Inga hamnar"
 
 #: src/view/container_card.blp:331
 #: src/view/container_create_opts_dialog.blp:111
 #: src/view/container_details_page.blp:223 src/view/pod_details_page.blp:5
 #: src/view/pod_details_page.blp:22
 msgid "Pod"
-msgstr ""
+msgstr "Pod"
 
 #: src/view/container_card.blp:357 src/view/container_card.blp:360
 #: src/view/container_details_page.blp:67
@@ -1157,9 +1126,8 @@ msgstr "Starta om"
 #: src/view/container_card.blp:393 src/view/container_card.blp:397
 #: src/view/container_details_page.blp:107 src/view/containers_panel.blp:295
 #: src/view/pod_details_page.blp:85 src/view/pods_panel.blp:296
-#, fuzzy
 msgid "Start or Resume"
-msgstr "Starta/Återstarta"
+msgstr "Starta eller återuppta"
 
 #: src/view/container_card.blp:412 src/view/container_card.blp:416
 #: src/view/container_details_page.blp:124 src/view/containers_panel.blp:315
@@ -1170,7 +1138,7 @@ msgstr "Stoppa"
 #: src/view/container_card.blp:434 src/view/container_details_page.blp:144
 #: src/view/pod_details_page.blp:122
 msgid "In Progress"
-msgstr ""
+msgstr "På gång"
 
 #: src/view/container_card.blp:452 src/view/container_card.blp:455
 #: src/view/container_commit_opts_dialog.blp:89
@@ -1189,9 +1157,8 @@ msgid "{} / s"
 msgstr "{} / s"
 
 #: src/view/container_commit_action_view.rs:74
-#, fuzzy
 msgid "<deleted>"
-msgstr "<Raderad>"
+msgstr "<deleted>"
 
 #: src/view/container_commit_opts_dialog.blp:39
 msgid "_Commit"
@@ -1217,7 +1184,7 @@ msgstr "Kommentar"
 
 #: src/view/container_commit_opts_dialog.blp:76
 msgid "Repository"
-msgstr ""
+msgstr "Arkivering"
 
 #: src/view/container_commit_opts_dialog.blp:81 src/view/images_panel.blp:38
 msgid "Tag"
@@ -1236,27 +1203,24 @@ msgid "Changes"
 msgstr "Ändringar"
 
 #: src/view/container_commit_opts_dialog.blp:96
-#, fuzzy
 msgid ""
 "Instructions to apply while committing in Dockerfile format (e.g. “CMD=/bin/"
 "foo”)"
 msgstr ""
-"Instruktioner att applicera medan den checkas in i Dockerfile-format (t.ex. "
-"\"CMD=/bin/foo\")"
+"Instruktioner för att tillämpa när du gör ett åtagande i Dockerfilformat "
+"(t.ex."
 
 #: src/view/container_commit_opts_dialog.rs:99
 msgid "Change"
 msgstr "Ändra"
 
 #: src/view/container_commit_opts_dialog.rs:106
-#, fuzzy
 msgid "Add Change"
-msgstr "Ändra"
+msgstr "Lägg till ändring"
 
 #: src/view/container_commit_opts_dialog.rs:260
-#, fuzzy
 msgid "Could not fetch user name"
-msgstr "Misslyckades att hämta användarnamn"
+msgstr "Kunde inte hämta användarnamn"
 
 #: src/view/container_copy_from_action_view.blp:13
 msgid "Written"
@@ -1275,9 +1239,8 @@ msgstr "_Kopiera"
 
 #: src/view/container_copy_from_opts_dialog.blp:48
 #: src/view/container_copy_to_opts_dialog.blp:73
-#, fuzzy
 msgid "Container Path (“/” if empty)"
-msgstr "Container-sökväg (\"/\" om tom)"
+msgstr "Containersökväg (- om den är tom)"
 
 #: src/view/container_copy_from_opts_dialog.blp:54
 #: src/view/container_copy_from_opts_dialog.rs:138
@@ -1296,7 +1259,7 @@ msgstr "Välj _sökväg…"
 
 #: src/view/container_copy_from_opts_dialog.rs:140
 msgid "Tar Archive"
-msgstr ""
+msgstr "Tjärarkiv"
 
 #: src/view/container_copy_to_action_view.blp:9
 msgid "Creating tar archive"
@@ -1364,13 +1327,12 @@ msgstr "Detaljer"
 #: src/view/pod_create_opts_dialog.blp:71
 #: src/view/pod_create_opts_dialog.blp:116
 msgid "Integration"
-msgstr ""
+msgstr "Integrering"
 
 #: src/view/container_create_opts_dialog.blp:86
 #: src/view/container_create_opts_dialog.blp:254
-#, fuzzy
 msgid "Health"
-msgstr "Hälsosam"
+msgstr "Hälsa"
 
 #: src/view/container_create_opts_dialog.blp:106
 #: src/view/container_details_page.blp:208 src/view/containers_panel.blp:15
@@ -1378,68 +1340,65 @@ msgstr "Hälsosam"
 #: src/view/image_pull_opts_dialog.blp:52
 #: src/view/pod_create_opts_dialog.blp:200
 msgid "Image"
-msgstr ""
+msgstr "Bild"
 
 #: src/view/container_create_opts_dialog.blp:120
 #: src/view/pod_create_opts_dialog.blp:204
 msgid "Pull Latest Image"
-msgstr ""
+msgstr "Dra i senaste bild"
 
 #: src/view/container_create_opts_dialog.blp:124
 #: src/view/container_details_page.blp:299
 msgid "Terminal"
-msgstr ""
+msgstr "Terminal"
 
 #: src/view/container_create_opts_dialog.blp:128
 msgid "Privileged"
-msgstr ""
+msgstr "Privilegierad"
 
 #: src/view/container_create_opts_dialog.blp:129
 msgid "Give extended privileges to container"
-msgstr ""
+msgstr "Ge utökade rättigheter till behållare"
 
 #: src/view/container_create_opts_dialog.blp:133
 #: src/view/container_properties_group.blp:147
-#, fuzzy
 msgid "Restart Policy"
-msgstr "Startar om"
+msgstr "Starta om policy"
 
 #: src/view/container_create_opts_dialog.blp:137
 msgid "Never"
-msgstr ""
+msgstr "Aldrig"
 
 #: src/view/container_create_opts_dialog.blp:138
 #: src/view/container_properties_group.rs:111
 msgid "Always"
-msgstr ""
+msgstr "Alltid"
 
 #: src/view/container_create_opts_dialog.blp:139
 #: src/view/container_properties_group.rs:113
-#, fuzzy
 msgid "On Failure"
-msgstr "Misslyckades"
+msgstr "Misslyckas"
 
 #: src/view/container_create_opts_dialog.blp:140
 #: src/view/container_properties_group.rs:114
-#, fuzzy
 msgid "Unless Stopped"
-msgstr "Stoppad"
+msgstr "Om inte stoppad"
 
 #: src/view/container_create_opts_dialog.blp:147
 msgid "Memory Limit"
-msgstr ""
+msgstr "Minnesgräns"
 
 #: src/view/container_create_opts_dialog.blp:179
 msgid "KB"
-msgstr ""
+msgstr "KB"
 
 #: src/view/container_create_opts_dialog.blp:180
 msgid "MB"
-msgstr ""
+msgstr "Mbit/m"
 
 #: src/view/container_create_opts_dialog.blp:181
 msgid "GB"
-msgstr ""
+msgstr "Gbyte"
 
 #: src/view/container_create_opts_dialog.blp:196
 #: src/view/container_create_opts_dialog.blp:259
@@ -1447,660 +1406,650 @@ msgstr ""
 #: src/view/image_details_page.blp:98 src/view/pod_create_opts_dialog.blp:216
 #: src/view/top_page.rs:176
 msgid "Command"
-msgstr ""
+msgstr "Kommando"
 
 #: src/view/container_create_opts_dialog.blp:211
 #: src/view/container_details_page.blp:239 src/view/image_details_page.blp:116
 #: src/view/pod_create_opts_dialog.blp:123 src/view/pod_details_page.blp:247
 msgid "Ports"
-msgstr ""
+msgstr "Hamnar"
 
 #: src/view/container_create_opts_dialog.blp:231
 msgid "Environment Variables"
-msgstr ""
+msgstr "Miljövariabler"
 
 #: src/view/container_create_opts_dialog.blp:241
 #: src/view/image_build_opts_dialog.blp:110
 #: src/view/pod_create_opts_dialog.blp:163
 msgid "Labels"
-msgstr ""
+msgstr "Etiketter"
 
 #: src/view/container_create_opts_dialog.blp:263
 #: src/view/container_health_check_page.blp:38
 msgid "Interval"
-msgstr ""
+msgstr "Intervall"
 
 #: src/view/container_create_opts_dialog.blp:264
 msgid "Health check interval in seconds"
-msgstr ""
+msgstr "Hälsokontrollintervall i sekunder"
 
 #: src/view/container_create_opts_dialog.blp:276
 #: src/view/container_health_check_page.blp:46
 msgid "Timeout"
-msgstr ""
+msgstr "Tidsgräns"
 
 #: src/view/container_create_opts_dialog.blp:277
 msgid "Seconds allowed to complete the command before it fails"
-msgstr ""
+msgstr "Sekunder tillåtna att slutföra kommandot innan det misslyckas"
 
 #: src/view/container_create_opts_dialog.blp:289
 msgid "Start Period"
-msgstr ""
+msgstr "Startperiod"
 
 #: src/view/container_create_opts_dialog.blp:290
 msgid ""
 "Initial delay of the command in seconds to grant the container time to boot"
 msgstr ""
+"Ursprunglig fördröjning av kommandot i sekunder för att ge behållaren tid "
+"att starta"
 
 #: src/view/container_create_opts_dialog.blp:302
 #: src/view/container_health_check_page.blp:42
 msgid "Retries"
-msgstr ""
+msgstr "Restriktioner"
 
 #: src/view/container_create_opts_dialog.blp:303
 msgid "Number of retries allowed before a health check fails"
-msgstr ""
+msgstr "Antal försök som tillåts innan en hälsokontroll misslyckas"
 
 #: src/view/container_create_opts_dialog.rs:168
 #: src/view/pod_create_opts_dialog.rs:159
 msgid "Add Port"
-msgstr ""
+msgstr "Lägg till port"
 
 #: src/view/container_create_opts_dialog.rs:176 src/view/volumes_group.blp:8
 msgid "Add Volume"
-msgstr ""
+msgstr "Lägg till volym"
 
 #: src/view/container_create_opts_dialog.rs:186
 msgid "Add Environment Variable"
-msgstr ""
+msgstr "Lägg till miljövariabel"
 
 #: src/view/container_create_opts_dialog.rs:196
 #: src/view/image_build_opts_dialog.rs:106
 #: src/view/pod_create_opts_dialog.rs:131
 msgid "Add Label"
-msgstr ""
+msgstr "Lägg till etikett"
 
 #: src/view/container_details_page.blp:5 src/view/container_details_page.blp:43
 #: src/view/port_binding_row.blp:60
 msgid "Container"
-msgstr ""
+msgstr "Behållare"
 
 #: src/view/container_details_page.blp:263 src/view/image_details_page.blp:122
 #: src/view/pod_details_page.blp:259 src/view/volume_details_page.blp:137
 msgid "Utilities"
-msgstr ""
+msgstr "Verktyg"
 
 #: src/view/container_details_page.blp:266 src/view/image_details_page.blp:125
 #: src/view/pod_details_page.blp:262 src/view/volume_details_page.blp:140
 msgid "Inspection"
-msgstr ""
+msgstr "Inspektion"
 
 #: src/view/container_details_page.blp:267
 msgid "View all container properties in a structured text form"
-msgstr ""
+msgstr "Visa alla containeregenskaper i en strukturerad textform"
 
 #: src/view/container_details_page.blp:279 src/view/pod_details_page.blp:275
 msgid "Kube"
-msgstr ""
+msgstr "Kube"
 
 #: src/view/container_details_page.blp:280
 msgid "Generate Kubernetes YAML based on this container"
-msgstr ""
+msgstr "Skapa Kubernetes YAML baserat på denna behållare"
 
 #: src/view/container_details_page.blp:300
 msgid "Connect to the container’s terminal"
-msgstr ""
+msgstr "Anslut till containerns terminal"
 
 #: src/view/container_details_page.blp:312
 msgid "Logs"
-msgstr ""
+msgstr "Loggböcker"
 
 #: src/view/container_details_page.blp:313
 msgid "View and search through container logs"
-msgstr ""
+msgstr "Visa och sök genom containerloggar"
 
 #: src/view/container_details_page.blp:325 src/view/pod_details_page.blp:288
 msgid "Processes"
-msgstr ""
+msgstr "Processer"
 
 #: src/view/container_details_page.blp:326
 msgid "View and manage processes of the container"
-msgstr ""
+msgstr "Visa och hantera processer i behållaren"
 
 #: src/view/container_details_page.rs:342
-#, fuzzy
 msgid "Could not load container details"
-msgstr "Kopiera till container"
+msgstr "Kunde inte ladda information om behållare"
 
 #: src/view/container_details_page.rs:360
-#, fuzzy, rust-format
+#, rust-format
 msgid "Container “{}” has been deleted"
-msgstr "Containern har blivit raderad"
+msgstr "Behållare {} har tagits bort"
 
 #: src/view/container_details_page.rs:441 src/view/container_volume_row.rs:224
 #: src/view/image_details_page.rs:351 src/view/pod_details_page.rs:358
 #: src/view/repo_tag_row.rs:112 src/view/volume_details_page.rs:246
-#, fuzzy
 msgid "Copied to clipboard"
-msgstr "Kopiera till urklipp"
+msgstr "Kopierat till klippbordet"
 
 #: src/view/container_health_check_log_row.rs:81
 msgid "Passed Health Run"
-msgstr ""
+msgstr "Godkänd hälsokörning"
 
 #: src/view/container_health_check_log_row.rs:85
 #, rust-format
 msgid "Failed Health Run: {}"
-msgstr ""
+msgstr "Misslyckad hälsokörning: {}"
 
 #. Translators: This is a date time format (https://valadoc.org/glib-2.0/GLib.DateTime.format.html)
 #: src/view/container_health_check_log_row.rs:92
 #: src/view/image_history_page.rs:109 src/widget/date_time_row.rs:146
 msgid "%x %X"
-msgstr ""
+msgstr "%x %X"
 
 #: src/view/container_health_check_page.blp:5
 #: src/view/container_health_check_page.blp:12
 msgid "Container Health Check"
-msgstr ""
+msgstr "Hälsokontroll av containrar"
 
 #: src/view/container_health_check_page.blp:19
 msgid "Configuration"
-msgstr ""
+msgstr "Inställning"
 
 #: src/view/container_health_check_page.blp:22
 msgid "Status"
-msgstr ""
+msgstr "Status"
 
 #: src/view/container_health_check_page.blp:50
 msgid "Failing Streak"
-msgstr ""
+msgstr "Misslyckades med streak"
 
 #: src/view/container_health_check_page.blp:56
 msgid "Log"
-msgstr ""
+msgstr "Logg"
 
 #: src/view/container_health_check_page.blp:57
 msgid "Rows describe the last 5 health check attempts and results"
-msgstr ""
+msgstr "Rader beskriver de senaste 5 hälsokontroll försök och resultat"
 
 #: src/view/container_health_check_page.blp:61
 msgid "_Run Health Check"
-msgstr ""
+msgstr "_Köra hälsokontrollen"
 
 #: src/view/container_health_check_page.rs:192
 #: src/view/container_health_check_page.rs:208
 #, rust-format
 msgid "{} second"
 msgid_plural "{} seconds"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} andra"
+msgstr[1] "{} seconds"
 
 #: src/view/container_health_check_page.rs:263
 msgid "Could not run health check"
-msgstr ""
+msgstr "Kunde inte köra hälsokontroll"
 
 #: src/view/container_log_page.blp:13 src/view/scalable_text_view_page.blp:13
-#, fuzzy
 msgid "_Save as File…"
-msgstr "Välj _fil…"
+msgstr "- Spara som fil…"
 
 #: src/view/container_log_page.blp:20
 msgid "Show _Timestamps"
-msgstr ""
+msgstr "Visa _ Tidsstämplar"
 
 #: src/view/container_log_page.blp:40 src/view/container_log_page.blp:64
 msgid "Container Logs"
-msgstr ""
+msgstr "Containerloggar"
 
 #: src/view/container_log_page.blp:72 src/view/container_log_page.blp:75
-#, fuzzy
 msgid "Log Options"
-msgstr "Inga åtgärder"
+msgstr "Loggalternativ"
 
 #: src/view/container_log_page.blp:94
-#, fuzzy
 msgid "Start or Resume Container"
-msgstr "Byt namn på container"
+msgstr "Starta eller återuppta behållare"
 
 #: src/view/container_log_page.blp:95
 msgid "Streaming is disconnected because container is not running"
-msgstr ""
+msgstr "Streaming kopplas bort eftersom behållaren inte kör"
 
 #: src/view/container_log_page.blp:98
 msgid "Log streaming disconnected"
-msgstr ""
+msgstr "Logga streaming frånkopplad"
 
 #: src/view/container_log_page.blp:99
 msgid "Container logs are unavailable until the container is running"
-msgstr ""
+msgstr "Containerloggar är otillgängliga tills behållaren körs"
 
 #: src/view/container_log_page.blp:111
 msgid "Loading logs"
-msgstr ""
+msgstr "Laddar loggar"
 
 #: src/view/container_log_page.blp:126
 msgid "Loading previous log lines"
-msgstr ""
+msgstr "Laddar tidigare loggrader"
 
 #: src/view/container_log_page.blp:139
 msgid "Loading previous lines"
-msgstr ""
+msgstr "Laddar tidigare rader"
 
 #: src/view/container_log_page.blp:169
 msgid "Container log output"
-msgstr ""
+msgstr "Utgång från containerloggen"
 
 #: src/view/container_log_page.blp:171
 msgid ""
 "Use Control+F to search logs. Press Escape to close search. Use "
 "Control+Plus, Control+Minus, and Control+0 to adjust zoom."
 msgstr ""
+"Använd Control+F för att söka loggar. Tryck Escape för att stänga sökningen. "
+"Använd Control+Plus, Control+Minus och Control+0 för att justera zoom."
 
 #: src/view/container_log_page.rs:359
 msgid "Could not follow log"
-msgstr ""
+msgstr "Kunde inte följa logg"
 
 #: src/view/container_log_page.rs:565
 msgid "Include timestamps"
-msgstr ""
+msgstr "Inkludera tidsstämplar"
 
 #: src/view/container_log_page.rs:619
 msgid "Could not save logs"
-msgstr ""
+msgstr "Kunde inte spara loggar"
 
 #: src/view/container_log_page.rs:633
 msgid "Could not retrieve logs"
-msgstr ""
+msgstr "Kunde inte hämta loggar"
 
 #: src/view/container_log_page.rs:646
 msgid "Log has been saved"
-msgstr ""
+msgstr "Logg har sparats"
 
 #: src/view/container_menu_button.blp:6 src/view/pod_menu_button.blp:13
 msgid "_Start"
-msgstr ""
+msgstr "_Starta"
 
 #: src/view/container_menu_button.blp:12 src/view/pod_menu_button.blp:19
 msgid "S_top"
-msgstr ""
+msgstr "S_topp"
 
 #: src/view/container_menu_button.blp:18 src/view/pod_menu_button.blp:25
 msgid "R_estart"
-msgstr ""
+msgstr "R_estart"
 
 #: src/view/container_menu_button.blp:24 src/view/pod_menu_button.blp:31
 msgid "_Resume"
-msgstr ""
+msgstr "_ Återuppta"
 
 #: src/view/container_menu_button.blp:30 src/view/pod_menu_button.blp:37
 msgid "_Pause"
-msgstr ""
+msgstr "_Pausa"
 
 #: src/view/container_menu_button.blp:38
 msgid "Re_name…"
-msgstr ""
+msgstr "Byt namn…"
 
 #: src/view/container_menu_button.blp:59 src/view/container_menu_button.blp:62
 msgid "Container Actions"
-msgstr ""
+msgstr "Containeråtgärder"
 
 #: src/view/container_properties_group.blp:5 src/view/image_details_page.blp:35
 #: src/view/pod_details_page.blp:178 src/view/volume_details_page.blp:18
 msgid "Properties"
-msgstr ""
+msgstr "Egenskaper"
 
 #: src/view/container_properties_group.blp:26 src/view/pod_details_page.blp:198
 #: src/view/volume_details_page.blp:53
-#, fuzzy
 msgid "Copy name to clipboard"
-msgstr "Kopiera till urklipp"
+msgstr "Kopiera namn till klippbordet"
 
 #: src/view/container_properties_group.blp:39
 msgid "Rename (F2)"
-msgstr ""
+msgstr "Byt namn (F2)"
 
 #: src/view/container_properties_group.blp:55
 #: src/view/image_details_page.blp:58 src/view/pod_details_page.blp:210
 msgid "ID"
-msgstr ""
+msgstr "Id- kod"
 
 #: src/view/container_properties_group.blp:68
 #: src/view/image_details_page.blp:70 src/view/pod_details_page.blp:222
-#, fuzzy
 msgid "Copy ID to clipboard"
-msgstr "Kopiera till urklipp"
+msgstr "Kopiera ID till klippbordet"
 
 #: src/view/container_properties_group.blp:81
 msgid "Commit (Ctrl+K)"
-msgstr ""
+msgstr "Kommitté (Ctrl+K)"
 
 #: src/view/container_properties_group.blp:84
-#, fuzzy
 msgid "Commit"
-msgstr "_Checka in"
+msgstr "Utskott"
 
 #: src/view/container_properties_group.blp:105
 msgid "Size"
-msgstr ""
+msgstr "Storlek"
 
 #: src/view/container_properties_group.blp:114
 msgid "Download Files (Ctrl+D)"
-msgstr ""
+msgstr "Ladda ner filer (Ctrl+D)"
 
 #: src/view/container_properties_group.blp:117
 msgid "Download Files"
-msgstr ""
+msgstr "Ladda ner filer"
 
 #: src/view/container_properties_group.blp:131
 msgid "Upload Files (Ctrl+U)"
-msgstr ""
+msgstr "Ladda upp filer (Ctrl + U)"
 
 #: src/view/container_properties_group.blp:134
 msgid "Upload Files"
-msgstr ""
+msgstr "Ladda upp filer"
 
 #: src/view/container_properties_group.blp:151
 msgid "Health Check"
-msgstr ""
+msgstr "Hälsokontroll"
 
 #: src/view/container_properties_group.rs:112
 msgid "None"
-msgstr ""
+msgstr "Ingen"
 
 #: src/view/container_resources.blp:5
 msgid "Resources Quick Reference"
-msgstr ""
+msgstr "Resurser Snabbreferens"
 
 #: src/view/container_resources.rs:92
 #, rust-format
 msgid "Processor ({} CPU)"
 msgid_plural "Processor ({} CPUs)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Processor (processor {})"
+msgstr[1] "Processor ({} CPUs)"
 
 #: src/view/container_resources.rs:94
 msgid "Processor (? CPUs)"
-msgstr ""
+msgstr "Processor (? Processorer)"
 
 #: src/view/container_resources.rs:105 src/view/container_resources.rs:130
 #: src/view/container_resources.rs:139 src/view/container_resources.rs:144
 #: src/view/container_resources.rs:148
 msgid "?"
-msgstr ""
+msgstr "- Vad är det med dig?"
 
 #: src/view/container_resources.rs:102
 #, rust-format
 msgid "{} %"
-msgstr ""
+msgstr "{} %"
 
 #: src/view/container_resources.rs:133
 #, rust-format
 msgid "{} / {} ({} %)"
-msgstr ""
+msgstr "{}/{} ({} %)"
 
 #: src/view/container_row.blp:27
 msgid "Select container"
-msgstr ""
+msgstr "Välj behållare"
 
 #: src/view/container_terminal.blp:11
 msgid "No Terminal"
-msgstr ""
+msgstr "Ingen terminal"
 
 #: src/view/container_terminal.blp:12
 msgid "The container must be running to use the terminal"
-msgstr ""
+msgstr "Behållaren måste köras för att kunna använda terminalen"
 
 #: src/view/container_terminal.blp:22
 msgid "Start"
-msgstr ""
+msgstr "Börja"
 
 #: src/view/container_terminal.blp:48
 msgid "Copy as _HTML"
-msgstr ""
+msgstr "Kopiera som _HTML"
 
 #: src/view/container_terminal.blp:53
 msgid "_Paste"
-msgstr ""
+msgstr "_Paste"
 
 #: src/view/container_terminal.blp:59
 msgid "Container terminal"
-msgstr ""
+msgstr "Behållarterminal"
 
 #: src/view/container_terminal.blp:61
 msgid ""
 "Use Control+Shift+C to copy, Control+Shift+V to paste, and Control+Plus, "
 "Control+Minus, or Control+0 to adjust zoom."
 msgstr ""
+"Använd Control+Shift+C för att kopiera, Control+Shift+V för att klistra in, "
+"och Control+Plus, Control+Minus, eller Control+0 för att justera zoom."
 
 #: src/view/container_terminal.rs:459
 msgid "Terminal error"
-msgstr ""
+msgstr "Terminalfel"
 
 #: src/view/container_terminal_page.blp:18
 #: src/view/container_terminal_page.blp:38
 msgid "Container Terminal"
-msgstr ""
+msgstr "Behållarterminal"
 
 #: src/view/container_terminal_page.blp:27
 #: src/view/container_terminal_page.blp:30
 msgid "Detach Terminal"
-msgstr ""
+msgstr "Ta bort terminalen"
 
 #: src/view/container_terminal_page.blp:46
 #: src/view/container_terminal_page.blp:49
-#, fuzzy
 msgid "Terminal Options"
-msgstr "Allmänna incheckningsalternativ"
+msgstr "Terminalinställningar"
 
 #: src/view/container_volume_row.blp:6
 msgid "_Open Host Path in File Manager"
-msgstr ""
+msgstr "_Open Host Path i filhanteraren"
 
 #: src/view/container_volume_row.blp:14
-#, fuzzy
 msgid "Copy _Host Path"
-msgstr "Värd-sökväg"
+msgstr "Kopiera _Hosta vägen"
 
 #: src/view/container_volume_row.blp:19
-#, fuzzy
 msgid "Copy _Container Path"
-msgstr "Kopiera till container"
+msgstr "Kopiera _ Container Path"
 
 #: src/view/container_volume_row.blp:78 src/view/container_volume_row.blp:82
-#, fuzzy
 msgid "Volume Actions"
-msgstr "Inga åtgärder"
+msgstr "Volymåtgärder"
 
 #: src/view/containers_group.blp:8
-#, fuzzy
 msgid "Add Container"
-msgstr "Containrar"
+msgstr "Lägg till behållare"
 
 #: src/view/containers_panel.blp:6 src/view/images_panel.blp:29
 #: src/view/pods_panel.blp:6 src/view/volumes_panel.blp:6
 msgid "Sort"
-msgstr ""
+msgstr "Sortera"
 
 #: src/view/containers_panel.blp:23 src/view/pods_panel.blp:23
 msgid "_Show Running First"
-msgstr ""
+msgstr "_Visa kör först"
 
 #: src/view/containers_panel.blp:31 src/view/images_panel.blp:53
 #: src/view/pods_panel.blp:31 src/view/volumes_panel.blp:30
 msgid "_Select Visible"
-msgstr ""
+msgstr "_Välj synbar"
 
 #: src/view/containers_panel.blp:36 src/view/images_panel.blp:58
 #: src/view/pods_panel.blp:36 src/view/volumes_panel.blp:35
-#, fuzzy
 msgid "Select _None"
-msgstr "Välj _fil…"
+msgstr "Välj _ Ingen"
 
 #: src/view/containers_panel.blp:54 src/view/containers_panel.blp:57
 msgid "Prune Stopped Containers"
-msgstr ""
+msgstr "Prune stoppade behållare"
 
 #: src/view/containers_panel.blp:65
 msgid "Toggle View"
-msgstr ""
+msgstr "Växla vy"
 
 #: src/view/containers_panel.blp:70 src/view/images_panel.blp:85
 #: src/view/pods_panel.blp:62 src/view/volumes_panel.blp:61
-#, fuzzy
 msgid "Toggle Sort Direction"
-msgstr "Välj värd-katalog"
+msgstr "Ändra sorteringsriktning"
 
 #: src/view/containers_panel.blp:71 src/view/images_panel.blp:86
 #: src/view/pods_panel.blp:63 src/view/scalable_text_view_page.blp:56
 #: src/view/scalable_text_view_page.blp:59 src/view/volumes_panel.blp:62
 msgid "View Options"
-msgstr ""
+msgstr "Visa Inställningar"
 
 #: src/view/containers_panel.blp:102
 msgid "Loading containers"
-msgstr ""
+msgstr "Lastcontainrar"
 
 #: src/view/containers_panel.blp:144 src/view/containers_panel.blp:147
 #: src/view/images_panel.blp:158 src/view/images_panel.blp:161
 #: src/view/pods_panel.blp:136 src/view/pods_panel.blp:139
 #: src/view/volumes_panel.blp:135 src/view/volumes_panel.blp:138
 msgid "Start Multi-Selection"
-msgstr ""
+msgstr "Starta flerval"
 
 #: src/view/containers_panel.blp:173
 msgid "Selected containers"
-msgstr ""
+msgstr "Utvalda behållare"
 
 #: src/view/containers_panel.blp:182 src/view/containers_panel.blp:185
 #: src/view/images_panel.blp:193 src/view/images_panel.blp:196
 #: src/view/pods_panel.blp:171 src/view/pods_panel.blp:174
 #: src/view/volumes_panel.blp:170 src/view/volumes_panel.blp:173
 msgid "Exit Multi-Selection"
-msgstr ""
+msgstr "Utträde från flera urval"
 
 #: src/view/containers_panel.blp:214
 msgid "No Matching Containers"
-msgstr ""
+msgstr "Inga matchande behållare"
 
 #: src/view/containers_panel.blp:215
 msgid "All containers are hidden by the current filter"
-msgstr ""
+msgstr "Alla behållare döljs av det aktuella filtret"
 
 #: src/view/containers_panel.blp:225
 msgid "_Show All Containers"
-msgstr ""
+msgstr "_Visa alla behållare"
 
 #: src/view/containers_panel.blp:299
 msgid "Start or resume selected containers"
-msgstr ""
+msgstr "Starta eller återuppta utvalda behållare"
 
 #: src/view/containers_panel.blp:319
 msgid "Stop selected containers"
-msgstr ""
+msgstr "Stoppa markerade behållare"
 
 #: src/view/containers_panel.blp:398
 msgid "No Containers Available"
-msgstr ""
+msgstr "Inga behållare tillgängliga"
 
 #: src/view/containers_panel.blp:399
-#, fuzzy
 msgid "Create a container to get started"
-msgstr "Skapa poddar och containrar."
+msgstr "Skapa en behållare för att komma igång"
 
 #: src/view/containers_panel.blp:409
 msgid "_Create Container"
-msgstr ""
+msgstr "_Skapa behållare"
 
 #: src/view/containers_panel.rs:363
 msgid "1 container, running"
-msgstr ""
+msgstr "1 behållare som körs"
 
 #: src/view/containers_panel.rs:365
 msgid "1 container, stopped"
-msgstr ""
+msgstr "1 behållare, stoppad"
 
 #: src/view/containers_panel.rs:369
 #, rust-format
 msgid "{} container total, {} running"
 msgid_plural "{} containers total, {} running"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{}-behållare totalt, {} igång"
+msgstr[1] "{} containers total, {} running"
 
 #: src/view/containers_panel.rs:396
 #, rust-format
 msgid "{} Selected Container"
 msgid_plural "{} Selected Containers"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} vald behållare"
+msgstr[1] "{} Selected Containers"
 
 #: src/view/containers_panel.rs:509
 msgid "List View"
-msgstr ""
+msgstr "Lista vy"
 
 #: src/view/containers_panel.rs:516
 msgid "Grid View"
-msgstr ""
+msgstr "Rutnätsvy"
 
 #: src/view/containers_panel.rs:953
-#, fuzzy
 msgid "Delete Selected Containers?"
-msgstr "Radera Container?"
+msgstr "Ta bort markerade behållare?"
 
 #: src/view/containers_panel.rs:956
 msgid ""
 "All the data created inside the containers will be lost and running "
 "containers will be stopped"
 msgstr ""
+"All data som skapas inuti behållarna kommer att gå förlorad och löpande "
+"behållare kommer att stoppas"
 
 #: src/view/containers_prune_action_view.rs:67
 #: src/view/images_prune_action_view.rs:67
 #: src/view/volumes_prune_action_view.rs:67
-#, fuzzy, rust-format
+#, rust-format
 msgid "Space reclaimed: <b>{}</b>"
-msgstr "Skapa <b>{}</b>"
+msgstr "Utrymme regenererat: <b> {} </b>"
 
 #: src/view/containers_prune_opts_dialog.blp:37
 #: src/view/images_prune_opts_dialog.blp:37
 #: src/view/pods_prune_opts_dialog.blp:37
 #: src/view/volumes_prune_opts_dialog.blp:37
 msgid "_Prune"
-msgstr ""
+msgstr "_Prune"
 
 #: src/view/containers_prune_opts_dialog.blp:44
 #: src/view/images_prune_opts_dialog.blp:44
 #: src/view/volumes_prune_opts_dialog.blp:46
 msgid "Prune Options"
-msgstr ""
+msgstr "Prune- väljare"
 
 #: src/view/containers_prune_opts_dialog.blp:47
 msgid "Prune containers created before this timestamp"
-msgstr ""
+msgstr "Prune containrar skapade innan denna tidsstämpel"
 
 #: src/view/device_row.blp:59 src/view/device_row.blp:62
 msgid "Remove Device"
-msgstr ""
+msgstr "Ta bort enhet"
 
 #: src/view/device_row.blp:73 src/view/mount_row.blp:112
 msgid "Container Path"
-msgstr ""
+msgstr "Sökväg till behållare"
 
 #: src/view/device_row.blp:77
 msgid "Readable"
-msgstr ""
+msgstr "Läsbar"
 
 #: src/view/device_row.blp:81 src/view/mount_row.blp:116
 msgid "Writable"
-msgstr ""
+msgstr "Skrivbar"
 
 #: src/view/device_row.blp:85
 msgid "mknod"
-msgstr ""
+msgstr "mknod"
 
 #: src/view/image.rs:25
-#, fuzzy
 msgid "Delete Image?"
-msgstr "Radera Container?"
+msgstr "Ta bort bild?"
 
 #. Translators: The "{}" is a placeholder for the container name.
 #: src/view/image.rs:27
@@ -2109,424 +2058,424 @@ msgid ""
 "Image is used by container “{}”. Deleting the image will also delete all its "
 "associated containers."
 msgstr ""
+"Bild används av container  på {}. Radering av bilden kommer också att ta "
+"bort alla dess tillhörande behållare."
 
 #. Translators: The "{}" is a placeholder for the image id.
 #: src/view/image.rs:71
 #, rust-format
 msgid "Could not remove image “{}”"
-msgstr ""
+msgstr "Kunde inte ta bort bilden {}"
 
 #: src/view/image_build_action_view.rs:69
 #: src/view/image_build_opts_dialog.blp:16
 msgid "Build Image"
-msgstr ""
+msgstr "Bygg bild"
 
 #: src/view/image_build_opts_dialog.blp:39
 msgid "_Build"
-msgstr ""
+msgstr "_Byggnad"
 
 #: src/view/image_build_opts_dialog.blp:49
 msgid "Image Name"
-msgstr ""
+msgstr "Bildnamn"
 
 #: src/view/image_build_opts_dialog.blp:88
 msgid "Build Context Directory"
-msgstr ""
+msgstr "Bygg sammanhangskatalog"
 
 #: src/view/image_build_opts_dialog.blp:93
 msgid "Select…"
-msgstr ""
+msgstr "Välj…"
 
 #: src/view/image_build_opts_dialog.blp:100
 msgid "Containerfile Path Relative to Build Context Directory"
-msgstr ""
+msgstr "Containerfil sökväg i förhållande till att bygga sammanhangskatalog"
 
 #: src/view/image_build_opts_dialog.rs:185
 msgid "Select Build Context Directory"
-msgstr ""
+msgstr "Välj Bygg sammanhangskatalog"
 
 #: src/view/image_details_page.blp:8 src/view/repo_tag_add_dialog.blp:7
 msgid "Add Tag"
-msgstr ""
+msgstr "Lägg till etikett"
 
 #: src/view/image_details_page.blp:46 src/view/image_details_page.blp:49
 msgid "Delete Image"
-msgstr ""
+msgstr "Ta bort bild"
 
 #: src/view/image_details_page.blp:90
 msgid "Disk Space"
-msgstr ""
+msgstr "Diskutrymme"
 
 #: src/view/image_details_page.blp:107
 msgid "Entry Point"
-msgstr ""
+msgstr "Införselställe"
 
 #: src/view/image_details_page.blp:126
 msgid "View all image properties in a structured text form"
-msgstr ""
+msgstr "Visa alla bildegenskaper i en strukturerad textform"
 
 #: src/view/image_details_page.blp:138
 msgid "History"
-msgstr ""
+msgstr "Bakgrund"
 
 #: src/view/image_details_page.blp:139
 msgid "View parent layers of this image"
-msgstr ""
+msgstr "Visa överliggande lager av bilden"
 
 #: src/view/image_details_page.blp:152 src/view/image_history_page.rs:172
 msgid "Tags"
-msgstr ""
+msgstr "Etiketter"
 
 #. Translators: "{}" are placeholders for storage space.
 #: src/view/image_details_page.rs:200
 #, rust-format
 msgid "{} (Virtual: {})"
-msgstr ""
+msgstr "{} (Virtuell: {})"
 
 #. Translators: "{}" are placeholders for storage space.
 #: src/view/image_details_page.rs:208
 #, rust-format
 msgid "{} (Shared: {})"
-msgstr ""
+msgstr "{} (Delad: {})"
 
 #. Translators: "{}" are placeholders for storage space.
 #: src/view/image_details_page.rs:217
 #, rust-format
 msgid "{} (Shared: {}, Virtual: {})"
-msgstr ""
+msgstr "{} (Delad: {}, Virtuell: {})"
 
 #: src/view/image_details_page.rs:283
 msgid "Could not load image details"
-msgstr ""
+msgstr "Kunde inte ladda bilddetaljer"
 
 #: src/view/image_details_page.rs:302
-#, fuzzy, rust-format
+#, rust-format
 msgid "Image “{}” has been deleted"
-msgstr "Containern har blivit raderad"
+msgstr "Bild  på {} har tagits bort"
 
 #: src/view/image_history_page.blp:5 src/view/image_history_page.blp:12
 msgid "Image History"
-msgstr ""
+msgstr "Bildhistorik"
 
 #: src/view/image_history_page.blp:24
 msgid "Loading history"
-msgstr ""
+msgstr "Laddar historia"
 
 #: src/view/image_history_page.blp:33
 msgid "History List"
-msgstr ""
+msgstr "Historiklista"
 
 #: src/view/image_history_page.rs:83
 #, rust-format
 msgid "{} entry"
 msgid_plural "{} entries"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Post för {}"
+msgstr[1] "{} entries"
 
 #: src/view/image_history_page.rs:85
 #, rust-format
 msgid "{} in total"
-msgstr ""
+msgstr "{} totalt"
 
 #: src/view/image_history_page.rs:114
 msgid "Unknown Date"
-msgstr ""
+msgstr "Okänt datum"
 
 #: src/view/image_history_page.rs:125
 msgid "Unknown size"
-msgstr ""
+msgstr "Okänd storlek"
 
 #: src/view/image_history_page.rs:142
 msgid "Created by"
-msgstr ""
+msgstr "Skapad av"
 
 #: src/view/image_history_page.rs:188
 msgid "Could not retrieve history"
-msgstr ""
+msgstr "Kunde inte hämta historik"
 
 #: src/view/image_menu_button.blp:5 src/view/pod_menu_button.blp:6
 msgid "_Create Container…"
-msgstr ""
+msgstr "-Skapa behållare…"
 
 #: src/view/image_menu_button.blp:23 src/view/image_menu_button.blp:26
 msgid "Image Actions"
-msgstr ""
+msgstr "Bildåtgärder"
 
 #: src/view/image_pull_action_view.rs:69 src/view/image_pull_opts_dialog.blp:16
 msgid "Pull Image"
-msgstr ""
+msgstr "Dra i bild"
 
 #: src/view/image_pull_opts_dialog.blp:39
 msgid "_Pull"
-msgstr ""
+msgstr "_Pull"
 
 #: src/view/image_row.blp:25
 msgid "Select image"
-msgstr ""
+msgstr "Välj bild"
 
 #: src/view/image_search_response_row.blp:29
 #: src/view/image_search_response_row.blp:32
 msgid "Official"
-msgstr ""
+msgstr "Tjänsteman"
 
 #: src/view/image_search_response_row.blp:56
-#, fuzzy
 msgid "Stars"
-msgstr "Startar"
+msgstr "Stjärnor"
 
 #: src/view/images_panel.blp:16
 msgid "_Pull…"
-msgstr ""
+msgstr "-Hämta…"
 
 #: src/view/images_panel.blp:21
 msgid "_Build…"
-msgstr ""
+msgstr "-Bygg…"
 
 #: src/view/images_panel.blp:65 src/view/images_panel.blp:68
 msgid "Create Image"
-msgstr ""
+msgstr "Skapa bild"
 
 #: src/view/images_panel.blp:77 src/view/images_panel.blp:80
 msgid "Prune Unused Images"
-msgstr ""
+msgstr "Prune oanvända bilder"
 
 #: src/view/images_panel.blp:116
 msgid "Loading images"
-msgstr ""
+msgstr "Laddar bilder"
 
 #: src/view/images_panel.blp:184
 msgid "Selected images"
-msgstr ""
+msgstr "Markerade bilder"
 
 #: src/view/images_panel.blp:237
 msgid "No Matching Images"
-msgstr ""
+msgstr "Inga matchande bilder"
 
 #: src/view/images_panel.blp:238
 msgid "All images are hidden by the current filter"
-msgstr ""
+msgstr "Alla bilder är dolda av det aktuella filtret"
 
 #: src/view/images_panel.blp:248
 msgid "_Show All Images"
-msgstr ""
+msgstr "_Visa alla bilder"
 
 #: src/view/images_panel.blp:272
 msgid "Delete selected images"
-msgstr ""
+msgstr "Ta bort markerade bilder"
 
 #: src/view/images_panel.blp:304
 msgid "No Images Available"
-msgstr ""
+msgstr "Inga bilder tillgängliga"
 
 #: src/view/images_panel.blp:305
 msgid "Pull or build an image to get started"
-msgstr ""
+msgstr "Dra eller skapa en bild för att komma igång"
 
 #: src/view/images_panel.blp:333
-#, fuzzy
 msgid "_Pull Image…"
-msgstr "Rensa images"
+msgstr "-Hämta bild…"
 
 #: src/view/images_panel.blp:345
 msgid "_Build Image…"
-msgstr ""
+msgstr "-Bygg bild…"
 
 #: src/view/images_panel.rs:272
 msgid "1 image, used"
-msgstr ""
+msgstr "1 bild, använd"
 
 #: src/view/images_panel.rs:274
 msgid "1 image, unused"
-msgstr ""
+msgstr "1 bild, oanvänd"
 
 #: src/view/images_panel.rs:278
 #, rust-format
 msgid "{} image total ({}), {} unused ({})"
 msgid_plural "{} images total ({}), {} unused ({})"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} bild totalt ( {} ), {} oanvänd ( {} )"
+msgstr[1] "{} images total ({}), {} unused ({})"
 
 #: src/view/images_panel.rs:312
 #, rust-format
 msgid "{} Selected Image"
 msgid_plural "{} Selected Images"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} markerad bild"
+msgstr[1] "{} Selected Images"
 
 #: src/view/images_panel.rs:662
 msgid "Delete Selected Images?"
-msgstr ""
+msgstr "Ta bort markerade bilder?"
 
 #: src/view/images_panel.rs:664
 msgid ""
 "There may be containers associated with those images, which will also be "
 "removed"
 msgstr ""
+"Det kan finnas behållare associerade med dessa bilder, som också kommer att "
+"tas bort"
 
 #: src/view/images_panel.rs:699
 #, rust-format
 msgid "Could not delete image “{}”"
-msgstr ""
+msgstr "Kunde inte ta bort bilden  på {}"
 
 #: src/view/images_prune_opts_dialog.blp:47
 #: src/view/volumes_prune_opts_dialog.blp:49
 msgid "Prune All"
-msgstr ""
+msgstr "Prune alla"
 
 #: src/view/images_prune_opts_dialog.blp:52
 msgid "Prune External"
-msgstr ""
+msgstr "Prune External"
 
 #: src/view/images_prune_opts_dialog.blp:53
-#, fuzzy
 msgid ""
 "Remove images even when they are used by external containers (e.g. by build "
 "containers)"
 msgstr ""
-"Ta bort images även om de används av externa containrar (t.ex. av bygg-"
-"containrar)"
+"Ta bort bilder även när de används av externa behållare (t.ex. genom att "
+"bygga behållare)"
 
 #: src/view/images_prune_opts_dialog.blp:62
 msgid "Prune images created before this timestamp"
-msgstr ""
+msgstr "Prune bilder skapade innan denna tidsstämpel"
 
 #: src/view/info_panel.blp:29
 msgid "Loading information"
-msgstr ""
+msgstr "Laddar information"
 
 #: src/view/info_panel.blp:44 src/view/info_panel.blp:146
 msgid "Version"
-msgstr ""
+msgstr "Översättning"
 
 #: src/view/info_panel.blp:50
 msgid "System"
-msgstr ""
+msgstr "Systemet"
 
 #: src/view/info_panel.blp:57
 msgid "Operating System"
-msgstr ""
+msgstr "Operativt system"
 
 #: src/view/info_panel.blp:66
 msgid "Kernel"
-msgstr ""
+msgstr "Kärna"
 
 #: src/view/info_panel.blp:75
 msgid "Architecture"
-msgstr ""
+msgstr "Arkitektur"
 
 #: src/view/info_panel.blp:84 src/view/pod_create_opts_dialog.blp:96
 #: src/view/pod_create_opts_dialog.rs:139 src/view/pod_details_page.blp:242
 msgid "Hostname"
-msgstr ""
+msgstr "Värddatornamn"
 
 #: src/view/info_panel.blp:93
 msgid "CPUs"
-msgstr ""
+msgstr "Processorer"
 
 #: src/view/info_panel.blp:108
 msgid "Storage"
-msgstr ""
+msgstr "Förvaring"
 
 #: src/view/info_panel.blp:115 src/view/info_panel.blp:137
 #: src/view/volume_details_page.blp:124
 msgid "Driver"
-msgstr ""
+msgstr "Förare"
 
 #: src/view/info_panel.blp:124
 msgid "Root"
-msgstr ""
+msgstr "Rot"
 
 #: src/view/info_panel.blp:130
 msgid "Cgroup"
-msgstr ""
+msgstr "C-grupp"
 
 #: src/view/info_panel.blp:155
 msgid "Show Details"
-msgstr ""
+msgstr "Visa detaljer"
 
 #: src/view/key_val_row.blp:18 src/view/key_val_row.blp:21
 #: src/view/key_val_row.rs:142
 msgid "Key"
-msgstr ""
+msgstr "Nyckel"
 
 #: src/view/key_val_row.blp:22
 msgid "Environment variable or label key"
-msgstr ""
+msgstr "Miljövariabel eller etikettnyckel"
 
 #: src/view/key_val_row.blp:29 src/view/key_val_row.blp:32
 #: src/view/key_val_row.rs:142 src/view/value_row.rs:100
 msgid "Value"
-msgstr ""
+msgstr "Värde"
 
 #: src/view/key_val_row.blp:33
 msgid "Value for the current key"
-msgstr ""
+msgstr "Värde för aktuell nyckel"
 
 #: src/view/mount_row.blp:72 src/view/mount_row.blp:75
 msgid "Remove Mount"
-msgstr ""
+msgstr "Ta bort montering"
 
 #: src/view/mount_row.blp:82
 msgid "Type"
-msgstr ""
+msgstr "Typ"
 
 #: src/view/mount_row.blp:93
 msgid "Bind"
-msgstr ""
+msgstr "Bind"
 
 #: src/view/mount_row.blp:97 src/view/mount_row.blp:107
 #: src/view/volume_details_page.blp:5 src/view/volume_details_page.blp:12
 msgid "Volume"
-msgstr ""
+msgstr "Volym"
 
 #: src/view/mount_row.blp:120
 msgid "SELinux"
-msgstr ""
+msgstr "SELinux"
 
 #: src/view/mount_row.blp:124
 msgid "No Label"
-msgstr ""
+msgstr "Ingen etikett"
 
 #: src/view/mount_row.blp:125
 msgid "Shared"
-msgstr ""
+msgstr "Delad"
 
 #: src/view/mount_row.blp:126
 msgid "Private"
-msgstr ""
+msgstr "Privat"
 
 #: src/view/pod.rs:42 src/view/pods_panel.rs:697
 msgid "Could not start pod"
-msgstr ""
+msgstr "Kunde inte starta kapsel"
 
 #: src/view/pod.rs:43 src/view/pods_panel.rs:730 src/view/pods_panel.rs:758
 msgid "Could not stop pod"
-msgstr ""
+msgstr "Kunde inte stoppa kapseln"
 
 #: src/view/pod.rs:44 src/view/pods_panel.rs:728
 msgid "Could not kill pod"
-msgstr ""
+msgstr "Kunde inte döda kapsel"
 
 #: src/view/pod.rs:45 src/view/pods_panel.rs:786
 msgid "Could not restart pod"
-msgstr ""
+msgstr "Kunde inte starta om kapseln"
 
 #: src/view/pod.rs:46
 msgid "Could not pause pod"
-msgstr ""
+msgstr "Kunde inte pausa kapseln"
 
 #: src/view/pod.rs:47 src/view/pods_panel.rs:682
 msgid "Could not resume pod"
-msgstr ""
+msgstr "Kunde inte återuppta kapsel"
 
 #: src/view/pod.rs:48 src/view/pods_panel.rs:843
 msgid "Could not delete pod"
-msgstr ""
+msgstr "Kunde inte ta bort pod"
 
 #: src/view/pod.rs:58
-#, fuzzy
 msgid "Delete Pod?"
-msgstr "Radera"
+msgstr "Ta bort pod?"
 
 #. Translators: The "{}" is a placeholder for the container name.
 #: src/view/pod.rs:60
@@ -2535,571 +2484,570 @@ msgid ""
 "Pod contains container “{}”. Deleting the pod will also delete all its "
 "containers."
 msgstr ""
+"Pod innehåller behållare  på {}. Ta bort kapseln kommer också att ta bort "
+"alla sina behållare."
 
 #: src/view/pod_create_action_view.rs:69 src/view/pod_create_opts_dialog.blp:16
 #: src/view/pods_panel.blp:44 src/view/pods_panel.blp:47
 msgid "Create Pod"
-msgstr ""
+msgstr "Skapa pod"
 
 #: src/view/pod_create_opts_dialog.blp:39
 #: src/view/volume_create_opts_dialog.blp:39
 msgid "_Create"
-msgstr ""
+msgstr "_Skapa"
 
 #: src/view/pod_create_opts_dialog.blp:76
 #: src/view/pod_create_opts_dialog.blp:176
 msgid "Infra"
-msgstr ""
+msgstr "Infrarött"
 
 #: src/view/pod_create_opts_dialog.blp:100
 msgid "Disable /etc/resolv.conf Management"
-msgstr ""
+msgstr "Inaktivera /etc/resolv.conf Management"
 
 #: src/view/pod_create_opts_dialog.blp:108
 msgid "Pod Create Command"
-msgstr ""
+msgstr "Pod Skapa kommando"
 
 #: src/view/pod_create_opts_dialog.blp:133
 msgid "Devices"
-msgstr ""
+msgstr "Enheter"
 
 #: src/view/pod_create_opts_dialog.blp:143
 #: src/view/pod_create_opts_dialog.blp:147
 msgid "Hosts"
-msgstr ""
+msgstr "Värddatorer"
 
 #: src/view/pod_create_opts_dialog.blp:185
 msgid "Disable Infra"
-msgstr ""
+msgstr "Inaktivera infra"
 
 #: src/view/pod_create_opts_dialog.blp:209
 msgid "Common PID File"
-msgstr ""
+msgstr "Vanliga PID- fil"
 
 #: src/view/pod_create_opts_dialog.rs:140
 msgid "IP"
-msgstr ""
+msgstr "Undersökningsperioden"
 
 #: src/view/pod_create_opts_dialog.rs:146
 msgid "Add Host"
-msgstr ""
+msgstr "Lägg till värddator"
 
 #: src/view/pod_create_opts_dialog.rs:169
 msgid "Add Device"
-msgstr ""
+msgstr "Lägg till enhet"
 
 #: src/view/pod_details_page.blp:263
 msgid "View all pod properties in a structured text form"
-msgstr ""
+msgstr "Visa alla pod-egenskaper i en strukturerad textform"
 
 #: src/view/pod_details_page.blp:276
 msgid "Generate Kubernetes YAML based on this pod"
-msgstr ""
+msgstr "Skapa Kubernetes YAML baserat på denna kapsel"
 
 #: src/view/pod_details_page.blp:289
 msgid "View processes of the pod"
-msgstr ""
+msgstr "Visa processer för kapseln"
 
 #: src/view/pod_details_page.rs:250
 msgid "Could not load pod details"
-msgstr ""
+msgstr "Kunde inte ladda detaljer i kapseln"
 
 #: src/view/pod_details_page.rs:288
-#, fuzzy, rust-format
+#, rust-format
 msgid "Pod “{}” has been deleted"
-msgstr "Containern har blivit raderad"
+msgstr "Pod. {} har utgått."
 
 #: src/view/pod_menu_button.blp:58 src/view/pod_menu_button.blp:61
 msgid "Pod Actions"
-msgstr ""
+msgstr "Pod- åtgärder"
 
 #: src/view/pod_row.blp:27
 msgid "Select pod"
-msgstr ""
+msgstr "Välj pod"
 
 #: src/view/pods_panel.blp:54 src/view/pods_panel.blp:57
 msgid "Prune Stopped Pods"
-msgstr ""
+msgstr "Prune stoppade poddar"
 
 #: src/view/pods_panel.blp:94
 msgid "Loading pods"
-msgstr ""
+msgstr "Laddar kapslar"
 
 #: src/view/pods_panel.blp:162
 msgid "Selected pods"
-msgstr ""
+msgstr "Utvalda kapslar"
 
 #: src/view/pods_panel.blp:215
 msgid "No Matching Pods"
-msgstr ""
+msgstr "Inga matchande poddar"
 
 #: src/view/pods_panel.blp:216
 msgid "All pods are hidden by the current filter"
-msgstr ""
+msgstr "Alla kapslar är dolda av det aktuella filtret"
 
 #: src/view/pods_panel.blp:226
 msgid "_Show All Pods"
-msgstr ""
+msgstr "_Visa alla poddar"
 
 #: src/view/pods_panel.blp:300
 msgid "Start or resume selected pods"
-msgstr ""
+msgstr "Starta eller återuppta markerade kapslar"
 
 #: src/view/pods_panel.blp:320
 msgid "Stop selected pods"
-msgstr ""
+msgstr "Stoppa markerade kapslar"
 
 #: src/view/pods_panel.blp:396
 msgid "No Pods Available"
-msgstr ""
+msgstr "Inga tillgängliga poddar"
 
 #: src/view/pods_panel.blp:397
 msgid "Create a pod to get started"
-msgstr ""
+msgstr "Skapa en kapsel för att komma igång"
 
 #: src/view/pods_panel.blp:407
 msgid "_Create Pod"
-msgstr ""
+msgstr "_Skapa pod"
 
 #: src/view/pods_panel.rs:307
 msgid "1 pod, running"
-msgstr ""
+msgstr "1 kapsel, kör"
 
 #: src/view/pods_panel.rs:309
 msgid "1 pod, stopped"
-msgstr ""
+msgstr "1 kapsel, stoppad"
 
 #: src/view/pods_panel.rs:313
 #, rust-format
 msgid "{} pod total, {} running"
 msgid_plural "{} pods total, {} running"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} kapsel totalt, {} kör"
+msgstr[1] "{} pods total, {} running"
 
 #: src/view/pods_panel.rs:339
 #, rust-format
 msgid "{} Selected Pod"
 msgid_plural "{} Selected Pods"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} vald pod"
+msgstr[1] "{} Selected Pods"
 
 #: src/view/pods_panel.rs:809
 msgid "Delete Selected Pods?"
-msgstr ""
+msgstr "Ta bort markerade poddar?"
 
 #: src/view/pods_panel.rs:811
-#, fuzzy
 msgid "All associated containers will also be removed"
-msgstr "Container har blivit borttagen"
+msgstr "Alla tillhörande behållare kommer också att tas bort"
 
 #: src/view/pods_prune_opts_dialog.blp:48
 msgid "All stopped pods will be removed"
-msgstr ""
+msgstr "Alla stoppade kapslar tas bort"
 
 #: src/view/port_binding_creation_row.blp:74
 #: src/view/port_binding_creation_row.blp:77
 msgid "Remove Port Binding"
-msgstr ""
+msgstr "Ta bort portbindning"
 
 #: src/view/port_binding_creation_row.blp:84
 msgid "Protocol"
-msgstr ""
+msgstr "Protokoll"
 
 #: src/view/port_binding_creation_row.blp:88
 msgid "TCP"
-msgstr ""
+msgstr "TCP-värde"
 
 #: src/view/port_binding_creation_row.blp:89
 msgid "UDP"
-msgstr ""
+msgstr "UDP"
 
 #: src/view/port_binding_creation_row.blp:90
 msgid "SCTP"
-msgstr ""
+msgstr "SCHP"
 
 #: src/view/port_binding_creation_row.blp:96
 msgid "IP Address"
-msgstr ""
+msgstr "IP- adress"
 
 #: src/view/port_binding_creation_row.blp:100
 msgid "Host Port"
-msgstr ""
+msgstr "Värddatorport"
 
 #: src/view/port_binding_creation_row.blp:101
 msgid "If 0, a random port is assigned on the host (guaranteed above 1024)"
-msgstr ""
+msgstr "Om 0 är en slumpmässig port tilldelas värddatorn (garanterad över 1024)"
 
 #: src/view/port_binding_creation_row.blp:113
 msgid "Target Port"
-msgstr ""
+msgstr "Målhamn"
 
 #: src/view/port_binding_row.blp:25
-#, fuzzy
 msgid "Host"
-msgstr "Värd-sökväg"
+msgstr "Värddator"
 
 #: src/view/port_binding_row.blp:82 src/view/port_binding_row.blp:85
 msgid "Open in Browser"
-msgstr ""
+msgstr "Öppna i webbläsare"
 
 #: src/view/port_binding_row.rs:177
 msgid "Invalid URL"
-msgstr ""
+msgstr "Ogiltig webbadress"
 
 #: src/view/port_binding_row.rs:194 src/view/volume.rs:35
 msgid "Could not open link"
-msgstr ""
+msgstr "Kunde inte öppna länk"
 
 #: src/view/repo_tag_add_dialog.blp:12
 msgid "_Add"
-msgstr ""
+msgstr "_Lägg till"
 
 #: src/view/repo_tag_add_dialog.blp:23
 msgid "Repository Tag"
-msgstr ""
+msgstr "Tagg för arkiv"
 
 #: src/view/repo_tag_add_dialog.rs:90
 msgid "Repo tag must contain a colon “:”"
-msgstr ""
+msgstr "Repo taggen måste innehålla ett kolon  på:"
 
 #: src/view/repo_tag_push_action_view.rs:71
 #: src/view/repo_tag_push_opts_dialog.blp:34
 msgid "Push Image"
-msgstr ""
+msgstr "Tryck på bild"
 
 #: src/view/repo_tag_push_opts_dialog.blp:44
 msgid "_Push"
-msgstr ""
+msgstr "_Push"
 
 #: src/view/repo_tag_push_opts_dialog.blp:51
 msgid "Options"
-msgstr ""
+msgstr "Inställningar"
 
 #: src/view/repo_tag_push_opts_dialog.blp:55
 msgid "TLS Verify"
-msgstr ""
+msgstr "TLS verifiera"
 
 #: src/view/repo_tag_push_opts_dialog.blp:56
 msgid "Require TLS verification"
-msgstr ""
+msgstr "Kräv TLS-verifiering"
 
 #: src/view/repo_tag_push_opts_dialog.blp:70
 #: src/view/repo_tag_push_opts_dialog.blp:76
 msgid "Login"
-msgstr ""
+msgstr "Logga in"
 
 #: src/view/repo_tag_push_opts_dialog.blp:71
 msgid "Some registries require authentication"
-msgstr ""
+msgstr "Vissa register kräver behörighetskontroll"
 
 #: src/view/repo_tag_push_opts_dialog.blp:85
 msgid "Authentication"
-msgstr ""
+msgstr "Behörighetskontroll"
 
 #: src/view/repo_tag_push_opts_dialog.blp:95
 msgid "Basic"
-msgstr ""
+msgstr "Grundläggande"
 
 #: src/view/repo_tag_push_opts_dialog.blp:100
 #: src/view/repo_tag_push_opts_dialog.blp:120
 msgid "Token"
-msgstr ""
+msgstr "Token"
 
 #: src/view/repo_tag_push_opts_dialog.blp:108
 msgid "Username"
-msgstr ""
+msgstr "Användarnamn"
 
 #: src/view/repo_tag_push_opts_dialog.blp:114
 msgid "Password"
-msgstr ""
+msgstr "Lösenord"
 
 #: src/view/repo_tag_push_opts_dialog.blp:126
 msgid "Save Credentials"
-msgstr ""
+msgstr "Spara credentials"
 
 #: src/view/repo_tag_push_opts_dialog.rs:172
 msgid "Could not access keyring"
-msgstr ""
+msgstr "Kunde inte komma åt nyckelring"
 
 #: src/view/repo_tag_push_opts_dialog.rs:296
 msgid "Could not save credentials"
-msgstr ""
+msgstr "Kunde inte spara referenser"
 
 #: src/view/repo_tag_push_opts_dialog.rs:297
 msgid "Secret Service is not available"
-msgstr ""
+msgstr "Secret Service är inte tillgänglig"
 
 #: src/view/repo_tag_row.blp:6
-#, fuzzy
 msgid "_Copy to Clipboard"
-msgstr "Kopiera till urklipp"
+msgstr "_Kopiera till klippbordet"
 
 #: src/view/repo_tag_row.blp:11
 msgid "_Pull Latest"
-msgstr ""
+msgstr "_Pull Senaste"
 
 #: src/view/repo_tag_row.blp:16
 msgid "P_ush to Registry…"
-msgstr ""
+msgstr "P_ush till Register…"
 
 #: src/view/repo_tag_row.blp:23
 msgid "_Untag"
-msgstr ""
+msgstr "_Untag"
 
 #: src/view/repo_tag_row.blp:60 src/view/repo_tag_row.blp:64
-#, fuzzy
 msgid "Tag Actions"
-msgstr "Åtgärder"
+msgstr "Taggåtgärder"
 
 #: src/view/repo_tag_row.rs:164
 msgid "Could not untag image"
-msgstr ""
+msgstr "Kunde inte ta bort bilden"
 
 #: src/view/scalable_text_view_page.blp:81
 msgid "Loading content"
-msgstr ""
+msgstr "Laddar innehåll"
 
 #: src/view/scalable_text_view_page.blp:112
 msgid "Inspection output"
-msgstr ""
+msgstr "Inspektionsresultat"
 
 #: src/view/scalable_text_view_page.blp:114
 msgid ""
 "Use Control+F to search content. Press Escape to close search. Use "
 "Control+Plus, Control+Minus, and Control+0 to adjust zoom."
 msgstr ""
+"Använd Control+F för att söka innehåll. Tryck på Escape för att stänga "
+"sökningen. Använd Control+Plus, Control+Minus och Control+0 för att justera "
+"zoom."
 
 #: src/view/scalable_text_view_page.rs:274
 msgid "Image Inspection"
-msgstr ""
+msgstr "Bildinspektion"
 
 #: src/view/scalable_text_view_page.rs:281
 msgid "Container Inspection"
-msgstr ""
+msgstr "Inspektion av behållare"
 
 #: src/view/scalable_text_view_page.rs:282
 msgid "Container Kube Generation"
-msgstr ""
+msgstr "generering av container Kube"
 
 #: src/view/scalable_text_view_page.rs:292
 msgid "Pod Inspection"
-msgstr ""
+msgstr "Kartonginspektion"
 
 #: src/view/scalable_text_view_page.rs:293
 msgid "Pod Kube Generation"
-msgstr ""
+msgstr "Pod Kube- generering"
 
 #: src/view/scalable_text_view_page.rs:300
 msgid "Volume Inspection"
-msgstr ""
+msgstr "Volyminspektion"
 
 #: src/view/scalable_text_view_page.rs:307
 msgid "Detailed Information"
-msgstr ""
+msgstr "Detaljerad information"
 
 #: src/view/scalable_text_view_page.rs:335
 #, rust-format
 msgid "Could not set language to “{}”"
-msgstr ""
+msgstr "Kunde inte ställa in språk till {}"
 
 #: src/view/scalable_text_view_page.rs:419
 msgid "Inspection error"
-msgstr ""
+msgstr "Inspektionsfel"
 
 #: src/view/scalable_text_view_page.rs:420
 msgid "Kube generation error"
-msgstr ""
+msgstr "Fel vid generering av Kube"
 
 #: src/view/search_panel.blp:23
 msgid "Start typing to look for results"
-msgstr ""
+msgstr "Börja skriva för att leta efter resultat"
 
 #: src/view/search_panel.blp:32 src/widget/suggestion_entry_row.blp:68
 msgid "No Results Found"
-msgstr ""
+msgstr "Inga resultat hittades"
 
 #: src/view/search_panel.blp:33
 msgid "Try a different search term"
-msgstr ""
+msgstr "Prova ett annat sökord"
 
 #: src/view/shortcuts.blp:6
 msgctxt "shortcut window"
 msgid "General"
-msgstr ""
+msgstr "Allmänt"
 
 #: src/view/shortcuts.blp:9
 msgctxt "shortcut window"
 msgid "Show shortcuts"
-msgstr ""
+msgstr "Visa genvägar"
 
 #: src/view/shortcuts.blp:14
 msgctxt "shortcut window"
 msgid "Show menu"
-msgstr ""
+msgstr "Visa meny"
 
 #: src/view/shortcuts.blp:19
 msgctxt "shortcut window"
 msgid "Quit"
-msgstr ""
+msgstr "Sluta"
 
 #: src/view/shortcuts.blp:24
 msgctxt "shortcut window"
 msgid "Close window"
-msgstr ""
+msgstr "Stäng fönster"
 
 #: src/view/shortcuts.blp:29
 msgctxt "shortcut window"
 msgid "Close dialog"
-msgstr ""
+msgstr "Stäng dialogruta"
 
 #: src/view/shortcuts.blp:34
 msgctxt "shortcut window"
 msgid "Search"
-msgstr ""
+msgstr "Sök"
 
 #: src/view/shortcuts.blp:40
 msgctxt "shortcut window"
 msgid "Navigation"
-msgstr ""
+msgstr "Navigering"
 
 #: src/view/shortcuts.blp:43
 msgctxt "shortcut window"
 msgid "Go back"
-msgstr ""
+msgstr "Gå tillbaka"
 
 #: src/view/shortcuts.blp:48
 msgctxt "shortcut window"
 msgid "Return to main view"
-msgstr ""
+msgstr "Återvänd till huvudvyn"
 
 #: src/view/shortcuts.blp:54
 msgctxt "shortcut window"
 msgid "Container"
-msgstr ""
+msgstr "Behållare"
 
 #: src/view/shortcuts.blp:57
 msgctxt "shortcut window"
 msgid "Rename"
-msgstr ""
+msgstr "Byt namn"
 
 #: src/view/shortcuts.blp:62
 msgctxt "shortcut window"
 msgid "Commit"
-msgstr ""
+msgstr "Utskott"
 
 #: src/view/shortcuts.blp:67
 msgctxt "shortcut window"
 msgid "Download files"
-msgstr ""
+msgstr "Ladda ner filer"
 
 #: src/view/shortcuts.blp:72
 msgctxt "shortcut window"
 msgid "Upload files"
-msgstr ""
+msgstr "Ladda upp filer"
 
 #: src/view/shortcuts.blp:78
 msgctxt "shortcut window"
 msgid "Text View"
-msgstr ""
+msgstr "Textvy"
 
 #: src/view/shortcuts.blp:81 src/view/shortcuts.blp:100
 msgctxt "shortcut window"
 msgid "Zoom in"
-msgstr ""
+msgstr "Zooma in"
 
 #: src/view/shortcuts.blp:86 src/view/shortcuts.blp:105
 msgctxt "shortcut window"
 msgid "Zoom out"
-msgstr ""
+msgstr "Zooma ut"
 
 #: src/view/shortcuts.blp:91 src/view/shortcuts.blp:110
 msgctxt "shortcut window"
 msgid "Reset zoom"
-msgstr ""
+msgstr "Återställ zoom"
 
 #: src/view/shortcuts.blp:97
 msgctxt "shortcut window"
 msgid "Terminal"
-msgstr ""
+msgstr "Terminal"
 
 #: src/view/shortcuts.blp:115
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Copy selection to clipboard"
-msgstr "Kopiera till urklipp"
+msgstr "Kopiera markering till klippbordet"
 
 #: src/view/shortcuts.blp:120
 msgctxt "shortcut window"
 msgid "Paste from clipboard"
-msgstr ""
+msgstr "Klistra in från klippbordet"
 
 #: src/view/shortcuts.blp:126
 msgctxt "shortcut window"
 msgid "Podman"
-msgstr ""
+msgstr "Podman"
 
 #: src/view/shortcuts.blp:129
 msgctxt "shortcut window"
 msgid "Add a new connection"
-msgstr ""
+msgstr "Lägg till en ny anslutning"
 
 #: src/view/shortcuts.blp:134
 msgctxt "shortcut window"
 msgid "Create a new entity"
-msgstr ""
+msgstr "Skapa en ny enhet"
 
 #: src/view/top_page.rs:102
 msgid "Container Processes"
-msgstr ""
+msgstr "Behållarprocesser"
 
 #: src/view/top_page.rs:109
 msgid "Pod Processes"
-msgstr ""
+msgstr "Pod- processer"
 
 #: src/view/top_page.rs:127
 msgid "User"
-msgstr ""
+msgstr "Användare"
 
 #: src/view/top_page.rs:134
 msgid "PID"
-msgstr ""
+msgstr "PID- kod"
 
 #: src/view/top_page.rs:141
 msgid "PPID"
-msgstr ""
+msgstr "PPID-värde"
 
 #: src/view/top_page.rs:148
 msgid "%CPU"
-msgstr ""
+msgstr "%CPU"
 
 #: src/view/top_page.rs:155
 msgid "Elapsed"
-msgstr ""
+msgstr "Förfluten"
 
 #: src/view/top_page.rs:162
 msgid "TTY"
-msgstr ""
+msgstr "TYP"
 
 #: src/view/top_page.rs:169
 msgid "Time"
-msgstr ""
+msgstr "Tidpunkt"
 
 #: src/view/top_page.rs:540
 msgid "Killing pod processes is not supported"
-msgstr ""
+msgstr "Att döda kapselprocesser stöds inte"
 
 #: src/view/value_row.blp:5
 msgid "Argument"
-msgstr ""
+msgstr "Argument"
 
 #: src/view/value_row.blp:15 src/view/value_row.blp:18
 msgid "Remove Argument"
-msgstr ""
+msgstr "Ta bort argument"
 
 #: src/view/volume.rs:50
-#, fuzzy
 msgid "Delete Volume?"
-msgstr "Radera Container?"
+msgstr "Ta bort volym?"
 
 #. Translators: The "{}" is a placeholder for the container name.
 #: src/view/volume.rs:52
@@ -3108,264 +3056,266 @@ msgid ""
 "Volume is used by container “{}”. Deleting the volume will also delete these "
 "containers."
 msgstr ""
+"Volymen används av behållaren  på {}. Radering av volymen kommer också att "
+"ta bort dessa behållare."
 
 #. Translators: The "{}" is a placeholder for the volume name.
 #: src/view/volume.rs:78 src/view/volumes_panel.rs:680
 #, rust-format
 msgid "Could not delete volume “{}”"
-msgstr ""
+msgstr "Kunde inte ta bort volym  på {}"
 
 #: src/view/volume_create_action_view.rs:69
 #: src/view/volume_create_opts_dialog.blp:16 src/view/volumes_panel.blp:43
 #: src/view/volumes_panel.blp:46
 msgid "Create Volume"
-msgstr ""
+msgstr "Skapa volym"
 
 #: src/view/volume_details_page.blp:29 src/view/volume_details_page.blp:32
 #: src/view/volume_row.blp:75 src/view/volume_row.blp:78
 msgid "Delete Volume"
-msgstr ""
+msgstr "Ta bort volym"
 
 #: src/view/volume_details_page.blp:65
 msgid "Mount Path"
-msgstr ""
+msgstr "Montera sökväg"
 
 #: src/view/volume_details_page.blp:80
 msgid "Open in File Manager"
-msgstr ""
+msgstr "Öppna i filhanteraren"
 
 #: src/view/volume_details_page.blp:83
 msgid "Open mount path in file manager"
-msgstr ""
+msgstr "Öppna monteringssökväg i filhanteraren"
 
 #: src/view/volume_details_page.blp:112
-#, fuzzy
 msgid "Copy mount path to clipboard"
-msgstr "Kopiera till urklipp"
+msgstr "Kopiera sökväg till klippbordet"
 
 #: src/view/volume_details_page.blp:141
 msgid "View all volume properties in a structured text form"
-msgstr ""
+msgstr "Visa alla volymegenskaper i ett strukturerat textformulär"
 
 #: src/view/volume_details_page.rs:210
-#, fuzzy, rust-format
+#, rust-format
 msgid "Volume “{}” has been deleted"
-msgstr "Containern har blivit raderad"
+msgstr "Volym  på {} har tagits bort"
 
 #: src/view/volume_row.blp:25
 msgid "Select volume"
-msgstr ""
+msgstr "Välj volym"
 
 #: src/view/volume_row.rs:161
 #, rust-format
 msgid "{} old"
-msgstr ""
+msgstr "{} gamla"
 
 #: src/view/volumes_panel.blp:15
 msgid "Age"
-msgstr ""
+msgstr "Ålder"
 
 #: src/view/volumes_panel.blp:53 src/view/volumes_panel.blp:56
 msgid "Prune Unused Volumes"
-msgstr ""
+msgstr "Prune oanvända volymer"
 
 #: src/view/volumes_panel.blp:93
 msgid "Loading volumes"
-msgstr ""
+msgstr "Lastvolymer"
 
 #: src/view/volumes_panel.blp:161
 msgid "Selected volumes"
-msgstr ""
+msgstr "Valda volymer"
 
 #: src/view/volumes_panel.blp:214
 msgid "No Matching Volumes"
-msgstr ""
+msgstr "Inga matchande volymer"
 
 #: src/view/volumes_panel.blp:215
 msgid "All volumes are hidden by the current filter"
-msgstr ""
+msgstr "Alla volymer döljs av det aktuella filtret"
 
 #: src/view/volumes_panel.blp:225
 msgid "_Show All Volumes"
-msgstr ""
+msgstr "_Visa alla volymer"
 
 #: src/view/volumes_panel.blp:249
 msgid "Delete selected volumes"
-msgstr ""
+msgstr "Ta bort markerade volymer"
 
 #: src/view/volumes_panel.blp:281
 msgid "No Volumes Available"
-msgstr ""
+msgstr "Inga tillgängliga volymer"
 
 #: src/view/volumes_panel.blp:282
 msgid "Create a volume to get started"
-msgstr ""
+msgstr "Skapa en volym för att komma igång"
 
 #: src/view/volumes_panel.blp:292
 msgid "_Create Volume"
-msgstr ""
+msgstr "_Skapa volym"
 
 #: src/view/volumes_panel.rs:270
 msgid "1 volume, used"
-msgstr ""
+msgstr "1 volym använd"
 
 #: src/view/volumes_panel.rs:272
 msgid "1 volume, unused"
-msgstr ""
+msgstr "1 volym, oanvänd"
 
 #: src/view/volumes_panel.rs:276
 #, rust-format
 msgid "{} volumes total, {} unused"
 msgid_plural "{} volumes total, {} unused"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} volymer totalt, {} oanvänd"
+msgstr[1] "{} volymer totalt, {} oanvänd"
 
 #: src/view/volumes_panel.rs:303
 #, rust-format
 msgid "{} Selected Volume"
 msgid_plural "{} Selected Volumes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} vald volym"
+msgstr[1] "{} Selected Volumes"
 
 #: src/view/volumes_panel.rs:653
 msgid "Delete Selected Volumes?"
-msgstr ""
+msgstr "Ta bort markerade volymer?"
 
 #: src/view/volumes_panel.rs:655
 msgid ""
 "There may be containers associated with some of the volumes, which will also "
 "be removed"
 msgstr ""
+"Det kan finnas behållare förknippade med några av volymerna, som också "
+"kommer att tas bort"
 
 #: src/view/volumes_prune_opts_dialog.blp:50
 msgid "Consider all (local) volumes for pruning and not just anonymous volumes"
 msgstr ""
+"Tänk på alla (lokala) volymer för beskärning och inte bara anonyma volymer"
 
 #: src/view/volumes_prune_opts_dialog.blp:59
 msgid "Prune volumes created before this timestamp"
-msgstr ""
+msgstr "Prune-volymer skapade innan denna tidsstämpel"
 
 #: src/view/welcome_page.blp:47
 msgid "Welcome to Pods"
-msgstr ""
+msgstr "Välkommen till poddar"
 
 #: src/view/welcome_page.blp:54
 msgid "Create a new connection to Podman to get started"
-msgstr ""
+msgstr "Skapa en ny anslutning till Podman för att komma igång"
 
 #: src/view/welcome_page.blp:67
 msgid "_New Connection"
-msgstr ""
+msgstr "_Ny anslutning"
 
 #: src/view/window.rs:172 src/view/window.rs:306
-#, fuzzy
 msgid "Connection lost"
-msgstr "Anslutningar"
+msgstr "Anslutning förlorad"
 
 #: src/view/window.rs:214
-#, fuzzy
 msgid "Quit Pods?"
-msgstr "Rensa poddar"
+msgstr "Sluta poddar?"
 
 #: src/view/window.rs:215
 msgid "_Quit"
-msgstr ""
+msgstr "- Sluta."
 
 #: src/widget/action_state_indicator.blp:24
 msgid "In progress"
-msgstr ""
+msgstr "Pågående"
 
 #: src/widget/auto_scrolled_window.blp:20
 #: src/widget/auto_scrolled_window.blp:24
 msgid "Scroll to Bottom"
-msgstr ""
+msgstr "Rulla till botten"
 
 #: src/widget/date_time_row.blp:5
 msgid "Prune Until"
-msgstr ""
+msgstr "Prune tills"
 
 #: src/widget/date_time_row.blp:84
 msgid "AM"
-msgstr ""
+msgstr "AM"
 
 #: src/widget/date_time_row.blp:85
 msgid "PM"
-msgstr ""
+msgstr "Pm"
 
 #: src/widget/date_time_row.rs:151
 msgid "Invalid date format"
-msgstr ""
+msgstr "Ogiltigt datumformat"
 
 #: src/widget/main_menu_button.blp:6
 msgid "_Keyboard Shortcuts"
-msgstr ""
+msgstr "_ Tangentbordsgenvägar"
 
 #: src/widget/main_menu_button.blp:11
 msgid "_About Pods"
-msgstr ""
+msgstr "_Om poddar"
 
 #: src/widget/main_menu_button.blp:24 src/widget/main_menu_button.blp:27
 msgid "Main Menu"
-msgstr ""
+msgstr "Huvudmeny"
 
 #: src/widget/random_name_entry_row.blp:13
 #: src/widget/random_name_entry_row.blp:17
 msgid "Generate Random Name"
-msgstr ""
+msgstr "Skapa slumpmässigt namn"
 
 #: src/widget/source_view_search_widget.blp:18
 msgid "Previous Match (Ctrl+Shift+G)"
-msgstr ""
+msgstr "Föregående match (Ctrl+Shift+G)"
 
 #: src/widget/source_view_search_widget.blp:21
 msgid "Previous Match"
-msgstr ""
+msgstr "Föregående matchning"
 
 #: src/widget/source_view_search_widget.blp:28
 msgid "Next Match (Ctrl+G)"
-msgstr ""
+msgstr "Nästa match (Ctrl+G)"
 
 #: src/widget/source_view_search_widget.blp:32
 msgid "Next Match"
-msgstr ""
+msgstr "Nästa match"
 
 #: src/widget/source_view_search_widget.rs:160
 #, rust-format
 msgid "0 of {}"
-msgstr ""
+msgstr "0 för {}"
 
 #: src/widget/source_view_search_widget.rs:186
 #, rust-format
 msgid "{} of {}"
-msgstr ""
+msgstr "{} för {}"
 
 #: src/widget/suggestion_entry_row.blp:69
 msgid "Try a different term"
-msgstr ""
+msgstr "Prova en annan term"
 
 #: src/widget/text_search_entry.blp:32 src/widget/text_search_entry.blp:36
 msgid "Regular Expression"
-msgstr ""
+msgstr "Regelbundet uttryck"
 
 #: src/widget/text_search_entry.blp:43 src/widget/text_search_entry.blp:47
 msgid "Case Sensitive"
-msgstr ""
+msgstr "Känsligt fall"
 
 #: src/widget/text_search_entry.blp:54 src/widget/text_search_entry.blp:58
 msgid "Whole Word"
-msgstr ""
+msgstr "Hela ordet"
 
 #: src/widget/zoom_control.blp:20
 msgid "Zoom Out"
-msgstr ""
+msgstr "Zooma ut"
 
 #: src/widget/zoom_control.blp:31
 msgid "Reset Zoom"
-msgstr ""
+msgstr "Återställ zoom"
 
 #: src/widget/zoom_control.blp:44
 msgid "Zoom In"
-msgstr ""
+msgstr "Zooma in"
 
 #~ msgid "Manage your Podman containers"
 #~ msgstr "Hantera dina Podman-containrar"
