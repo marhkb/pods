@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: pods\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-20 14:59+0000\n"
-"PO-Revision-Date: 2026-12-29 03:58+0000\n"
+"PO-Revision-Date: 2026-12-30 05:51+0000\n"
 "Last-Translator: Stan SZLAPKA <stansz@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/pods/main/fr/>\n"
 "Language: fr\n"
@@ -65,8 +65,8 @@ msgstr "Chemin d'accès au dernier fichier de conteneur utilisé"
 #: src/view/images_prune_opts_dialog.blp:48
 msgid "Remove all images not in use by containers, not just dangling ones"
 msgstr ""
-"Supprimer toutes les images qui ne sont pas utilisées par les conteneurs, "
-"pas seulement celles en attente"
+"Supprimer toutes les images qui ne sont pas utilisées par des conteneurs, et "
+"pas seulement celles qui son orphelines"
 
 #: data/com.github.marhkb.Pods.gschema.xml.in:41
 msgid ""
@@ -2264,33 +2264,28 @@ msgid "Prune Unused Images"
 msgstr "Éliminer les images inutilisées"
 
 #: src/view/images_panel.blp:116
-#, fuzzy
 msgid "Loading images"
 msgstr "Télécharger l’image"
 
 #: src/view/images_panel.blp:184
-#, fuzzy
 msgid "Selected images"
-msgstr "_Sélectionner cette image"
+msgstr "Sélection d'images"
 
 #: src/view/images_panel.blp:237
-#, fuzzy
 msgid "No Matching Images"
-msgstr "Télécharger l’image"
+msgstr "Aucune image correspondante"
 
 #: src/view/images_panel.blp:238
 msgid "All images are hidden by the current filter"
 msgstr "Toutes les images sont masquées par le filtre actuel"
 
 #: src/view/images_panel.blp:248
-#, fuzzy
 msgid "_Show All Images"
-msgstr "Télécharger l’image"
+msgstr "_Afficher toutes les images"
 
 #: src/view/images_panel.blp:272
-#, fuzzy
 msgid "Delete selected images"
-msgstr "{} Image sélectionnée"
+msgstr "Supprimer les images sélectionnées"
 
 #: src/view/images_panel.blp:304
 msgid "No Images Available"
@@ -2343,9 +2338,9 @@ msgstr ""
 "supprimés"
 
 #: src/view/images_panel.rs:699
-#, fuzzy, rust-format
+#, rust-format
 msgid "Could not delete image “{}”"
-msgstr "Impossible de définir '{}' comme langue"
+msgstr "Impossible de supprimer l'image “{}”"
 
 #: src/view/images_prune_opts_dialog.blp:47
 #: src/view/volumes_prune_opts_dialog.blp:49
@@ -2357,22 +2352,20 @@ msgid "Prune External"
 msgstr "Eliminer les images externes"
 
 #: src/view/images_prune_opts_dialog.blp:53
-#, fuzzy
 msgid ""
 "Remove images even when they are used by external containers (e.g. by build "
 "containers)"
 msgstr ""
-"Supprimer les images même lorsqu’elles sont utilisées par des conteneurs "
-"externes (par exemple, par des conteneurs de construction (build containers))"
+"Supprimer les images même lorsqu'elles sont utilisées par des conteneurs "
+"externes (par exemple, par des conteneurs de compilation)"
 
 #: src/view/images_prune_opts_dialog.blp:62
 msgid "Prune images created before this timestamp"
 msgstr "Éliminer les images crées avant cet instant"
 
 #: src/view/info_panel.blp:29
-#, fuzzy
 msgid "Loading information"
-msgstr "Configuation"
+msgstr "Chargement des informations"
 
 #: src/view/info_panel.blp:44 src/view/info_panel.blp:146
 msgid "Version"
@@ -2413,18 +2406,16 @@ msgid "Driver"
 msgstr "Pilote"
 
 #: src/view/info_panel.blp:124
-#, fuzzy
 msgid "Root"
-msgstr "Lancer la racine"
+msgstr "Racine"
 
 #: src/view/info_panel.blp:130
 msgid "Cgroup"
 msgstr "Cgroup"
 
 #: src/view/info_panel.blp:155
-#, fuzzy
 msgid "Show Details"
-msgstr "Détails du Pod"
+msgstr "Afficher les détails"
 
 #: src/view/key_val_row.blp:18 src/view/key_val_row.blp:21
 #: src/view/key_val_row.rs:142
@@ -2432,9 +2423,8 @@ msgid "Key"
 msgstr "Clé"
 
 #: src/view/key_val_row.blp:22
-#, fuzzy
 msgid "Environment variable or label key"
-msgstr "Variables d'environement"
+msgstr "Variable d'environnement ou clé d'étiquette"
 
 #: src/view/key_val_row.blp:29 src/view/key_val_row.blp:32
 #: src/view/key_val_row.rs:142 src/view/value_row.rs:100
@@ -2459,16 +2449,14 @@ msgstr "Lier"
 
 #: src/view/mount_row.blp:97 src/view/mount_row.blp:107
 #: src/view/volume_details_page.blp:5 src/view/volume_details_page.blp:12
-#, fuzzy
 msgid "Volume"
-msgstr "Volumes"
+msgstr "Volume"
 
 #: src/view/mount_row.blp:120
 msgid "SELinux"
 msgstr "SELinux"
 
 #: src/view/mount_row.blp:124
-#, fuzzy
 msgid "No Label"
 msgstr "Pas d'étiquette"
 
@@ -2481,39 +2469,32 @@ msgid "Private"
 msgstr "Privé"
 
 #: src/view/pod.rs:42 src/view/pods_panel.rs:697
-#, fuzzy
 msgid "Could not start pod"
-msgstr "Erreur lors du démarrage du pod"
+msgstr "Impossible de démarrer le conteneur"
 
 #: src/view/pod.rs:43 src/view/pods_panel.rs:730 src/view/pods_panel.rs:758
-#, fuzzy
 msgid "Could not stop pod"
-msgstr "Erreur lors de l'arrêt du pod"
+msgstr "Impossible d'arrêter le conteneur"
 
 #: src/view/pod.rs:44 src/view/pods_panel.rs:728
-#, fuzzy
 msgid "Could not kill pod"
-msgstr "Erreur lors de l’interruption du pod"
+msgstr "Impossible de détruire le conteneur"
 
 #: src/view/pod.rs:45 src/view/pods_panel.rs:786
-#, fuzzy
 msgid "Could not restart pod"
-msgstr "Erreur lors du redémarrage du pod"
+msgstr "Impossible de redémarrer le conteneur"
 
 #: src/view/pod.rs:46
-#, fuzzy
 msgid "Could not pause pod"
-msgstr "Erreur lors de la suspension du pod"
+msgstr "Impossible de mettre le conteneur en pause"
 
 #: src/view/pod.rs:47 src/view/pods_panel.rs:682
-#, fuzzy
 msgid "Could not resume pod"
-msgstr "Erreur lors de la reprise du pod"
+msgstr "Impossible de reprendre le pod"
 
 #: src/view/pod.rs:48 src/view/pods_panel.rs:843
-#, fuzzy
 msgid "Could not delete pod"
-msgstr "Erreur lors de la suppression du pod"
+msgstr "Impossible de supprimer le pod"
 
 #: src/view/pod.rs:58
 msgid "Delete Pod?"
@@ -2521,13 +2502,13 @@ msgstr "Supprimer le Pod ?"
 
 #. Translators: The "{}" is a placeholder for the container name.
 #: src/view/pod.rs:60
-#, fuzzy, rust-format
+#, rust-format
 msgid ""
 "Pod contains container “{}”. Deleting the pod will also delete all its "
 "containers."
 msgstr ""
-"Le pod contient un conteneur. La suppression du pod entraînera la "
-"suppression de tous ses conteneurs."
+"Le pod contient le conteneur \"{}\". La suppression du pod entraînera "
+"également la suppression de tous ses conteneurs."
 
 #: src/view/pod_create_action_view.rs:69 src/view/pod_create_opts_dialog.blp:16
 #: src/view/pods_panel.blp:44 src/view/pods_panel.blp:47
@@ -2545,9 +2526,8 @@ msgid "Infra"
 msgstr "Infra"
 
 #: src/view/pod_create_opts_dialog.blp:100
-#, fuzzy
 msgid "Disable /etc/resolv.conf Management"
-msgstr "Désactiver la gestion /etc/resolv.conf"
+msgstr "Désactiver la gestion du fichier /etc/resolv.conf"
 
 #: src/view/pod_create_opts_dialog.blp:108
 msgid "Pod Create Command"
@@ -2575,14 +2555,12 @@ msgid "IP"
 msgstr "IP"
 
 #: src/view/pod_create_opts_dialog.rs:146
-#, fuzzy
 msgid "Add Host"
-msgstr "Hôtes"
+msgstr "Ajouter un hôte"
 
 #: src/view/pod_create_opts_dialog.rs:169
-#, fuzzy
 msgid "Add Device"
-msgstr "Appareils"
+msgstr "Ajouter un appareil"
 
 #: src/view/pod_details_page.blp:263
 msgid "View all pod properties in a structured text form"
@@ -2597,12 +2575,11 @@ msgid "View processes of the pod"
 msgstr "Afficher les processus du conteneur"
 
 #: src/view/pod_details_page.rs:250
-#, fuzzy
 msgid "Could not load pod details"
-msgstr "Erreur lors du chargement des données du pod"
+msgstr "Impossible de charger les détails du conteneur"
 
 #: src/view/pod_details_page.rs:288
-#, fuzzy, rust-format
+#, rust-format
 msgid "Pod “{}” has been deleted"
 msgstr "Le pod \"{}\" a été supprimé"
 
@@ -2611,55 +2588,48 @@ msgid "Pod Actions"
 msgstr "Actions du pod"
 
 #: src/view/pod_row.blp:27
-#, fuzzy
 msgid "Select pod"
-msgstr "{} Pod Sélectionné"
+msgstr "Conteneur sélectionné"
 
 #: src/view/pods_panel.blp:54 src/view/pods_panel.blp:57
 msgid "Prune Stopped Pods"
 msgstr "Éliminer les conteneurs arrêtés"
 
 #: src/view/pods_panel.blp:94
-#, fuzzy
 msgid "Loading pods"
-msgstr "Erreur lors du chargement des données du pod"
+msgstr "Chargement des conteneurs"
 
 #: src/view/pods_panel.blp:162
-#, fuzzy
 msgid "Selected pods"
-msgstr "{} Pod Sélectionné"
+msgstr "Conteneurs sélectionnés"
 
 #: src/view/pods_panel.blp:215
-#, fuzzy
 msgid "No Matching Pods"
-msgstr "_Afficher uniquement les conteneurs en cours d'exécution"
+msgstr "Aucun conteneurs correspondant"
 
 #: src/view/pods_panel.blp:216
 msgid "All pods are hidden by the current filter"
 msgstr "Tous les pods sont masqués par le filtre actuel"
 
 #: src/view/pods_panel.blp:226
-#, fuzzy
 msgid "_Show All Pods"
-msgstr "_Afficher uniquement les conteneurs en cours d'exécution"
+msgstr "_Afficher tous les conteneurs"
 
 #: src/view/pods_panel.blp:300
 msgid "Start or resume selected pods"
 msgstr "Démarrer ou relancer les pods sélectionnés"
 
 #: src/view/pods_panel.blp:320
-#, fuzzy
 msgid "Stop selected pods"
-msgstr "{} Pod Sélectionné"
+msgstr "Arrêter les pods sélectionnés"
 
 #: src/view/pods_panel.blp:396
 msgid "No Pods Available"
 msgstr "Aucun pods de disponible"
 
 #: src/view/pods_panel.blp:397
-#, fuzzy
 msgid "Create a pod to get started"
-msgstr "Vérification de la connexion au service Podman"
+msgstr "Créez un pod pour commencer"
 
 #: src/view/pods_panel.blp:407
 msgid "_Create Pod"
@@ -2701,9 +2671,8 @@ msgstr "Tous les conteneurs arrêtés seront également supprimés"
 
 #: src/view/port_binding_creation_row.blp:74
 #: src/view/port_binding_creation_row.blp:77
-#, fuzzy
 msgid "Remove Port Binding"
-msgstr "Mappage de ports"
+msgstr "Supprimer la liaison de port"
 
 #: src/view/port_binding_creation_row.blp:84
 msgid "Protocol"
@@ -2722,14 +2691,12 @@ msgid "SCTP"
 msgstr "SCTP"
 
 #: src/view/port_binding_creation_row.blp:96
-#, fuzzy
 msgid "IP Address"
 msgstr "Addresse IP"
 
 #: src/view/port_binding_creation_row.blp:100
-#, fuzzy
 msgid "Host Port"
-msgstr "Port de l'hôte"
+msgstr "Port hôte"
 
 #: src/view/port_binding_creation_row.blp:101
 msgid "If 0, a random port is assigned on the host (guaranteed above 1024)"
@@ -2738,14 +2705,12 @@ msgstr ""
 "1024)"
 
 #: src/view/port_binding_creation_row.blp:113
-#, fuzzy
 msgid "Target Port"
-msgstr "Port de l'hôte"
+msgstr "Port de destination"
 
 #: src/view/port_binding_row.blp:25
-#, fuzzy
 msgid "Host"
-msgstr "Hôtes"
+msgstr "Hôte"
 
 #: src/view/port_binding_row.blp:82 src/view/port_binding_row.blp:85
 msgid "Open in Browser"
@@ -2798,7 +2763,6 @@ msgid "Login"
 msgstr "Login"
 
 #: src/view/repo_tag_push_opts_dialog.blp:71
-#, fuzzy
 msgid "Some registries require authentication"
 msgstr "Certains registres demandent une authentification"
 
@@ -2828,57 +2792,48 @@ msgid "Save Credentials"
 msgstr "Enregistrer les données d'identification"
 
 #: src/view/repo_tag_push_opts_dialog.rs:172
-#, fuzzy
 msgid "Could not access keyring"
-msgstr "Erreur d'accès au trousseau de clés"
+msgstr "Impossible d'accéder au trousseau de clés"
 
 #: src/view/repo_tag_push_opts_dialog.rs:296
-#, fuzzy
 msgid "Could not save credentials"
-msgstr "Erreur lors de la sauvegarde des journaux"
+msgstr "Impossible d'enregistrer les identifiants"
 
 #: src/view/repo_tag_push_opts_dialog.rs:297
-#, fuzzy
 msgid "Secret Service is not available"
-msgstr "Le service de secrets n'est pas disponible"
+msgstr "Le Service secret n'est pas disponible"
 
 #: src/view/repo_tag_row.blp:6
-#, fuzzy
 msgid "_Copy to Clipboard"
-msgstr "Copier dans le presse-papiers"
+msgstr "_Copier dans le presse-papiers"
 
 #: src/view/repo_tag_row.blp:11
-#, fuzzy
 msgid "_Pull Latest"
-msgstr "Télécharger l'image la plus récente"
+msgstr "_Récupérer la dernière version"
 
 #: src/view/repo_tag_row.blp:16
 msgid "P_ush to Registry…"
 msgstr "Enregistrer dans le registre…"
 
 #: src/view/repo_tag_row.blp:23
-#, fuzzy
 msgid "_Untag"
-msgstr "Démarquer"
+msgstr "Enlever la balise"
 
 #: src/view/repo_tag_row.blp:60 src/view/repo_tag_row.blp:64
-#, fuzzy
 msgid "Tag Actions"
-msgstr "Inspection de l’image"
+msgstr "Balise Actions"
 
 #: src/view/repo_tag_row.rs:164
-#, fuzzy
 msgid "Could not untag image"
-msgstr "Erreur lors du détagage d'une image"
+msgstr "Impossible de supprimer la balise de l'image"
 
 #: src/view/scalable_text_view_page.blp:81
 msgid "Loading content"
 msgstr "Chargement du contenu"
 
 #: src/view/scalable_text_view_page.blp:112
-#, fuzzy
 msgid "Inspection output"
-msgstr "Inspection"
+msgstr "Résultats de l'inspection"
 
 #: src/view/scalable_text_view_page.blp:114
 msgid ""
@@ -2910,19 +2865,17 @@ msgid "Pod Kube Generation"
 msgstr "Génération de Pod Kube"
 
 #: src/view/scalable_text_view_page.rs:300
-#, fuzzy
 msgid "Volume Inspection"
-msgstr "Inspection de l’image"
+msgstr "Inspection du Volume"
 
 #: src/view/scalable_text_view_page.rs:307
-#, fuzzy
 msgid "Detailed Information"
-msgstr "Configuation"
+msgstr "Informations détaillées"
 
 #: src/view/scalable_text_view_page.rs:335
-#, fuzzy, rust-format
+#, rust-format
 msgid "Could not set language to “{}”"
-msgstr "Impossible de définir '{}' comme langue"
+msgstr "Impossible de définir la langue sur “{}”"
 
 #: src/view/scalable_text_view_page.rs:419
 msgid "Inspection error"
@@ -2941,9 +2894,8 @@ msgid "No Results Found"
 msgstr "Aucun résultat trouvé"
 
 #: src/view/search_panel.blp:33
-#, fuzzy
 msgid "Try a different search term"
-msgstr "Aucune image sélectionnée"
+msgstr "Essayez un autre terme de recherche"
 
 #: src/view/shortcuts.blp:6
 msgctxt "shortcut window"
@@ -2951,7 +2903,6 @@ msgid "General"
 msgstr "Général"
 
 #: src/view/shortcuts.blp:9
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Show shortcuts"
 msgstr "Afficher les raccourcis"
@@ -2967,10 +2918,9 @@ msgid "Quit"
 msgstr "Quitter"
 
 #: src/view/shortcuts.blp:24
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Close window"
-msgstr "Fenêtre principale"
+msgstr "Fermer la fenêtre"
 
 #: src/view/shortcuts.blp:29
 msgctxt "shortcut window"
@@ -3023,10 +2973,9 @@ msgid "Upload files"
 msgstr "Envoyer des fichiers"
 
 #: src/view/shortcuts.blp:78
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Text View"
-msgstr "Vue du texte"
+msgstr "Affichage du texte"
 
 #: src/view/shortcuts.blp:81 src/view/shortcuts.blp:100
 msgctxt "shortcut window"
@@ -3049,7 +2998,6 @@ msgid "Terminal"
 msgstr "Terminal"
 
 #: src/view/shortcuts.blp:115
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Copy selection to clipboard"
 msgstr "Copier la sélection dans le presse-papiers"
@@ -3107,23 +3055,20 @@ msgid "TTY"
 msgstr "TTY"
 
 #: src/view/top_page.rs:169
-#, fuzzy
 msgid "Time"
-msgstr "Délai d’expiration"
+msgstr "Délai"
 
 #: src/view/top_page.rs:540
-#, fuzzy
 msgid "Killing pod processes is not supported"
-msgstr "La suppression des processus pod n'est pas supportée"
+msgstr "Supprimer des processus conteneur n'est pas prise en charge"
 
 #: src/view/value_row.blp:5
 msgid "Argument"
 msgstr "Argument"
 
 #: src/view/value_row.blp:15 src/view/value_row.blp:18
-#, fuzzy
 msgid "Remove Argument"
-msgstr "Argument"
+msgstr "Supprimer l'argument"
 
 #: src/view/volume.rs:50
 msgid "Delete Volume?"
@@ -3131,27 +3076,26 @@ msgstr "Supprimer le volume ?"
 
 #. Translators: The "{}" is a placeholder for the container name.
 #: src/view/volume.rs:52
-#, fuzzy, rust-format
+#, rust-format
 msgid ""
 "Volume is used by container “{}”. Deleting the volume will also delete these "
 "containers."
 msgstr ""
-"L’image est utilisée par le conteneur <b>{}</b>. La suppression de l’image "
+"L’image est utilisée par le conteneur “{}”. La suppression de l’image "
 "entraîne également la suppression de tous les conteneurs qui lui sont "
 "associés."
 
 #. Translators: The "{}" is a placeholder for the volume name.
 #: src/view/volume.rs:78 src/view/volumes_panel.rs:680
-#, fuzzy, rust-format
+#, rust-format
 msgid "Could not delete volume “{}”"
-msgstr "Erreur lors de la suppression de l'image '{}'"
+msgstr "Impossible de supprimer le volume “{}”"
 
 #: src/view/volume_create_action_view.rs:69
 #: src/view/volume_create_opts_dialog.blp:16 src/view/volumes_panel.blp:43
 #: src/view/volumes_panel.blp:46
-#, fuzzy
 msgid "Create Volume"
-msgstr "Image distante"
+msgstr "Créer un volume"
 
 #: src/view/volume_details_page.blp:29 src/view/volume_details_page.blp:32
 #: src/view/volume_row.blp:75 src/view/volume_row.blp:78
@@ -3159,9 +3103,8 @@ msgid "Delete Volume"
 msgstr "Supprimer un volume"
 
 #: src/view/volume_details_page.blp:65
-#, fuzzy
 msgid "Mount Path"
-msgstr "Chemin de l’hôte"
+msgstr "Chemin d'accès du montage"
 
 #: src/view/volume_details_page.blp:80
 msgid "Open in File Manager"
@@ -3172,23 +3115,21 @@ msgid "Open mount path in file manager"
 msgstr "Ouvrir le chemin d'accès au volume dans le gestionnaire de fichiers"
 
 #: src/view/volume_details_page.blp:112
-#, fuzzy
 msgid "Copy mount path to clipboard"
-msgstr "Copier dans le presse-papiers"
+msgstr "Copier le chemin d'accès du montage dans le presse-papiers"
 
 #: src/view/volume_details_page.blp:141
 msgid "View all volume properties in a structured text form"
 msgstr "Afficher toutes les propriétés du volume sous forme de texte structuré"
 
 #: src/view/volume_details_page.rs:210
-#, fuzzy, rust-format
+#, rust-format
 msgid "Volume “{}” has been deleted"
-msgstr "L’image '{}' a été supprimée"
+msgstr "Le Volume “{}” a été supprimée"
 
 #: src/view/volume_row.blp:25
-#, fuzzy
 msgid "Select volume"
-msgstr "Sélectionnez Aucun"
+msgstr "Sélectionner un volume"
 
 #: src/view/volume_row.rs:161
 #, rust-format
@@ -3204,71 +3145,62 @@ msgid "Prune Unused Volumes"
 msgstr "Éliminer les volumes inutilisées"
 
 #: src/view/volumes_panel.blp:93
-#, fuzzy
 msgid "Loading volumes"
-msgstr "Erreur lors du chargement {}"
+msgstr "Chargement des volumes"
 
 #: src/view/volumes_panel.blp:161
-#, fuzzy
 msgid "Selected volumes"
-msgstr "Sélectionnez Aucun"
+msgstr "Volumes sélectionnés"
 
 #: src/view/volumes_panel.blp:214
-#, fuzzy
 msgid "No Matching Volumes"
-msgstr "Image distante"
+msgstr "Aucun volume correspondant"
 
 #: src/view/volumes_panel.blp:215
 msgid "All volumes are hidden by the current filter"
 msgstr "Tous les volumes sont masqués par le filtre actuel"
 
 #: src/view/volumes_panel.blp:225
-#, fuzzy
 msgid "_Show All Volumes"
-msgstr "Sélectionnez Aucun"
+msgstr "_Afficher tous les volumes"
 
 #: src/view/volumes_panel.blp:249
-#, fuzzy
 msgid "Delete selected volumes"
-msgstr "{} Image sélectionnée"
+msgstr "Supprimer les volumes sélectionnés"
 
 #: src/view/volumes_panel.blp:281
-#, fuzzy
 msgid "No Volumes Available"
-msgstr "Aucune image trouvée"
+msgstr "Aucun volume disponible"
 
 #: src/view/volumes_panel.blp:282
-#, fuzzy
 msgid "Create a volume to get started"
-msgstr "Vérification de la connexion au service Podman"
+msgstr "Créez un volume pour commencer"
 
 #: src/view/volumes_panel.blp:292
 msgid "_Create Volume"
 msgstr "_Créer un volume"
 
 #: src/view/volumes_panel.rs:270
-#, fuzzy
 msgid "1 volume, used"
-msgstr "1 image, utilisée"
+msgstr "1 volume, utilisée"
 
 #: src/view/volumes_panel.rs:272
-#, fuzzy
 msgid "1 volume, unused"
-msgstr "1 image, inutilisée"
+msgstr "1 volume, inutilisé"
 
 #: src/view/volumes_panel.rs:276
-#, fuzzy, rust-format
+#, rust-format
 msgid "{} volumes total, {} unused"
 msgid_plural "{} volumes total, {} unused"
-msgstr[0] "{} image totale, {} {} inutilisé, {}"
-msgstr[1] "{} images totales, {} {} inutilisés, {}"
+msgstr[0] "{} volume total, {} {} inutilisé, {}"
+msgstr[1] "{} volumes totaux, {} {} inutilisés, {}"
 
 #: src/view/volumes_panel.rs:303
-#, fuzzy, rust-format
+#, rust-format
 msgid "{} Selected Volume"
 msgid_plural "{} Selected Volumes"
-msgstr[0] "{} Image sélectionnée"
-msgstr[1] "{} Images sélectionnées"
+msgstr[0] "{} Volume sélectionné"
+msgstr[1] "{} Volumes sélectionnés"
 
 #: src/view/volumes_panel.rs:653
 msgid "Delete Selected Volumes?"
@@ -3297,9 +3229,8 @@ msgid "Welcome to Pods"
 msgstr "Bienvenue sur Pods"
 
 #: src/view/welcome_page.blp:54
-#, fuzzy
 msgid "Create a new connection to Podman to get started"
-msgstr "Vérification de la connexion au service Podman"
+msgstr "Créez une nouvelle connexion à Podman pour commencer"
 
 #: src/view/welcome_page.blp:67
 msgid "_New Connection"
@@ -3314,9 +3245,8 @@ msgid "Quit Pods?"
 msgstr "Arrêter les Pods ?"
 
 #: src/view/window.rs:215
-#, fuzzy
 msgid "_Quit"
-msgstr "Quitter"
+msgstr "_Quitter"
 
 #: src/widget/action_state_indicator.blp:24
 msgid "In progress"
@@ -3324,7 +3254,6 @@ msgstr "En cours"
 
 #: src/widget/auto_scrolled_window.blp:20
 #: src/widget/auto_scrolled_window.blp:24
-#, fuzzy
 msgid "Scroll to Bottom"
 msgstr "Défiler vers le bas"
 
@@ -3353,9 +3282,8 @@ msgid "_About Pods"
 msgstr "_À propos de Pods"
 
 #: src/widget/main_menu_button.blp:24 src/widget/main_menu_button.blp:27
-#, fuzzy
 msgid "Main Menu"
-msgstr "Vue principale"
+msgstr "Menu principal"
 
 #: src/widget/random_name_entry_row.blp:13
 #: src/widget/random_name_entry_row.blp:17
@@ -3363,19 +3291,16 @@ msgid "Generate Random Name"
 msgstr "Générer un nom aléatoire"
 
 #: src/widget/source_view_search_widget.blp:18
-#, fuzzy
 msgid "Previous Match (Ctrl+Shift+G)"
-msgstr "Précédent (Ctrl + Maj + G)"
+msgstr "Cible précédente (Ctrl + Maj + G)"
 
 #: src/widget/source_view_search_widget.blp:21
-#, fuzzy
 msgid "Previous Match"
-msgstr "Partie précédente"
+msgstr "Cible précédente"
 
 #: src/widget/source_view_search_widget.blp:28
-#, fuzzy
 msgid "Next Match (Ctrl+G)"
-msgstr "Suivant (Ctrl+G)"
+msgstr "Cible suivante (Ctrl+G)"
 
 #: src/widget/source_view_search_widget.blp:32
 msgid "Next Match"
@@ -3408,17 +3333,14 @@ msgid "Whole Word"
 msgstr "Mot entier"
 
 #: src/widget/zoom_control.blp:20
-#, fuzzy
 msgid "Zoom Out"
 msgstr "Dézoomer"
 
 #: src/widget/zoom_control.blp:31
-#, fuzzy
 msgid "Reset Zoom"
 msgstr "Réinitialiser le zoom"
 
 #: src/widget/zoom_control.blp:44
-#, fuzzy
 msgid "Zoom In"
 msgstr "Agrandir"
 
