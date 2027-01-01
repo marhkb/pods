@@ -16,6 +16,7 @@ pub(crate) struct ContainerCreateOpts {
     pub(crate) mounts: Vec<ContainerCreateMountOpts>,
     #[default(names::Generator::default().next().unwrap_or_default())]
     pub(crate) name: String,
+    pub(crate) network: Option<String>,
     // Podman only
     pub(crate) pod: Option<String>,
     pub(crate) ports: Vec<engine::dto::PortBinding>,
@@ -68,6 +69,7 @@ impl From<ContainerCreateOpts>
                     .collect(),
             ),
             memory: value.memory_limit.map(|memory_limit| memory_limit as i64),
+            network_mode: value.network,
             port_bindings: Some(port_bindings),
             privileged: Some(value.privileged),
             restart_policy: value.restart_policy.into(),
@@ -144,7 +146,18 @@ impl From<ContainerCreateOpts> for podman_api::opts::ContainerCreateOpts {
 
         match value.pod {
             Some(pod) => builder.pod(pod),
-            None => builder.portmappings(value.ports.into_iter().map(Into::into)),
+            None => {
+                if let Some(network) = value.network {
+                    builder = builder
+                        .net_namespace(podman_api::models::Namespace {
+                            nsmode: Some("bridge".to_owned()),
+                            value: None,
+                        })
+                        .networks([(network, serde_json::json!({}))]);
+                }
+
+                builder.portmappings(value.ports.into_iter().map(Into::into))
+            }
         }
         .build()
     }

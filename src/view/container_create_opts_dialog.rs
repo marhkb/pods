@@ -33,6 +33,7 @@ mod imp {
         pub(super) volumes: OnceCell<gio::ListStore>,
         pub(super) env_vars: OnceCell<gio::ListStore>,
         pub(super) labels: OnceCell<gio::ListStore>,
+        pub(super) networks: OnceCell<gtk::StringList>,
 
         #[property(get, set, construct_only, nullable)]
         pub(super) client: glib::WeakRef<model::Client>,
@@ -45,6 +46,8 @@ mod imp {
         pub(super) image_suggestion_entry_row: TemplateChild<view::ImageSuggestionEntryRow>,
         #[template_child]
         pub(super) pod_selection_combo_row: TemplateChild<view::PodSelectionComboRow>,
+        #[template_child]
+        pub(super) network_combo_row: TemplateChild<adw::ComboRow>,
         #[template_child]
         pub(super) pull_latest_image_switch_row: TemplateChild<adw::SwitchRow>,
         #[template_child]
@@ -138,7 +141,7 @@ mod imp {
 
             let obj = &*self.obj();
 
-            gtk::ClosureExpression::new::<bool>(
+            let no_pod_expr = gtk::ClosureExpression::new::<bool>(
                 [
                     self.pod_selection_combo_row.property_expression("active"),
                     self.pod_selection_combo_row
@@ -148,8 +151,10 @@ mod imp {
                     |_: Option<Self::Type>, active: bool, pod: Option<&model::Pod>| !active
                         || pod.is_none()
                 ),
-            )
-            .bind(
+            );
+            // Containers in a pod share the network of the pod.
+            no_pod_expr.bind(&self.network_combo_row.get(), "visible", Some(obj));
+            no_pod_expr.bind(
                 &self.port_mapping_preferences_group.get(),
                 "visible",
                 Some(obj),
@@ -201,6 +206,13 @@ mod imp {
             self.name_entry_row.set_text(&opts.name);
             self.image_suggestion_entry_row.set_text(&opts.image);
             self.pod_selection_combo_row.select_pod(opts.pod.as_deref());
+            self.network_combo_row.set_model(Some(self.networks()));
+            if let Some(position) = opts.network.as_deref().and_then(|network| {
+                (1..self.networks().n_items())
+                    .find(|position| self.networks().string(*position).as_deref() == Some(network))
+            }) {
+                self.network_combo_row.set_selected(position);
+            }
             self.pull_latest_image_switch_row
                 .set_active(opts.pull_latest);
             self.terminal_switch_row.set_active(opts.terminal);
@@ -281,6 +293,27 @@ mod imp {
         pub(super) fn volumes(&self) -> &gio::ListStore {
             self.volumes
                 .get_or_init(gio::ListStore::new::<model::Mount>)
+        }
+
+        /// The first item stands for the default network of the engine.
+        pub(super) fn networks(&self) -> &gtk::StringList {
+            self.networks.get_or_init(|| {
+                let mut names = self
+                    .obj()
+                    .client()
+                    .map(|client| {
+                        client
+                            .networks()
+                            .iter::<model::Network>()
+                            .map(Result::unwrap)
+                            .map(|network| network.name())
+                            .collect::<Vec<_>>()
+                    })
+                    .unwrap_or_default();
+                names.sort_by_key(|name| name.to_lowercase());
+
+                std::iter::once(gettext("Default")).chain(names).collect()
+            })
         }
 
         pub(super) fn env_vars(&self) -> &gio::ListStore {
@@ -375,6 +408,10 @@ impl ContainerCreateOptsDialog {
                 })
                 .collect(),
             name: imp.name_entry_row.text().into(),
+            network: Some(imp.network_combo_row.selected())
+                .filter(|position| *position > 0)
+                .and_then(|position| imp.networks().string(position))
+                .map(Into::into),
             pod: imp
                 .pod_selection_combo_row
                 .active()
