@@ -28,6 +28,7 @@ use crate::utils;
 use crate::view;
 
 const ACTION_CREATE_NETWORK: &str = "networks-panel.create-network";
+const ACTION_PRUNE_NETWORKS: &str = "networks-panel.prune-networks";
 const ACTION_TOGGLE_NETWORKS_VIEW: &str = "networks-panel.toggle-networks-view";
 const ACTION_ENTER_SELECTION_MODE: &str = "networks-panel.enter-selection-mode";
 const ACTION_EXIT_SELECTION_MODE: &str = "networks-panel.exit-selection-mode";
@@ -193,6 +194,10 @@ mod imp {
             );
             klass.install_action(ACTION_CREATE_NETWORK, None, move |widget, _, _| {
                 widget.show_create_dialog();
+            });
+
+            klass.install_action(ACTION_PRUNE_NETWORKS, None, |widget, _, _| {
+                widget.show_prune_dialog();
             });
 
             klass.install_action(ACTION_TOGGLE_NETWORKS_VIEW, None, |widget, _, _| {
@@ -635,6 +640,12 @@ impl NetworksPanel {
     pub(crate) fn show_create_dialog(&self) {
         if let Some(client) = self.client() {
             view::NetworkCreateOptsDialog::from(&client).present(Some(self));
+        }
+    }
+
+    pub(crate) fn show_prune_dialog(&self) {
+        if let Some(client) = self.client() {
+            view::NetworksPruneOptsDialog::from(&client).present(Some(self));
         }
     }
 

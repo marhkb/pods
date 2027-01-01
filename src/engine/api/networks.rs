@@ -50,4 +50,24 @@ impl Networks {
                 .map(|networks| networks.into_iter().map(Into::into).collect()),
         }
     }
+
+    pub(crate) async fn prune(
+        &self,
+        opts: engine::opts::NetworksPruneOpts,
+    ) -> anyhow::Result<engine::dto::NetworksPruneReport> {
+        match self {
+            Self::Docker(docker) => docker
+                .prune_networks(Some(bollard::query_parameters::PruneNetworksOptions::from(
+                    opts,
+                )))
+                .await
+                .map_err(anyhow::Error::from)
+                .map(Into::into),
+            Self::Podman(networks) => networks
+                .prune(&opts.into())
+                .await
+                .map_err(anyhow::Error::from)
+                .map(Into::into),
+        }
+    }
 }

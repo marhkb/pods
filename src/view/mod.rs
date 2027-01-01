@@ -67,6 +67,8 @@ mod network_row;
 mod networks_grid_view;
 mod networks_list_view;
 mod networks_panel;
+mod networks_prune_action_view;
+mod networks_prune_opts_dialog;
 mod pod;
 mod pod_create_action_view;
 mod pod_create_opts_dialog;
@@ -175,6 +177,8 @@ export_gobjects![
     pub(crate) use self::networks_grid_view::NetworksGridView;
     pub(crate) use self::networks_list_view::NetworksListView;
     pub(crate) use self::networks_panel::NetworksPanel;
+    pub(crate) use self::networks_prune_action_view::NetworksPruneActionView;
+    pub(crate) use self::networks_prune_opts_dialog::NetworksPruneOptsDialog;
     pub(crate) use self::pod_create_action_view::PodCreateActionView;
     pub(crate) use self::pod_create_opts_dialog::PodCreateOptsDialog;
     pub(crate) use self::pod_details_page::PodDetailsPage;

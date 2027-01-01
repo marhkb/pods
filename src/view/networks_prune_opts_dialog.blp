@@ -1,0 +1,55 @@
+using Gtk 4.0;
+using Adw 1;
+
+SizeGroup {
+  mode: horizontal;
+
+  widgets [
+    cancel_button,
+    prune_button,
+  ]
+}
+
+template $PdsNetworksPruneOptsDialog: Adw.Dialog {
+  title: _("Prune Networks");
+  width-request: 360;
+
+  Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
+      show-end-title-buttons: false;
+      show-start-title-buttons: false;
+
+      [start]
+      Button cancel_button {
+        action-name: "win.close";
+        label: _("_Cancel");
+        use-underline: true;
+      }
+
+      [end]
+      Button prune_button {
+        styles [
+          "destructive-action",
+        ]
+
+        action-name: "networks-prune-opts-dialog.prune";
+        label: _("_Prune");
+        use-underline: true;
+      }
+    }
+
+    Adw.PreferencesPage {
+      vexpand: true;
+
+      Adw.PreferencesGroup {
+        title: _("Prune Options");
+        description: _("All networks that are not used by any container will be removed");
+
+        $PdsDateTimeRow prune_until_row {
+          subtitle: _("Prune networks created before this timestamp");
+        }
+      }
+    }
+  }
+}

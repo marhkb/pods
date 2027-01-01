@@ -19,3 +19,4 @@ monad_boxed_type!(pub(crate) BoxedVolumesPruneOpts(engine::opts::VolumesPruneOpt
 monad_boxed_type!(pub(crate) BoxedVolumeCreateOpts(engine::opts::VolumeCreateOpts) impls Default);
 
 monad_boxed_type!(pub(crate) BoxedNetworkCreateOpts(engine::opts::NetworkCreateOpts) impls Default);
+monad_boxed_type!(pub(crate) BoxedNetworksPruneOpts(engine::opts::NetworksPruneOpts) impls Default);

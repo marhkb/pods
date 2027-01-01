@@ -264,6 +264,13 @@ impl ActionList {
         self.insert_action(model::ImagesPruneAction::new(self, opts))
     }
 
+    pub(crate) fn prune_networks(
+        &self,
+        opts: engine::opts::NetworksPruneOpts,
+    ) -> model::NetworksPruneAction {
+        self.insert_action(model::NetworksPruneAction::new(self, opts))
+    }
+
     pub(crate) fn prune_pods(&self) -> model::PodsPruneAction {
         self.insert_action(model::PodsPruneAction::from(self))
     }

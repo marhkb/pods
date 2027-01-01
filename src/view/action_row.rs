@@ -351,6 +351,9 @@ fn action_image(action: &model::Action) -> &str {
         || action.downcast_ref::<model::PodsPruneAction>().is_some()
         || action.downcast_ref::<model::ImagesPruneAction>().is_some()
         || action.downcast_ref::<model::VolumesPruneAction>().is_some()
+        || action
+            .downcast_ref::<model::NetworksPruneAction>()
+            .is_some()
     {
         "eraser5-symbolic"
     } else {
@@ -396,6 +399,11 @@ fn action_description(action: &model::Action) -> String {
         gettext("Prune Images")
     } else if let Some(action) = action.downcast_ref::<model::NetworkCreateAction>() {
         gettext_f("Create “{}”", [&action.opts().name])
+    } else if action
+        .downcast_ref::<model::NetworksPruneAction>()
+        .is_some()
+    {
+        gettext("Prune Networks")
     } else if let Some(action) = action.downcast_ref::<model::VolumeCreateAction>() {
         match action.opts().name.as_deref() {
             Some(name) => gettext_f("Create “{}”", [name]),
