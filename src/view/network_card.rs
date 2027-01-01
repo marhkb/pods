@@ -9,7 +9,8 @@ use gtk::CompositeTemplate;
 use gtk::gdk;
 use gtk::glib;
 
-use crate::expression::{BoolExpressionExt, ExpressionExt};
+use crate::expression::BoolExpressionExt;
+use crate::expression::ExpressionExt;
 use crate::gettext::gettext;
 use crate::model;
 use crate::utils;

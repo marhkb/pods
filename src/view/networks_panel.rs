@@ -3,7 +3,6 @@ use std::cell::OnceCell;
 use std::cell::RefCell;
 use std::ops::Deref;
 
-use crate::expression::ExpressionExt;
 use adw::prelude::*;
 use adw::subclass::prelude::*;
 use futures::StreamExt;
@@ -17,6 +16,7 @@ use gtk::gio;
 use gtk::glib;
 
 use crate::config;
+use crate::expression::ExpressionExt;
 use crate::gettext::gettext;
 use crate::gettext::gettext_f;
 use crate::gettext::ngettext;
