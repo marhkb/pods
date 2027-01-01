@@ -35,14 +35,12 @@ listview.no-outline row {
   outline: none;
 }
 
-list.repo-tags-small,
-list.subnets-small {
+list.repo-tags-small {
   background-color: transparent;
   margin: 3px 0 -1px -2px;
 }
 
-list.repo-tags-small > row,
-list.subnets-small > row {
+list.repo-tags-small > row {
   margin: -2px 0;
 }
 
@@ -205,6 +203,8 @@ connectionchooserpage connectionrow {
 .container-health-status-not-running,
 .container-status-not-running,
 .image-untagged,
+.network-feature-disabled,
+.network-unused,
 .pod-status-not-running,
 .volume-unused,
 .rich-expander-row-header #badge {
@@ -215,9 +215,8 @@ connectionchooserpage connectionrow {
 .container-health-status-healthy,
 .container-status-running,
 .image-used,
-.network-public,
-.network-dns,
-.network-ipv6,
+.network-feature-enabled,
+.network-used,
 .pod-status-running,
 .volume-used {
   background-color: alpha(var(--accent-color), 0.25);
@@ -299,6 +298,8 @@ progressbar.error progress {
   .container-health-status-not-running,
   .container-status-not-running,
   .image-untagged,
+  .network-feature-disabled,
+  .network-unused,
   .pod-status-not-running,
   .volume-unused,
   .rich-expander-row-header #badge {
@@ -325,6 +326,8 @@ progressbar.error progress {
   .container-health-status-healthy,
   .container-status-running,
   .image-used,
+  .network-feature-enabled,
+  .network-used,
   .pod-status-running,
   .volume-used {
     background-color: var(--accent-bg-color);

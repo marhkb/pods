@@ -17,6 +17,7 @@ mod imp {
     pub(crate) struct NetworksGridView {
         #[property(get, set = Self::set_model, nullable, construct)]
         pub(super) model: glib::WeakRef<gio::ListModel>,
+
         #[template_child]
         pub(super) flow_box: TemplateChild<gtk::FlowBox>,
     }
@@ -84,7 +85,7 @@ glib::wrapper! {
 
 impl Default for NetworksGridView {
     fn default() -> Self {
-        glib::Object::builder().build()
+        glib::Object::new()
     }
 }
 
@@ -107,7 +108,7 @@ impl NetworksGridView {
                     .unwrap()
                     .network()
                     .unwrap()
-                    .set_selected(row.is_visible());
+                    .select_if_deletable(row.is_visible());
             });
     }
 }

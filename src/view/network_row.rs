@@ -8,14 +8,16 @@ use glib::closure;
 use gtk::CompositeTemplate;
 use gtk::glib;
 
-use crate::gettext::gettext;
+use crate::expression::BoolExpressionExt;
+use crate::expression::ExpressionExt;
+use crate::gettext::gettext_f;
 use crate::model;
 use crate::model::SelectableExt;
 use crate::model::SelectableListExt;
 use crate::utils;
 use crate::view;
 
-const ACTION_DELETE: &str = "network-row.delete";
+const ACTION_DELETE_NETWORK: &str = "network-row.delete-network";
 
 mod imp {
     use super::*;
@@ -25,8 +27,10 @@ mod imp {
     #[template(resource = "/com/github/marhkb/Pods/ui/view/network_row.ui")]
     pub(crate) struct NetworkRow {
         pub(super) bindings: RefCell<Vec<glib::Binding>>,
-        #[property(get, set = Self::set_network, construct, nullable)]
+
+        #[property(get, set = Self::set_network, construct, explicit_notify, nullable)]
         pub(super) network: glib::WeakRef<model::Network>,
+
         #[template_child]
         pub(super) check_button_revealer: TemplateChild<gtk::Revealer>,
         #[template_child]
@@ -34,9 +38,7 @@ mod imp {
         #[template_child]
         pub(super) name_label: TemplateChild<gtk::Label>,
         #[template_child]
-        pub(super) age_label: TemplateChild<gtk::Label>,
-        #[template_child]
-        pub(super) spinner: TemplateChild<adw::Spinner>,
+        pub(super) description_label: TemplateChild<gtk::Label>,
         #[template_child]
         pub(super) containers_count_bar: TemplateChild<view::ContainersCountBar>,
         #[template_child]
@@ -56,8 +58,8 @@ mod imp {
                 widget.activate();
             });
 
-            klass.install_action_async(ACTION_DELETE, None, async |widget, _, _| {
-                widget.delete().await;
+            klass.install_action_async(ACTION_DELETE_NETWORK, None, async |widget, _, _| {
+                widget.delete_network().await;
             });
         }
 
@@ -84,125 +86,102 @@ mod imp {
 
             let obj = &*self.obj();
 
-            //             let ticks_expr = Self::Type::this_expression("root")
-            //                 .chain_property::<gtk::Window>("application")
-            //                 .chain_property::<crate::Application>("ticks");
-            //
-            //             let network_expr = Self::Type::this_expression("network");
-            //             let network_inner_expr = network_expr.chain_property::<model::Network>("inner");
-            //             // let network_name_is_id_expr = network_inner_expr.chain_closure::<bool>(closure!(
-            //             //     |_: Self::Type, inner: model::BoxedNetwork| utils::is_podman_id(&inner.name)
-            //             // ));
-            //             let network_to_be_deleted_expr =
-            //                 network_expr.chain_property::<model::Network>("to-be-deleted");
-            //             let container_list_expr =
-            //                 network_expr.chain_property::<model::Network>("container-list");
-            //
-            //             let selection_mode_expr = network_expr
-            //                 .chain_property::<model::Network>("network-list")
-            //                 .chain_property::<model::NetworkList>("selection-mode");
-            //
-            //             selection_mode_expr.bind(&*self.check_button_revealer, "reveal-child", Some(obj));
-            //             selection_mode_expr
-            //                 .chain_closure::<bool>(closure!(|_: Self::Type, is_selection_mode: bool| {
-            //                     !is_selection_mode
-            //                 }))
-            //                 .bind(&*self.end_box_revealer, "reveal-child", Some(obj));
-            //
-            //             gtk::ClosureExpression::new::<String>(
-            //                 [
-            //                     network_inner_expr.upcast_ref(),
-            //                     network_to_be_deleted_expr.upcast_ref(),
-            //                 ],
-            //                 closure!(
-            //                     |_: Self::Type, inner: model::BoxedNetwork, to_be_deleted: bool| {
-            //                         let name = inner.name.as_ref().unwrap();
-            //                         if to_be_deleted {
-            //                             format!("<s>{name}</s>")
-            //                         } else {
-            //                             name.to_owned()
-            //                         }
-            //                     }
-            //                 ),
-            //             )
-            //             .bind(&*self.name_label, "label", Some(obj));
-            //
-            //             let css_classes = utils::css_classes(&*self.name_label);
-            //             container_list_expr
-            //                 .chain_property::<model::SimpleContainerList>("len")
-            //                 .chain_closure::<Vec<String>>(closure!(|_: Self::Type, len: u32| {
-            //                     css_classes
-            //                         .iter()
-            //                         .cloned()
-            //                         .chain(if len == 0 {
-            //                             Some(String::from("dim-label"))
-            //                         } else {
-            //                             None
-            //                         })
-            //                         .collect::<Vec<_>>()
-            //                 }))
-            //                 .bind(&*self.name_label, "css-classes", Some(obj));
-            //
-            //             gtk::ClosureExpression::new::<String>(
-            //                 [&ticks_expr, &network_inner_expr],
-            //                 closure!(|_: Self::Type, _ticks: u64, inner: model::BoxedNetwork| {
-            //                     // Translators: This will resolve to sth. like "{a few minutes} old" or "{15 days} old".
-            //                     gettext!(
-            //                         "{} old",
-            //                         utils::human_friendly_timespan(utils::timespan_now(
-            //                             glib::DateTime::from_iso8601(
-            //                                 "2022-10-12T00:00:00Z",
-            //                                 // inner.created.as_deref().unwrap(),
-            //                                 None
-            //                             )
-            //                             .unwrap()
-            //                             .to_unix(),
-            //                         ))
-            //                     )
-            //                 }),
-            //             )
-            //             .bind(&*self.age_label, "label", Some(obj));
+            let ticks_expr = Self::Type::this_expression("root")
+                .chain_property::<gtk::Window>("application")
+                .chain_property::<crate::Application>("ticks");
 
-            //             network_expr
-            //                 .chain_property::<model::Network>("searching-containers")
-            //                 .bind(&self.spinner.get(), "visible", Some(obj));
-            //
-            //             container_list_expr.bind(&*self.containers_count_bar, "container-list", Some(obj));
-            //
-            //             network_to_be_deleted_expr.watch(
-            //                 Some(obj),
-            //                 clone!(
-            //                     #[weak]
-            //                     obj,
-            //                     #[strong]
-            //                     network_to_be_deleted_expr,
-            //                     move || {
-            //                         obj.action_set_enabled(
-            //                             ACTION_DELETE,
-            //                             !network_to_be_deleted_expr
-            //                                 .evaluate_as::<bool, _>(Some(&obj))
-            //                                 .unwrap(),
-            //                         );
-            //                     }
-            //                 ),
-            //             );
-            //
-            //             if let Some(network) = obj.network() {
-            //                 obj.action_set_enabled("network.show-details", !network.to_be_deleted());
-            //                 network.connect_notify_local(
-            //                     Some("to-be-deleted"),
-            //                     clone!(
-            //                         #[weak]
-            //                         obj,
-            //                         move |network, _| {
-            //                             obj.action_set_enabled(
-            //                                 "network.show-details",
-            //                                 !network.to_be_deleted(),
-            //                             );
-            //                         }
-            //                     ),
-            //                 );
-            //             }
+            let network_expr = Self::Type::this_expression("network");
+            let network_name_expr = network_expr.chain_property::<model::Network>("name");
+            let network_to_be_deleted_expr =
+                network_expr.chain_property::<model::Network>("to-be-deleted");
+            let containers_expr = network_expr.chain_property::<model::Network>("containers");
+
+            let selection_mode_expr = network_expr
+                .chain_property::<model::Network>("network-list")
+                .chain_property::<model::NetworkList>("selection-mode");
+
+            selection_mode_expr.bind(&*self.check_button_revealer, "reveal-child", Some(obj));
+            selection_mode_expr
+                .not()
+                .bind(&*self.end_box_revealer, "reveal-child", Some(obj));
+
+            gtk::ClosureExpression::new::<String>(
+                [
+                    network_name_expr.upcast_ref(),
+                    network_to_be_deleted_expr.upcast_ref(),
+                ],
+                closure!(|_: Self::Type, name: String, to_be_deleted: bool| {
+                    if to_be_deleted {
+                        format!("<s>{name}</s>")
+                    } else {
+                        name
+                    }
+                }),
+            )
+            .bind(&*self.name_label, "label", Some(obj));
+
+            let css_classes = utils::css_classes(&*self.name_label);
+            containers_expr
+                .chain_property::<model::SimpleContainerList>("len")
+                .map(move |len: u32| {
+                    css_classes
+                        .iter()
+                        .cloned()
+                        .chain(if len == 0 {
+                            Some(String::from("dim-label"))
+                        } else {
+                            None
+                        })
+                        .collect::<Vec<_>>()
+                })
+                .bind(&*self.name_label, "css-classes", Some(obj));
+
+            gtk::ClosureExpression::new::<String>(
+                [
+                    &ticks_expr,
+                    &network_expr.chain_property::<model::Network>("driver"),
+                    &network_expr.chain_property::<model::Network>("created-at"),
+                ],
+                closure!(
+                    |_: Self::Type, _ticks: u64, driver: String, created_at: i64| {
+                        // Translators: This will resolve to sth. like "{a few minutes} old" or "{15 days} old".
+                        let age = gettext_f(
+                            "{} old",
+                            [utils::human_friendly_timespan(utils::timespan_now(
+                                created_at,
+                            ))],
+                        );
+                        format!("{driver} · {age}")
+                    }
+                ),
+            )
+            .bind(&*self.description_label, "label", Some(obj));
+
+            containers_expr.bind(&*self.containers_count_bar, "container-list", Some(obj));
+
+            let default_expr = network_expr.chain_property::<model::Network>("default");
+
+            // Networks that are predefined by the engine cannot be deleted.
+            default_expr
+                .not()
+                .bind(&*self.check_button, "sensitive", Some(obj));
+
+            let can_delete_expr = default_expr.or(&network_to_be_deleted_expr).not();
+            can_delete_expr.watch(
+                Some(obj),
+                clone!(
+                    #[weak]
+                    obj,
+                    #[strong]
+                    can_delete_expr,
+                    move || obj.action_set_enabled(
+                        ACTION_DELETE_NETWORK,
+                        can_delete_expr
+                            .evaluate_as::<bool, _>(Some(&obj))
+                            .unwrap_or(false),
+                    )
+                ),
+            );
         }
     }
 
@@ -231,7 +210,7 @@ mod imp {
             }
 
             self.network.set(value);
-            obj.notify("network")
+            obj.notify_network();
         }
     }
 }
@@ -253,25 +232,16 @@ impl NetworkRow {
         if let Some(network) = self.network().as_ref() {
             if network
                 .network_list()
-                .map(|list| list.is_selection_mode())
+                .map(|network_list| network_list.is_selection_mode())
                 .unwrap_or(false)
+                && !network.default()
             {
                 network.select();
-            } else {
-                // utils::navigation_view(self).push(
-                //     &adw::NavigationPage::builder()
-                //         .title(gettext!(
-                //             "Network {}",
-                //             utils::format_volume_name(&network.inner().name)
-                //         ))
-                //         .child(&view::VolumeDetailsPage::from(network))
-                //         .build(),
-                // );
             }
         }
     }
 
-    pub(crate) async fn delete(&self) {
-        view::network::delete_show_confirmation(self, self.network().as_ref()).await;
+    pub(crate) async fn delete_network(&self) {
+        view::network::delete_network_show_confirmation(self, self.network().as_ref()).await;
     }
 }

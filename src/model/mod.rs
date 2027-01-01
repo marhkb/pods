@@ -124,6 +124,9 @@ export_gobjects![
     pub(crate) use self::info::Info;
     pub(crate) use self::key_val::KeyVal;
     pub(crate) use self::mount::Mount;
+    pub(crate) use self::network::BoxedNetworkSubnets;
+    pub(crate) use self::network::Network;
+    pub(crate) use self::network_list::NetworkList;
     pub(crate) use self::opts::BoxedContainerCommitOpts;
     pub(crate) use self::opts::BoxedContainerCreateOpts;
     pub(crate) use self::opts::BoxedContainerCreateVolumeOpts;
@@ -135,8 +138,6 @@ export_gobjects![
     pub(crate) use self::opts::BoxedPodCreateOpts;
     pub(crate) use self::opts::BoxedVolumeCreateOpts;
     pub(crate) use self::opts::BoxedVolumesPruneOpts;
-    pub(crate) use self::network::Network;
-    pub(crate) use self::network_list::NetworkList;
     pub(crate) use self::pod::Pod;
     pub(crate) use self::pod_create_action::PodCreateAction;
     pub(crate) use self::pod_details::PodDetails;

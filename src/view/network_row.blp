@@ -1,13 +1,13 @@
 using Gtk 4.0;
-using Adw 1;
 
 template $PdsNetworkRow: ListBoxRow {
   action-name: "network-row.activate";
+  height-request: 55;
 
   Box {
     margin-top: 7;
     margin-end: 12;
-    margin-bottom: 7;
+    margin-bottom: 8;
     margin-start: 12;
 
     Revealer check_button_revealer {
@@ -20,6 +20,10 @@ template $PdsNetworkRow: ListBoxRow {
 
         margin-end: 12;
         valign: center;
+
+        accessibility {
+          label: _("Select network");
+        }
       }
     }
 
@@ -40,7 +44,7 @@ template $PdsNetworkRow: ListBoxRow {
           wrap-mode: word_char;
         }
 
-        Label age_label {
+        Label description_label {
           styles [
             "subtitle",
           ]
@@ -50,8 +54,6 @@ template $PdsNetworkRow: ListBoxRow {
           xalign: 0;
         }
       }
-
-      Adw.Spinner spinner {}
 
       $PdsContainersCountBar containers_count_bar {}
     }
@@ -68,13 +70,20 @@ template $PdsNetworkRow: ListBoxRow {
             "flat",
           ]
 
-          action-name: "network-row.delete";
+          action-name: "network-row.delete-network";
           icon-name: "user-trash-symbolic";
+          tooltip-text: _("Delete Network");
+
+          accessibility {
+            label: _("Delete Network");
+          }
+
           valign: center;
         }
 
         Image {
           icon-name: "go-next-symbolic";
+          accessible-role: presentation;
         }
       }
     }

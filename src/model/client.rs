@@ -31,7 +31,7 @@ mod imp {
         pub(super) containers: OnceCell<model::ContainerList>,
         #[property(get = Self::pods, nullable)]
         pub(super) pods: OnceCell<Option<model::PodList>>,
-        #[property(get = Self::network_list)]
+        #[property(get = Self::networks)]
         pub(super) networks: OnceCell<model::NetworkList>,
         #[property(get = Self::volumes)]
         pub(super) volumes: OnceCell<model::VolumeList>,
@@ -109,11 +109,20 @@ mod imp {
                         .for_each(|(volume, volume_mount)| {
                             link_container_volume(container, &volume, &volume_mount.params);
                         });
+
+                    link_container_networks(&obj, container);
+                    container.connect_network_names_notify(clone!(
+                        #[weak]
+                        obj,
+                        move |container| link_container_networks(&obj, container)
+                    ));
                 }
             ));
 
-            obj.containers()
-                .connect_container_removed(move |_, container| {
+            obj.containers().connect_container_removed(clone!(
+                #[weak]
+                obj,
+                move |_, container| {
                     if let Some(image) = container.image() {
                         image.containers().remove_container(container.id().as_str());
                     }
@@ -132,7 +141,17 @@ mod imp {
                                 .containers()
                                 .remove_container(container.id().as_str())
                         });
-                });
+
+                    obj.networks()
+                        .iter::<model::Network>()
+                        .map(Result::unwrap)
+                        .for_each(|network| {
+                            network
+                                .containers()
+                                .remove_container(container.id().as_str())
+                        });
+                }
+            ));
 
             if let Some(pods) = obj.pods() {
                 pods.connect_pod_added(clone!(
@@ -169,51 +188,11 @@ mod imp {
             obj.networks().connect_network_added(clone!(
                 #[weak]
                 obj,
-                move |_, network| {
-                    let container_list: Vec<_> = obj
-                        .containers()
-                        .iter::<model::Container>()
-                        .map(|container| container.unwrap())
-                        .filter(|container| !container.volumes().mounts().is_empty())
-                        .collect();
-
-                    if container_list.is_empty() {
-                        return;
-                    }
-
-                    //                     container_list.iter().for_each(|container| {
-                    //                         container.inspect(clone!(
-                    //                             #[weak]
-                    //                             network,
-                    //                             #[strong]
-                    //                             containers_left,
-                    //                             move |result| {
-                    //                                 // if let Ok(container) = result {
-                    //                                 //     if let Some(mount) =
-                    //                                 //         container.data().unwrap().mounts().values().find(|mount| {
-                    //                                 //             mount.name.as_ref() == Some(&volume.inner().name)
-                    //                                 //         })
-                    //                                 //     {
-                    //                                 //         volume.container_list().add_container(&container);
-                    //
-                    //                                 //         let container_volume_list = container.volume_list();
-                    //                                 //         container_volume_list.add_volume(
-                    //                                 //             model::ContainerVolume::new(
-                    //                                 //                 &container_volume_list,
-                    //                                 //                 &volume,
-                    //                                 //                 mount.clone(),
-                    //                                 //             ),
-                    //                                 //         );
-                    //                                 //     }
-                    //                                 // }
-                    //
-                    //                                 // if containers_left.fetch_sub(1, Ordering::Relaxed) == 1 {
-                    //                                 //     volume.set_searching_containers(false);
-                    //                                 // }
-                    //                             }
-                    //                         ));
-                    //                     });
-                }
+                move |_, network| obj
+                    .containers()
+                    .iter::<model::Container>()
+                    .map(Result::unwrap)
+                    .for_each(|container| link_container_network(&container, network))
             ));
         }
     }
@@ -250,7 +229,7 @@ mod imp {
                 .to_owned()
         }
 
-        fn network_list(&self) -> model::NetworkList {
+        fn networks(&self) -> model::NetworkList {
             self.networks
                 .get_or_init(|| model::NetworkList::from(&*self.obj()))
                 .to_owned()
@@ -275,6 +254,24 @@ mod imp {
     fn link_container_pod(container: &model::Container, pod: &model::Pod) {
         container.set_pod(Some(pod));
         pod.containers().add_container(container);
+    }
+
+    fn link_container_networks(client: &super::Client, container: &model::Container) {
+        client
+            .networks()
+            .iter::<model::Network>()
+            .map(Result::unwrap)
+            .for_each(|network| link_container_network(container, &network));
+    }
+
+    fn link_container_network(container: &model::Container, network: &model::Network) {
+        if container.network_names().contains(&network.name()) {
+            network.containers().add_container(container);
+        } else {
+            network
+                .containers()
+                .remove_container(container.id().as_str());
+        }
     }
 
     fn link_container_volume(
@@ -378,7 +375,7 @@ impl Client {
                             }
                         }
                         engine::dto::EventType::Network => {
-                            obj.networks().handle_event(event, err_op.clone());
+                            obj.networks().handle_event(event, err_op.clone())
                         }
                         engine::dto::EventType::Volume => {
                             obj.volumes().handle_event(event, err_op.clone())
@@ -407,7 +404,7 @@ impl Client {
                 #[upgrade_or]
                 glib::ControlFlow::Break,
                 move || {
-                    log::debug!("Syncing images, containers, pods and volumes");
+                    log::debug!("Syncing images, containers, pods, volumes and networks");
 
                     obj.images().refresh(|_| {});
                     obj.containers().refresh(|_| {});
@@ -415,6 +412,7 @@ impl Client {
                         pods.refresh(|_| {});
                     }
                     obj.volumes().refresh(|_| {});
+                    obj.networks().refresh(|_| {});
 
                     log::debug!("Sleeping for {SYNC_INTERVAL} seconds until next sync");
 

@@ -13,7 +13,7 @@ template $PdsNetworkCard: Widget {
   width-request: 250;
   notify::network => $on_notify_network();
 
-  GestureClick gesture_click {
+  GestureClick {
     button: 1;
     propagation-phase: bubble;
     released => $on_mouse_1_released();
@@ -34,89 +34,83 @@ template $PdsNetworkCard: Widget {
       margin-bottom: 9;
 
       Box {
+        css-name: "row";
         margin-start: 12;
         margin-end: 12;
+        spacing: 9;
 
         Box {
-          spacing: 9;
+          hexpand: true;
+          orientation: vertical;
+          spacing: 3;
+          valign: start;
 
-          Box {
-            hexpand: true;
-            orientation: vertical;
-            valign: start;
+          Label name_label {
+            styles [
+              "title",
+            ]
 
-            Label name_label {
-              styles [
-                "title",
-              ]
-
-              use-markup: true;
-              ellipsize: end;
-              xalign: 0;
-            }
-
-            Label id_label {
-              styles [
-                "caption",
-                "dim-label",
-              ]
-
-              ellipsize: end;
-              lines: 2;
-              use-markup: true;
-              wrap: true;
-              wrap-mode: word_char;
-              xalign: 0;
-              yalign: 0;
-            }
+            use-markup: true;
+            ellipsize: middle;
+            xalign: 0;
           }
 
-          Stack edit_select_stack {
-            transition-type: crossfade;
-            valign: start;
+          Label {
+            styles [
+              "subtitle",
+            ]
 
-            StackPage {
-              name: "edit";
+            ellipsize: end;
+            label: bind template.network as <$PdsNetwork>.driver;
+            xalign: 0;
+          }
+        }
 
-              child: Button {
-                styles [
-                  "circular",
-                ]
+        Stack delete_select_stack {
+          transition-type: crossfade;
+          valign: start;
 
-                action-name: "container-card.rename";
-                icon-name: "document-edit-symbolic";
-                tooltip-text: _("Rename");
-              };
-            }
+          StackPage {
+            name: "delete";
 
-            StackPage {
-              name: "select";
+            child: Button {
+              styles [
+                "circular",
+              ]
 
-              child: CheckButton selection_check_button {
-                styles [
-                  "selection-mode",
-                ]
-              };
-            }
+              action-name: "network-card.delete-network";
+              icon-name: "user-trash-symbolic";
+              tooltip-text: _("Delete Network");
+
+              accessibility {
+                label: _("Delete Network");
+              }
+            };
+          }
+
+          StackPage {
+            name: "select";
+
+            child: CheckButton selection_check_button {
+              styles [
+                "selection-mode",
+              ]
+
+              accessibility {
+                label: _("Select network");
+              }
+            };
           }
         }
       }
 
       Separator {}
 
-      Label driver_label {
-        styles [
-          "dim-label",
-        ]
-
-        halign: center;
-        valign: center;
-      }
-
-      Separator {}
-
       Box {
-        spacing: 9;
+        halign: center;
+        margin-start: 12;
+        margin-end: 12;
+        spacing: 6;
 
         Box public_box {
           styles [
@@ -124,16 +118,13 @@ template $PdsNetworkCard: Widget {
           ]
 
           spacing: 3;
-          halign: end;
-          hexpand: true;
 
           Image public_icon {
-            icon-name: "check-round-outline2-symbolic";
+            accessible-role: presentation;
           }
 
           Label {
             label: _("Public");
-            xalign: 1;
           }
         }
 
@@ -145,12 +136,11 @@ template $PdsNetworkCard: Widget {
           spacing: 3;
 
           Image dns_icon {
-            icon-name: "check-round-outline2-symbolic";
+            accessible-role: presentation;
           }
 
           Label {
             label: _("DNS");
-            xalign: 1;
           }
         }
 
@@ -160,37 +150,59 @@ template $PdsNetworkCard: Widget {
           ]
 
           spacing: 3;
-          halign: start;
-          hexpand: true;
 
           Image ipv6_icon {
-            icon-name: "check-round-outline2-symbolic";
+            accessible-role: presentation;
           }
 
           Label {
-            label: _("Ipv6");
-            xalign: 1;
+            label: _("IPv6");
           }
         }
       }
 
       Separator {}
 
-      Box {
-        orientation: vertical;
-        spacing: 6;
+      Label subnets_label {
+        styles [
+          "caption",
+          "dim-label",
+          "numeric",
+        ]
 
-        Label {
-          label: _("Gateways & Subnets");
+        ellipsize: end;
+        justify: center;
+        margin-start: 12;
+        margin-end: 12;
+        valign: center;
+        vexpand: true;
+      }
+
+      Separator {}
+
+      Stack containers_stack {
+        margin-start: 12;
+        margin-end: 12;
+
+        StackPage {
+          name: "containers";
+
+          child: $PdsContainersCountBar {
+            container-list: bind template.network as <$PdsNetwork>.containers;
+            halign: center;
+          };
         }
 
-        ListBox subnets_list_box {
-          styles [
-            "subnets-small",
-            "dim-label",
-          ]
+        StackPage {
+          name: "no-containers";
 
-          selection-mode: none;
+          child: Label {
+            styles [
+              "dim-label",
+            ]
+
+            label: _("No Containers");
+          };
         }
       }
     }

@@ -17,6 +17,7 @@ mod imp {
     pub(crate) struct NetworksListView {
         #[property(get, set = Self::set_model, nullable, construct)]
         pub(super) model: glib::WeakRef<gio::ListModel>,
+
         #[template_child]
         pub(super) list_box: TemplateChild<gtk::ListBox>,
     }
@@ -80,7 +81,7 @@ glib::wrapper! {
 
 impl Default for NetworksListView {
     fn default() -> Self {
-        glib::Object::builder().build()
+        glib::Object::new()
     }
 }
 
@@ -97,11 +98,11 @@ impl NetworksListView {
             .take_while(Option::is_some)
             .flatten()
             .for_each(|row| {
-                row.downcast_ref::<view::ContainerRow>()
+                row.downcast_ref::<view::NetworkRow>()
                     .unwrap()
-                    .container()
+                    .network()
                     .unwrap()
-                    .set_selected(row.is_visible());
+                    .select_if_deletable(row.is_visible());
             });
     }
 }

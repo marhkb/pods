@@ -30,6 +30,7 @@ impl From<&bollard::plugin::EventMessage> for EventType {
             .map(|event_type| match event_type {
                 bollard::plugin::EventMessageTypeEnum::CONTAINER => Self::Container,
                 bollard::plugin::EventMessageTypeEnum::IMAGE => Self::Image,
+                bollard::plugin::EventMessageTypeEnum::NETWORK => Self::Network,
                 bollard::plugin::EventMessageTypeEnum::VOLUME => Self::Volume,
                 _ => Self::default(),
             })
@@ -42,6 +43,7 @@ impl From<&podman_api::models::Event> for EventType {
         match value.typ.as_str() {
             "container" => Self::Container,
             "image" => Self::Image,
+            "network" => Self::Network,
             "pod" => Self::Pod,
             "volume" => Self::Volume,
             _ => Self::default(),

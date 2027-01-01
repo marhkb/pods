@@ -3,12 +3,18 @@ using Adw 1;
 
 menu view-options-menu {
   section {
-    label: "Sort";
+    label: _("Sort");
 
     item {
       label: _("Name");
       action: "networks-panel.change-sort-attribute";
       target: "name";
+    }
+
+    item {
+      label: _("Age");
+      action: "networks-panel.change-sort-attribute";
+      target: "age";
     }
 
     item {
@@ -26,7 +32,7 @@ menu selection-menu {
   }
 
   item {
-    label: _("Select None");
+    label: _("Select _None");
     action: "networks-panel.select-none";
   }
 }
@@ -34,13 +40,21 @@ menu selection-menu {
 Button create_network_button {
   action-name: "networks-panel.create-network";
   icon-name: "list-add-symbolic";
-  tooltip-text: _("Create network");
+  tooltip-text: _("Create Network");
+
+  accessibility {
+    label: _("Create Network");
+  }
 }
 
 Button prune_button {
-  action-name: "networks-panel.prune-unused-networks";
+  action-name: "networks-panel.prune-networks";
   icon-name: "eraser5-symbolic";
   tooltip-text: _("Prune Unused Networks");
+
+  accessibility {
+    label: _("Prune Unused Networks");
+  }
 }
 
 Button view_button {
@@ -48,6 +62,8 @@ Button view_button {
 }
 
 Adw.SplitButton view_options_split_button {
+  tooltip-text: _("Toggle Sort Direction");
+  dropdown-tooltip: _("View Options");
   action-name: "networks-panel.toggle-sort-direction";
   menu-model: view-options-menu;
 }
@@ -75,6 +91,10 @@ template $PdsNetworksPanel: Widget {
           valign: center;
           height-request: 30;
           width-request: 30;
+
+          accessibility {
+            label: _("Loading networks");
+          }
         }
       };
     }
@@ -94,6 +114,10 @@ template $PdsNetworksPanel: Widget {
                 active: bind search_bar.search-mode-enabled bidirectional;
                 icon-name: "system-search-symbolic";
                 tooltip-text: _("Search");
+
+                accessibility {
+                  label: _("Search");
+                }
               }
 
               [start]
@@ -112,6 +136,10 @@ template $PdsNetworksPanel: Widget {
                 action-name: "networks-panel.enter-selection-mode";
                 icon-name: "selection-mode-symbolic";
                 tooltip-text: _("Start Multi-Selection");
+
+                accessibility {
+                  label: _("Start Multi-Selection");
+                }
               }
 
               [end]
@@ -134,6 +162,10 @@ template $PdsNetworksPanel: Widget {
 
                 can-shrink: true;
                 menu-model: selection-menu;
+
+                accessibility {
+                  label: _("Selected networks");
+                }
               }
 
               [end]
@@ -142,6 +174,10 @@ template $PdsNetworksPanel: Widget {
                 action-name: "networks-panel.exit-selection-mode";
                 icon-name: "selection-mode-symbolic";
                 tooltip-text: _("Exit Multi-Selection");
+
+                accessibility {
+                  label: _("Exit Multi-Selection");
+                }
               }
             };
           }
@@ -168,8 +204,9 @@ template $PdsNetworksPanel: Widget {
             name: "empty";
 
             child: Adw.StatusPage {
-              icon-name: "package-x-generic-symbolic";
+              icon-name: "network-wired-symbolic";
               title: _("No Matching Networks");
+              description: _("All networks are hidden by the current filter");
 
               Button {
                 styles [
@@ -188,7 +225,7 @@ template $PdsNetworksPanel: Widget {
 
         [bottom]
         ActionBar {
-          revealed: bind template.network-list as <$NetworkList>.selection-mode;
+          revealed: bind template.network-list as <$PdsNetworkList>.selection-mode;
 
           [center]
           Button {
@@ -200,8 +237,11 @@ template $PdsNetworksPanel: Widget {
             action-name: "networks-panel.delete-selection";
             label: _("Delete");
             width-request: 200;
-            tooltip-text: _("Delete");
             valign: center;
+
+            accessibility {
+              label: _("Delete selected networks");
+            }
           }
         }
 
@@ -234,8 +274,9 @@ template $PdsNetworksPanel: Widget {
         }
 
         Adw.StatusPage {
-          icon-name: "package-x-generic-symbolic";
+          icon-name: "network-wired-symbolic";
           title: _("No Networks Available");
+          description: _("Create a network to get started");
 
           Button {
             styles [

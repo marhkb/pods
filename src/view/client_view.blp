@@ -250,7 +250,7 @@ template $PdsClientView: Widget {
                     }
 
                     Adw.SidebarItem {
-                      icon-name: "emblem-shared-symbolic";
+                      icon-name: "network-wired-symbolic";
                       title: _("Networks");
 
                       suffix: Box {
@@ -260,21 +260,23 @@ template $PdsClientView: Widget {
                         Label {
                           styles [
                             "status-badge-small",
-                            "volume-used",
+                            "network-used",
                           ]
 
-                          label: bind template.client as <$PdsClient>.volumes as <$PdsVolumeList>.used;
-                          visible: bind template.client as <$PdsClient>.volumes as <$PdsVolumeList>.used;
+                          tooltip-text: _("Used Networks");
+                          label: bind template.client as <$PdsClient>.networks as <$PdsNetworkList>.used;
+                          visible: bind template.client as <$PdsClient>.networks as <$PdsNetworkList>.used;
                         }
 
                         Label {
                           styles [
                             "status-badge-small",
-                            "volume-unused",
+                            "network-unused",
                           ]
 
-                          label: bind template.client as <$PdsClient>.volumes as <$PdsVolumeList>.unused;
-                          visible: bind template.client as <$PdsClient>.volumes as <$PdsVolumeList>.unused;
+                          tooltip-text: _("Unused Networks");
+                          label: bind template.client as <$PdsClient>.networks as <$PdsNetworkList>.unused;
+                          visible: bind template.client as <$PdsClient>.networks as <$PdsNetworkList>.unused;
                         }
                       };
                     }

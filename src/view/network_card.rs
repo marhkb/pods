@@ -12,13 +12,16 @@ use gtk::glib;
 use crate::expression::BoolExpressionExt;
 use crate::expression::ExpressionExt;
 use crate::gettext::gettext;
+use crate::gettext::gettext_f;
 use crate::model;
+use crate::model::SelectableExt;
+use crate::model::SelectableListExt;
 use crate::utils;
+use crate::view;
 
-const ACTION_DELETE: &str = "network-card.delete";
+const ACTION_DELETE_NETWORK: &str = "network-card.delete-network";
 
 mod imp {
-
     use super::*;
 
     #[derive(Debug, Default, Properties, CompositeTemplate)]
@@ -26,18 +29,16 @@ mod imp {
     #[template(resource = "/com/github/marhkb/Pods/ui/view/network_card.ui")]
     pub(crate) struct NetworkCard {
         pub(super) bindings: RefCell<Vec<glib::Binding>>,
+
         #[property(get, set, construct, nullable)]
         pub(super) network: glib::WeakRef<model::Network>,
+
         #[template_child]
         pub(super) name_label: TemplateChild<gtk::Label>,
         #[template_child]
-        pub(super) id_label: TemplateChild<gtk::Label>,
-        #[template_child]
-        pub(super) edit_select_stack: TemplateChild<gtk::Stack>,
+        pub(super) delete_select_stack: TemplateChild<gtk::Stack>,
         #[template_child]
         pub(super) selection_check_button: TemplateChild<gtk::CheckButton>,
-        #[template_child]
-        pub(super) driver_label: TemplateChild<gtk::Label>,
         #[template_child]
         pub(super) public_box: TemplateChild<gtk::Box>,
         #[template_child]
@@ -51,7 +52,9 @@ mod imp {
         #[template_child]
         pub(super) ipv6_icon: TemplateChild<gtk::Image>,
         #[template_child]
-        pub(super) subnets_list_box: TemplateChild<gtk::ListBox>,
+        pub(super) subnets_label: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub(super) containers_stack: TemplateChild<gtk::Stack>,
     }
 
     #[glib::object_subclass]
@@ -66,12 +69,8 @@ mod imp {
 
             klass.set_css_name("networkcard");
 
-            klass.install_action("network-card.activate", None, |widget, _, _| {
-                widget.activate();
-            });
-
-            klass.install_action(ACTION_DELETE, None, |widget, _, _| {
-                widget.delete();
+            klass.install_action_async(ACTION_DELETE_NETWORK, None, async |widget, _, _| {
+                widget.delete_network().await;
             });
         }
 
@@ -99,100 +98,15 @@ mod imp {
             let obj = &*self.obj();
 
             let network_expr = Self::Type::this_expression("network");
-            let id_expr = network_expr.chain_property::<model::Network>("id");
-            let short_id_expr = id_expr.map(|id: String| utils::format_id(&id).to_owned());
-            let name_expr = network_expr.chain_property::<model::Network>("name");
-            let driver_expr = network_expr.chain_property::<model::Network>("driver");
-            let internal_expr = network_expr.chain_property::<model::Network>("internal");
-            let public_expr = internal_expr.not();
-
-            let public_icon_expr = public_expr.map(|public: bool| {
-                if public {
-                    "check-round-outline2-symbolic"
-                } else {
-                    "minus-circle-outline-symbolic"
-                }
-                .to_owned()
-            });
-            let css_classes = utils::css_classes(&self.public_box.get());
-            let public_css_expr = public_expr.map(move |public: bool| {
-                css_classes
-                    .iter()
-                    .cloned()
-                    .chain(Some(String::from(if public {
-                        "network-public"
-                    } else {
-                        "network-public-no"
-                    })))
-                    .collect::<Vec<_>>()
-            });
-
-            let dns_expr = network_expr.chain_property::<model::Network>("dns");
-            let dns_icon_expr = dns_expr.map(|dns: bool| {
-                if dns {
-                    "check-round-outline2-symbolic"
-                } else {
-                    "minus-circle-outline-symbolic"
-                }
-                .to_string()
-            });
-            let css_classes = utils::css_classes(&self.dns_box.get());
-            let dns_css_expr = dns_expr.map(move |dns: bool| {
-                css_classes
-                    .iter()
-                    .cloned()
-                    .chain(Some(String::from(if dns {
-                        "network-dns"
-                    } else {
-                        "network-dns-no"
-                    })))
-                    .collect::<Vec<_>>()
-            });
-
-            let ipv6_expr = network_expr.chain_property::<model::Network>("ipv6");
-            let ipv6_icon_expr = ipv6_expr.map(|ipv6: bool| {
-                if ipv6 {
-                    "check-round-outline2-symbolic"
-                } else {
-                    "minus-circle-outline-symbolic"
-                }
-                .to_owned()
-            });
-            let css_classes = utils::css_classes(&self.ipv6_box.get());
-            let ipv6_css_expr = ipv6_expr.map(move |ipv6: bool| {
-                css_classes
-                    .iter()
-                    .cloned()
-                    .chain(Some(String::from(if ipv6 {
-                        "network-ipv6"
-                    } else {
-                        "network-ipv6-no"
-                    })))
-                    .collect::<Vec<_>>()
-            });
-
-            let network_to_be_deleted_expr =
-                network_expr.chain_property::<model::Network>("to-be-deleted");
-
-            let network_list_expr = network_expr.chain_property::<model::Network>("network-list");
-
-            let selection_mode_expr =
-                network_list_expr.chain_property::<model::NetworkList>("selection-mode");
-
-            selection_mode_expr
-                .map(|is_selection_mode: bool| {
-                    if is_selection_mode { "select" } else { "edit" }.to_string()
-                })
-                .bind(
-                    &self.edit_select_stack.get(),
-                    "visible-child-name",
-                    Some(obj),
-                );
+            let default_expr = network_expr.chain_property::<model::Network>("default");
+            let to_be_deleted_expr = network_expr.chain_property::<model::Network>("to-be-deleted");
 
             gtk::ClosureExpression::new::<String>(
                 [
-                    name_expr.upcast_ref(),
-                    &network_to_be_deleted_expr.upcast_ref(),
+                    network_expr
+                        .chain_property::<model::Network>("name")
+                        .upcast_ref(),
+                    to_be_deleted_expr.upcast_ref(),
                 ],
                 closure!(|_: Self::Type, name: String, to_be_deleted: bool| {
                     if to_be_deleted {
@@ -204,27 +118,77 @@ mod imp {
             )
             .bind(&*self.name_label, "label", Some(obj));
 
-            short_id_expr.bind(&self.id_label.get(), "label", Some(obj));
+            network_expr
+                .chain_property::<model::Network>("network-list")
+                .chain_property::<model::NetworkList>("selection-mode")
+                .map(|selection_mode: bool| {
+                    if selection_mode { "select" } else { "delete" }.to_owned()
+                })
+                .bind(&*self.delete_select_stack, "visible-child-name", Some(obj));
 
-            driver_expr.bind(&self.driver_label.get(), "label", Some(obj));
+            // Networks that are predefined by the engine cannot be deleted.
+            default_expr
+                .not()
+                .bind(&*self.selection_check_button, "sensitive", Some(obj));
 
-            public_icon_expr.bind(&self.public_icon.get(), "icon-name", Some(obj));
-            public_css_expr.bind(&self.public_box.get(), "css-classes", Some(obj));
-            dns_icon_expr.bind(&self.dns_icon.get(), "icon-name", Some(obj));
-            dns_css_expr.bind(&self.dns_box.get(), "css-classes", Some(obj));
-            ipv6_icon_expr.bind(&self.ipv6_icon.get(), "icon-name", Some(obj));
-            ipv6_css_expr.bind(&self.ipv6_box.get(), "css-classes", Some(obj));
+            obj.bind_badge(
+                &network_expr
+                    .chain_property::<model::Network>("internal")
+                    .not(),
+                &self.public_box,
+                &self.public_icon,
+            );
+            obj.bind_badge(
+                network_expr.chain_property::<model::Network>("dns"),
+                &self.dns_box,
+                &self.dns_icon,
+            );
+            obj.bind_badge(
+                network_expr.chain_property::<model::Network>("ipv6"),
+                &self.ipv6_box,
+                &self.ipv6_icon,
+            );
 
             network_expr
-                .chain_property::<model::Network>("action-ongoing")
-                .watch(
-                    Some(obj),
-                    clone!(
-                        #[weak]
-                        obj,
-                        move || obj.update_actions()
-                    ),
-                );
+                .chain_property::<model::Network>("subnets")
+                .map(|subnets: model::BoxedNetworkSubnets| {
+                    if subnets.is_empty() {
+                        gettext("No Subnets")
+                    } else {
+                        utils::format_iter(subnets.iter().map(|subnet| &subnet.subnet), "\n")
+                    }
+                })
+                .bind(&*self.subnets_label, "label", Some(obj));
+
+            network_expr
+                .chain_property::<model::Network>("containers")
+                .chain_property::<model::SimpleContainerList>("len")
+                .map(|len: u32| {
+                    if len > 0 {
+                        "containers"
+                    } else {
+                        "no-containers"
+                    }
+                    .to_owned()
+                })
+                .bind(&*self.containers_stack, "visible-child-name", Some(obj));
+
+            let can_delete_expr = default_expr.or(&to_be_deleted_expr).not();
+            can_delete_expr.watch(
+                Some(obj),
+                clone!(
+                    #[weak]
+                    obj,
+                    #[strong]
+                    can_delete_expr,
+                    move || obj.action_set_enabled(
+                        ACTION_DELETE_NETWORK,
+                        can_delete_expr
+                            .evaluate_as::<bool, _>(Some(&obj))
+                            .unwrap_or(false),
+                    )
+                ),
+            );
         }
 
         fn dispose(&self) {
@@ -254,14 +218,12 @@ mod imp {
             _: u32,
             _: gdk::ModifierType,
             _: &gtk::EventControllerKey,
-        ) -> glib::ControlFlow {
-            println!("{key}");
-            match key {
-                gdk::Key::Return => {
-                    self.obj().activate();
-                    glib::ControlFlow::Continue
-                }
-                _ => glib::ControlFlow::Break,
+        ) -> glib::Propagation {
+            if matches!(key, gdk::Key::Return | gdk::Key::KP_Enter) {
+                self.obj().activate();
+                glib::Propagation::Stop
+            } else {
+                glib::Propagation::Proceed
             }
         }
 
@@ -282,32 +244,10 @@ mod imp {
 
                 bindings.push(binding);
 
-                //                 network
-                //                     .inner()
-                //                     .subnets
-                //                     .clone()
-                //                     .unwrap_or_default()
-                //                     .into_iter()
-                //                     .for_each(|subnet| {
-                //                         let box_ = gtk::Box::builder()
-                //                             .spacing(9)
-                //                             .halign(gtk::Align::Center)
-                //                             .homogeneous(true)
-                //                             .css_classes(["caption"])
-                //                             .build();
-                //
-                //                         box_.append(&gtk::Label::new(subnet.gateway.as_deref()));
-                //                         box_.append(&gtk::Label::new(subnet.subnet.as_deref()));
-                //
-                //                         let row = gtk::ListBoxRow::builder()
-                //                             .activatable(false)
-                //                             .selectable(false)
-                //                             .focusable(false)
-                //                             .child(&box_)
-                //                             .build();
-                //
-                //                         self.subnets_list_box.append(&row);
-                //                     });
+                obj.update_property(&[gtk::accessible::Property::Label(&gettext_f(
+                    "Network “{}”",
+                    [network.name()],
+                ))]);
             }
         }
     }
@@ -328,79 +268,66 @@ impl From<&model::Network> for NetworkCard {
 impl NetworkCard {
     pub(crate) fn activate(&self) {
         if let Some(network) = self.network().as_ref() {
-            // if network
-            //     .container_list()
-            //     .map(|list| list.is_selection_mode())
-            //     .unwrap_or(false)
-            // {
-            //     network.select();
-            // } else {
-            //     let nav_page = adw::NavigationPage::builder()
-            //         .child(&view::ContainerDetailsPage::from(network))
-            //         .build();
-
-            //     Self::this_expression("container")
-            //         .chain_property::<model::Container>("name")
-            //         .chain_closure::<String>(closure!(|_: Self, name: &str| gettext!(
-            //             "Container {}",
-            //             name
-            //         )))
-            //         .bind(&nav_page, "title", Some(self));
-
-            //     utils::navigation_view(self.upcast_ref()).push(&nav_page);
-            // }
+            if network
+                .network_list()
+                .map(|network_list| network_list.is_selection_mode())
+                .unwrap_or(false)
+                && !network.default()
+            {
+                network.select();
+            }
         }
     }
 
-    pub(crate) fn delete(&self) {
-        let dialog = adw::MessageDialog::builder()
-            .heading(gettext("Delete Volume?"))
-            .body_use_markup(true)
-            .body(gettext(
-                "All settings and all changes made within the container will be irreversibly lost",
-            ))
-            .transient_for(&utils::root(self))
-            .build();
-
-        dialog.add_responses(&[
-            ("cancel", &gettext("_Cancel")),
-            ("confirm", &gettext("_Confirm")),
-        ]);
-        dialog.set_default_response(Some("cancel"));
-        dialog.set_response_appearance("confirm", adw::ResponseAppearance::Destructive);
-
-        if glib::MainContext::default().block_on(dialog.choose_future()) == "confirm" {
-            // view::network::delete_show_confirmation(self)
-        }
+    pub(crate) async fn delete_network(&self) {
+        view::network::delete_network_show_confirmation(self, self.network().as_ref()).await;
     }
 
-    fn update_actions(&self) {
-        if let Some(container) = self.network() {
-            let imp = self.imp();
+    fn bind_badge(
+        &self,
+        enabled_expr: impl AsRef<gtk::Expression>,
+        badge: &gtk::Box,
+        icon: &gtk::Image,
+    ) {
+        let enabled_expr = enabled_expr.as_ref();
 
-            // imp.action_center_box.set_sensitive(
-            //     !container.action_ongoing()
-            //         && !container.container_list().unwrap().is_selection_mode(),
-            // );
+        enabled_expr
+            .map(|enabled: bool| {
+                if enabled {
+                    "success-small-symbolic"
+                } else {
+                    "error-small-symbolic"
+                }
+                .to_owned()
+            })
+            .bind(icon, "icon-name", Some(self));
 
-            // let can_start_or_resume = container.can_start() || container.can_resume();
-            // let can_stop = container.can_stop();
+        let css_classes = utils::css_classes(badge);
+        enabled_expr
+            .map(move |enabled: bool| {
+                css_classes
+                    .iter()
+                    .cloned()
+                    .chain(Some(
+                        if enabled {
+                            "network-feature-enabled"
+                        } else {
+                            "network-feature-disabled"
+                        }
+                        .to_owned(),
+                    ))
+                    .collect::<Vec<_>>()
+            })
+            .bind(badge, "css-classes", Some(self));
 
-            // imp.start_or_resume_button
-            //     .set_visible(!container.action_ongoing() && can_start_or_resume);
-            // imp.stop_button
-            //     .set_visible(!container.action_ongoing() && can_stop);
-            // imp.spinning_button.set_visible(
-            //     container.action_ongoing()
-            //         || (!imp.start_or_resume_button.is_visible() && !imp.stop_button.is_visible()),
-            // );
-
-            // self.action_set_enabled(ACTION_START_OR_RESUME, can_start_or_resume);
-            // self.action_set_enabled(ACTION_STOP, can_stop);
-            // self.action_set_enabled(ACTION_KILL, container.can_kill());
-            // self.action_set_enabled(ACTION_RESTART, container.can_restart());
-            // self.action_set_enabled(ACTION_PAUSE, container.can_pause());
-            // self.action_set_enabled(ACTION_DELETE, container.can_delete());
-        }
+        enabled_expr
+            .map(|enabled: bool| {
+                if enabled {
+                    gettext("Enabled")
+                } else {
+                    gettext("Disabled")
+                }
+            })
+            .bind(badge, "tooltip-text", Some(self));
     }
 }

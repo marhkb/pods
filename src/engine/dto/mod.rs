@@ -47,6 +47,7 @@ pub(crate) use image_push_report::PodmanImagePushReport;
 pub(crate) use image_search_response_item::ImageSearchResponseItem;
 pub(crate) use info::Info;
 pub(crate) use network::Network;
+pub(crate) use network::NetworkSubnet;
 pub(crate) use pod::Pod;
 pub(crate) use pod::PodDetails;
 pub(crate) use pod::PodInspection;

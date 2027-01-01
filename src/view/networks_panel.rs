@@ -11,14 +11,14 @@ use glib::Properties;
 use glib::clone;
 use glib::closure;
 use gtk::CompositeTemplate;
-use gtk::gdk;
 use gtk::gio;
 use gtk::glib;
+use smart_default::SmartDefault;
 
 use crate::config;
+use crate::expression::BoolExpressionExt;
 use crate::expression::ExpressionExt;
 use crate::gettext::gettext;
-use crate::gettext::gettext_f;
 use crate::gettext::ngettext;
 use crate::gettext::ngettext_f;
 use crate::model;
@@ -26,8 +26,6 @@ use crate::model::SelectableListExt;
 use crate::utils;
 use crate::view;
 
-const ACTION_CREATE_NETWORK: &str = "networks-panel.create-network";
-const ACTION_PRUNE_UNUSED_NETWORKS: &str = "networks-panel.prune-unused-networks";
 const ACTION_TOGGLE_NETWORKS_VIEW: &str = "networks-panel.toggle-networks-view";
 const ACTION_ENTER_SELECTION_MODE: &str = "networks-panel.enter-selection-mode";
 const ACTION_EXIT_SELECTION_MODE: &str = "networks-panel.exit-selection-mode";
@@ -38,16 +36,15 @@ const ACTION_TOGGLE_SORT_DIRECTION: &str = "networks-panel.toggle-sort-direction
 const ACTION_CHANGE_SORT_ATTRIBUTE: &str = "networks-panel.change-sort-attribute";
 const ACTION_SHOW_ALL_NETWORKS: &str = "networks-panel.show-all-networks";
 
-#[derive(Debug)]
-pub(crate) struct Settings(gio::Settings);
-impl Default for Settings {
-    fn default() -> Self {
-        Self(gio::Settings::new(&format!(
-            "{}.view.panels.networks",
-            config::APP_ID
-        )))
-    }
-}
+#[derive(Debug, SmartDefault)]
+pub(crate) struct Settings(
+    #[default(gio::Settings::new(&format!(
+    "{}.view.panels.networks",
+    config::APP_ID
+)))]
+    gio::Settings,
+);
+
 impl Deref for Settings {
     type Target = gio::Settings;
 
@@ -86,7 +83,7 @@ impl NetworksView {
 }
 
 #[derive(Debug, Default, Copy, Clone, PartialEq, Eq, glib::Enum)]
-#[enum_type(name = "NetworksPanelSortDirection")]
+#[enum_type(name = "PdsNetworksPanelSortDirection")]
 pub(crate) enum SortDirection {
     #[default]
     #[enum_value(nick = "asc")]
@@ -96,11 +93,13 @@ pub(crate) enum SortDirection {
 }
 
 #[derive(Debug, Default, Copy, Clone, PartialEq, Eq, glib::Enum)]
-#[enum_type(name = "NetworksPanelSortAttribute")]
+#[enum_type(name = "PdsNetworksPanelSortAttribute")]
 pub(crate) enum SortAttribute {
     #[default]
     #[enum_value(nick = "name")]
     Name,
+    #[enum_value(nick = "age")]
+    Age,
     #[enum_value(nick = "containers")]
     Containers,
 }
@@ -118,14 +117,17 @@ mod imp {
         pub(super) sorter: OnceCell<gtk::Sorter>,
         pub(super) search_term: RefCell<String>,
         pub(super) model: RefCell<Option<gio::ListModel>>,
+
         #[property(get, set = Self::set_network_list, nullable)]
         pub(super) network_list: glib::WeakRef<model::NetworkList>,
+
         #[property(get, set)]
         pub(super) collapsed: Cell<bool>,
-        #[property(get, set, builder(SortDirection::default()))]
-        pub(super) sort_direction: RefCell<SortDirection>,
         #[property(get, set, builder(SortAttribute::default()))]
         pub(super) sort_attribute: RefCell<SortAttribute>,
+        #[property(get, set, builder(SortDirection::default()))]
+        pub(super) sort_direction: RefCell<SortDirection>,
+
         #[template_child]
         pub(super) create_network_button: TemplateChild<gtk::Button>,
         #[template_child]
@@ -181,19 +183,6 @@ mod imp {
         fn class_init(klass: &mut Self::Class) {
             klass.bind_template();
             klass.bind_template_callbacks();
-
-            klass.add_binding_action(
-                gdk::Key::N,
-                gdk::ModifierType::CONTROL_MASK,
-                ACTION_CREATE_NETWORK,
-            );
-            klass.install_action(ACTION_CREATE_NETWORK, None, move |widget, _, _| {
-                widget.create_network();
-            });
-
-            klass.install_action(ACTION_PRUNE_UNUSED_NETWORKS, None, |widget, _, _| {
-                widget.show_prune_page();
-            });
 
             klass.install_action(ACTION_TOGGLE_NETWORKS_VIEW, None, |widget, _, _| {
                 widget.toggle_networks_view();
@@ -274,9 +263,7 @@ mod imp {
                 network_list_expr.chain_property::<model::NetworkList>("len");
             let selection_mode_expr =
                 network_list_expr.chain_property::<model::NetworkList>("selection-mode");
-            let not_selection_mode_expr = selection_mode_expr.chain_closure::<bool>(closure!(
-                |_: Self::Type, selection_mode: bool| { !selection_mode }
-            ));
+            let not_selection_mode_expr = selection_mode_expr.not();
             let collapsed_expr = Self::Type::this_expression("collapsed");
 
             gtk::ClosureExpression::new::<Option<String>>(
@@ -309,27 +296,26 @@ mod imp {
                 })
                 .bind(&self.header_stack.get(), "visible-child-name", Some(obj));
 
-            // TODO
             gtk::ClosureExpression::new::<String>(
                 [
                     &network_list_len_expr,
-                    &network_list_expr.chain_property::<model::AbstractContainerList>("running"),
+                    &network_list_expr.chain_property::<model::NetworkList>("unused"),
                 ],
-                closure!(|_: Self::Type, len: u32, running: u32| {
+                closure!(|_: Self::Type, len: u32, unused: u32| {
                     if len == 0 {
                         String::new()
                     } else if len == 1 {
-                        if running == 1 {
-                            gettext("1 container, running")
+                        if unused == 0 {
+                            gettext("1 network, used")
                         } else {
-                            gettext("1 container, stopped")
+                            gettext("1 network, unused")
                         }
                     } else {
                         ngettext_f(
-                            "{} container total, {} running",
-                            "{} containers total, {} running",
+                            "{} network total, {} unused",
+                            "{} networks total, {} unused",
                             len,
-                            [len, running],
+                            [len, unused],
                         )
                     }
                 }),
@@ -359,27 +345,17 @@ mod imp {
 
             not_selection_mode_expr.bind(&self.search_bar.get(), "visible", Some(obj));
 
-            gtk::ClosureExpression::new::<bool>(
-                [
-                    collapsed_expr.upcast_ref(),
-                    not_selection_mode_expr.upcast_ref(),
-                ],
-                closure!(|_: Self::Type, collapsed: bool, not_selection_mode: bool| {
-                    collapsed && not_selection_mode
-                }),
-            )
-            .bind(&self.overhang_action_bar.get(), "revealed", Some(obj));
+            collapsed_expr.and(&not_selection_mode_expr).bind(
+                &self.overhang_action_bar.get(),
+                "revealed",
+                Some(obj),
+            );
 
-            gtk::ClosureExpression::new::<bool>(
-                [
-                    collapsed_expr.upcast_ref(),
-                    selection_mode_expr.upcast_ref(),
-                ],
-                closure!(|_: Self::Type, collapsed: bool, selection_mode: bool| {
-                    collapsed || selection_mode
-                }),
-            )
-            .bind(&self.toolbar_view.get(), "reveal-bottom-bars", Some(obj));
+            collapsed_expr.or(&selection_mode_expr).bind(
+                &self.toolbar_view.get(),
+                "reveal-bottom-bars",
+                Some(obj),
+            );
 
             let filter = gtk::CustomFilter::new(clone!(
                 #[weak]
@@ -389,18 +365,8 @@ mod imp {
                 move |item| {
                     let term = &*obj.imp().search_term.borrow();
 
-                    if term.is_empty() {
-                        true
-                    } else {
-                        let network = item.downcast_ref::<model::Network>().unwrap();
-                        network
-                            .name()
-                            .as_ref()
-                            .unwrap()
-                            .to_lowercase()
-                            .contains(term)
-                            || network.id().contains(term)
-                    }
+                    let network = item.downcast_ref::<model::Network>().unwrap();
+                    network.name().to_lowercase().contains(term) || network.id().contains(term)
                 }
             ));
 
@@ -416,14 +382,13 @@ mod imp {
                     let ordering = match obj.sort_attribute() {
                         SortAttribute::Name => network1
                             .name()
-                            .as_ref()
-                            .unwrap()
                             .to_lowercase()
-                            .cmp(&network2.name().as_ref().unwrap().to_lowercase()),
-                        SortAttribute::Containers => {
-                            // TODO
-                            std::cmp::Ordering::Equal
-                        }
+                            .cmp(&network2.name().to_lowercase()),
+                        SortAttribute::Age => network2.created_at().cmp(&network1.created_at()),
+                        SortAttribute::Containers => network1
+                            .containers()
+                            .len()
+                            .cmp(&network2.containers().len()),
                     };
 
                     match obj.sort_direction() {
@@ -538,6 +503,14 @@ mod imp {
                 return;
             }
 
+            value.connect_containers_of_network_changed(clone!(
+                #[weak]
+                obj,
+                move |_, _| if obj.sort_attribute() == SortAttribute::Containers {
+                    obj.imp().update_sorter();
+                }
+            ));
+
             obj.action_set_enabled(ACTION_DELETE_SELECTION, false);
 
             value.connect_notify_local(
@@ -634,34 +607,12 @@ impl Default for NetworksPanel {
 }
 
 impl NetworksPanel {
-    fn client(&self) -> Option<model::Client> {
-        self.network_list()
-            .as_ref()
-            .and_then(model::NetworkList::client)
-    }
-
     pub(crate) fn set_search_mode(&self, value: bool) {
         self.imp().search_bar.set_search_mode(value);
     }
 
     pub(crate) fn toggle_search_mode(&self) {
         self.set_search_mode(!self.imp().search_bar.is_search_mode());
-    }
-
-    pub(crate) fn create_network(&self) {
-        // if let Some(client) = self
-        //     .network_list()
-        //     .as_ref()
-        //     .and_then(model::NetworkList::client)
-        // {
-        //     utils::Dialog::new(self, &view::NetworkCreationPage::from(&client)).present();
-        // }
-    }
-
-    pub(crate) fn show_prune_page(&self) {
-        // if let Some(client) = self.client() {
-        //     utils::Dialog::new(self, &view::ContainersPrunePage::from(&client)).present();
-        // }
     }
 
     pub(crate) fn toggle_networks_view(&self) {
@@ -712,9 +663,7 @@ impl NetworksPanel {
     }
 
     pub(crate) async fn delete_selection(&self) {
-        let network_list = if let Some(network_list) = self.network_list() {
-            network_list
-        } else {
+        let Some(network_list) = self.network_list() else {
             return;
         };
 
@@ -723,9 +672,9 @@ impl NetworksPanel {
         }
 
         let dialog = adw::AlertDialog::builder()
-            .heading(gettext("Confirm Forced Deletion of Multiple Networks"))
+            .heading(gettext("Delete Selected Networks?"))
             .body(gettext(
-                "All the data created inside the containers will be lost and running containers will be stopped!",
+                "Containers that use any of these networks will be disconnected from them",
             ))
             .build();
 
@@ -747,21 +696,11 @@ impl NetworksPanel {
                 .map(|obj| obj.downcast_ref::<model::Network>().unwrap()),
         )
         .for_each(async |network| {
-            if let Err(e) = network.remove(true).await {
-                utils::show_error_toast(
-                    self,
-                    &gettext_f(
-                        "Error on deleting network '{}'",
-                        [network.name().unwrap_or_else(|| network.id())],
-                    ),
-                    &e.to_string(),
-                );
-            }
+            view::network::delete_network(self, network).await;
         })
         .await;
 
         network_list.set_selection_mode(false);
-        self.emit_by_name::<()>("exit-selection-mode", &[]);
     }
 
     fn deselect_hidden_networks(&self, model: &gio::ListModel) {
@@ -776,7 +715,7 @@ impl NetworksPanel {
             .iter::<model::Network>()
             .map(Result::unwrap)
             .filter(model::Network::selected)
-            .filter(|network| !visible_networks.contains(&network))
+            .filter(|network| !visible_networks.contains(network))
             .for_each(|network| network.set_selected(false));
     }
 }

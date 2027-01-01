@@ -359,8 +359,6 @@ impl ClientView {
                 imp.images_panel.show_pull_dialog();
             } else if imp.volumes_panel.is_mapped() {
                 imp.volumes_panel.show_create_dialog();
-            } else if imp.networks_panel.is_mapped() {
-                imp.networks_panel.create_network();
             }
         }
     }
