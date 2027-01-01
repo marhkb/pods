@@ -8,6 +8,7 @@ use ashpd::desktop::file_chooser::SaveFileRequest;
 use ashpd::desktop::file_chooser::SelectedFiles;
 use gtk::gio;
 use gtk::glib;
+use gtk::glib::clone;
 use gtk::glib::clone::Downgrade;
 use smart_default::SmartDefault;
 
@@ -218,22 +219,63 @@ pub(crate) fn root<W: IsA<gtk::Widget>>(widget: &W) -> gtk::Window {
 }
 
 pub(crate) fn show_toast<W: IsA<gtk::Widget>>(widget: &W, title: impl Into<glib::GString>) {
-    widget
-        .ancestor(adw::ToastOverlay::static_type())
-        .unwrap()
-        .downcast::<adw::ToastOverlay>()
-        .unwrap()
-        .add_toast(
-            adw::Toast::builder()
-                .title(title)
-                .timeout(3)
-                .priority(adw::ToastPriority::High)
-                .build(),
-        );
+    ancestor::<adw::ToastOverlay>(widget).add_toast(
+        adw::Toast::builder()
+            .title(title)
+            .timeout(3)
+            .priority(adw::ToastPriority::High)
+            .build(),
+    );
 }
 
+/// Shows a toast with a button that opens a dialog containing the full error message, as toasts
+/// ellipsize long titles.
 pub(crate) fn show_error_toast<W: IsA<gtk::Widget>>(widget: &W, title: &str, msg: &str) {
-    show_toast(widget, format!("{title}: {msg}"));
+    let toast_overlay = ancestor::<adw::ToastOverlay>(widget);
+
+    let toast = adw::Toast::builder()
+        .title(format!("{title}: {msg}"))
+        // Error messages may contain arbitrary characters like `<` or `&`.
+        .use_markup(false)
+        .button_label(gettext("_Details"))
+        .timeout(5)
+        .priority(adw::ToastPriority::High)
+        .build();
+
+    toast.connect_button_clicked(clone!(
+        #[weak]
+        toast_overlay,
+        #[to_owned]
+        title,
+        #[to_owned]
+        msg,
+        move |_| show_error_dialog(&toast_overlay, &title, &msg)
+    ));
+
+    toast_overlay.add_toast(toast);
+}
+
+fn show_error_dialog<W: IsA<gtk::Widget>>(widget: &W, title: &str, msg: &str) {
+    let label = gtk::Label::builder()
+        .label(msg)
+        .selectable(true)
+        .wrap(true)
+        .wrap_mode(gtk::pango::WrapMode::WordChar)
+        .xalign(0.0)
+        .build();
+
+    let dialog = adw::AlertDialog::builder()
+        .heading(title)
+        .extra_child(&label)
+        .build();
+
+    dialog.add_response("close", &gettext("_Close"));
+    dialog.set_default_response(Some("close"));
+    dialog.set_close_response("close");
+    // Otherwise, the label receives the initial focus, which selects its whole text.
+    dialog.set_focus(dialog.default_widget().as_ref());
+
+    dialog.present(Some(widget));
 }
 
 pub(crate) fn try_ancestor<A: IsA<gtk::Widget>>(widget: &impl IsA<gtk::Widget>) -> Option<A> {
