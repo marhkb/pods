@@ -153,12 +153,10 @@ mod imp {
                         clone!(
                             #[weak]
                             obj,
-                            move |e| obj.imp().toast_overlay.add_toast(
-                                adw::Toast::builder()
-                                    .title(e.to_string())
-                                    .timeout(3)
-                                    .priority(adw::ToastPriority::High)
-                                    .build(),
+                            move |e| utils::show_error_toast(
+                                &*obj.imp().toast_overlay,
+                                &gettext("Error"),
+                                &e.to_string(),
                             )
                         ),
                         clone!(
