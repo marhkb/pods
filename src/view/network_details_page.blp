@@ -1,0 +1,168 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $PdsNetworkDetailsPage: Adw.NavigationPage {
+  title: _("Network");
+
+  Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
+      [title]
+      Adw.WindowTitle {
+        title: _("Network");
+        subtitle: bind template.network as <$PdsNetwork>.name;
+      }
+    }
+
+    Adw.PreferencesPage {
+      Adw.PreferencesGroup {
+        title: _("Properties");
+
+        header-suffix: Button {
+          styles [
+            "circular",
+            "destructive-button",
+          ]
+
+          action-name: "network-details-page.delete-network";
+          icon-name: "user-trash-symbolic";
+          margin-bottom: 6;
+          tooltip-text: _("Delete Network");
+
+          accessibility {
+            label: _("Delete Network");
+          }
+        };
+
+        Adw.ActionRow {
+          styles [
+            "property",
+          ]
+
+          title: _("Name");
+          subtitle: bind template.network as <$PdsNetwork>.name;
+
+          Button {
+            styles [
+              "flat",
+            ]
+
+            action-name: "network-details-page.copy-name-to-clipboard";
+            icon-name: "edit-copy-symbolic";
+            tooltip-text: _("Copy to Clipboard");
+
+            accessibility {
+              label: _("Copy name to clipboard");
+            }
+
+            valign: center;
+          }
+        }
+
+        Adw.ActionRow {
+          styles [
+            "property",
+          ]
+
+          title: _("ID");
+          subtitle: bind template.network as <$PdsNetwork>.id;
+          subtitle-lines: 2;
+
+          Button {
+            styles [
+              "flat",
+            ]
+
+            action-name: "network-details-page.copy-id-to-clipboard";
+            icon-name: "edit-copy-symbolic";
+            tooltip-text: _("Copy to Clipboard");
+
+            accessibility {
+              label: _("Copy ID to clipboard");
+            }
+
+            valign: center;
+          }
+        }
+
+        Adw.ActionRow {
+          styles [
+            "property",
+          ]
+
+          title: _("Driver");
+          subtitle: bind template.network as <$PdsNetwork>.driver;
+        }
+
+        Adw.ActionRow created_row {
+          styles [
+            "property",
+          ]
+
+          title: _("Created");
+        }
+
+        Adw.ActionRow {
+          styles [
+            "property",
+          ]
+
+          title: _("External Connectivity");
+          subtitle: bind $format_enabled($not(template.network as <$PdsNetwork>.internal) as <bool>) as <string>;
+        }
+
+        Adw.ActionRow {
+          styles [
+            "property",
+          ]
+
+          title: _("DNS");
+          subtitle: bind $format_enabled(template.network as <$PdsNetwork>.dns) as <string>;
+        }
+
+        Adw.ActionRow {
+          styles [
+            "property",
+          ]
+
+          title: _("IPv6");
+          subtitle: bind $format_enabled(template.network as <$PdsNetwork>.ipv6) as <string>;
+        }
+      }
+
+      Adw.PreferencesGroup subnets_group {
+        title: _("Subnets");
+
+        ListBox subnets_list_box {
+          styles [
+            "boxed-list",
+          ]
+
+          selection-mode: none;
+        }
+      }
+
+      Adw.PreferencesGroup {
+        title: _("Utilities");
+
+        Adw.ActionRow {
+          title: _("Inspection");
+          subtitle: _("View all network properties in a structured text form");
+          activatable: true;
+          action-name: "network-details-page.inspect-network";
+          icon-name: "system-search-symbolic";
+
+          Image {
+            icon-name: "go-next-symbolic";
+            accessible-role: presentation;
+          }
+        }
+      }
+
+      $PdsContainersGroup {
+        container-list: bind template.network as <$PdsNetwork>.containers;
+        title: _("Containers");
+      }
+    }
+  }
+}

@@ -60,6 +60,7 @@ mod key_val_row;
 mod mount_row;
 mod network;
 mod network_card;
+mod network_details_page;
 mod network_row;
 mod networks_grid_view;
 mod networks_list_view;
@@ -165,6 +166,7 @@ export_gobjects![
     pub(crate) use self::key_val_row::KeyValRow;
     pub(crate) use self::mount_row::MountRow;
     pub(crate) use self::network_card::NetworkCard;
+    pub(crate) use self::network_details_page::NetworkDetailsPage;
     pub(crate) use self::network_row::NetworkRow;
     pub(crate) use self::networks_grid_view::NetworksGridView;
     pub(crate) use self::networks_list_view::NetworksListView;

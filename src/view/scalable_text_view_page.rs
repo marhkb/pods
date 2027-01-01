@@ -38,6 +38,7 @@ pub(crate) enum Entity {
         pod: glib::WeakRef<model::Pod>,
         mode: Mode,
     },
+    Network(glib::WeakRef<model::Network>),
     Volume(glib::WeakRef<model::Volume>),
     Info(glib::WeakRef<model::Info>),
 }
@@ -55,6 +56,9 @@ impl Entity {
                 pod.upgrade().unwrap().name(),
                 mode.file_ext()
             )),
+            Self::Network(network) => {
+                Cow::Owned(format!("{}.json", network.upgrade().unwrap().name()))
+            }
             Self::Volume(volume) => {
                 Cow::Owned(format!("{}.json", volume.upgrade().unwrap().name()))
             }
@@ -296,6 +300,12 @@ impl From<Entity> for ScalableTextViewPage {
                     imp.window_title.set_subtitle(&pod.name());
                 }
             }
+            Entity::Network(network) => {
+                imp.window_title.set_title(&gettext("Network Inspection"));
+                if let Some(network) = network.upgrade() {
+                    imp.window_title.set_subtitle(&network.name());
+                }
+            }
             Entity::Volume(volume) => {
                 imp.window_title.set_title(&gettext("Volume Inspection"));
                 if let Some(volume) = volume.upgrade() {
@@ -315,7 +325,7 @@ impl From<Entity> for ScalableTextViewPage {
         }
 
         let language = match &entity {
-            Entity::Image(_) | Entity::Volume(_) | Entity::Info(_) => "json",
+            Entity::Image(_) | Entity::Network(_) | Entity::Volume(_) | Entity::Info(_) => "json",
             Entity::Container { mode, .. } => match mode {
                 Mode::Inspect => "json",
                 Mode::Kube => "yaml",
@@ -374,6 +384,15 @@ impl From<Entity> for ScalableTextViewPage {
                         #[weak]
                         obj,
                         move |result| obj.init(result, mode)
+                    ));
+                }
+            }
+            Entity::Network(network) => {
+                if let Some(api) = network.upgrade().and_then(|network| network.api()) {
+                    rt::Promise::new(async move { api.json().await }).defer(clone!(
+                        #[weak]
+                        obj,
+                        move |result| obj.init(result, Mode::Inspect)
                     ));
                 }
             }

@@ -234,9 +234,12 @@ impl NetworkRow {
                 .network_list()
                 .map(|network_list| network_list.is_selection_mode())
                 .unwrap_or(false)
-                && !network.default()
             {
-                network.select();
+                if !network.default() {
+                    network.select();
+                }
+            } else {
+                utils::navigation_view(self).push(&view::NetworkDetailsPage::from(network));
             }
         }
     }

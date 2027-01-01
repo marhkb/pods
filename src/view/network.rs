@@ -2,11 +2,13 @@ use adw::prelude::*;
 use glib::clone::Downgrade;
 use gtk::glib;
 
+use crate::engine;
 use crate::gettext::gettext;
 use crate::gettext::gettext_f;
 use crate::gettext::ngettext;
 use crate::model;
 use crate::utils;
+use crate::view;
 
 pub(crate) async fn delete_network_show_confirmation<W>(
     widget: &W,
@@ -54,4 +56,27 @@ pub(crate) async fn delete_network<W: IsA<gtk::Widget>>(widget: &W, network: &mo
             &e.to_string(),
         );
     }
+}
+
+pub(crate) fn create_container<W: IsA<gtk::Widget>>(widget: &W, network: Option<model::Network>) {
+    let Some(network) = network else { return };
+
+    let Some(client) = network
+        .network_list()
+        .and_then(|network_list| network_list.client())
+    else {
+        return;
+    };
+
+    view::ContainerCreateOptsDialog::new(
+        &client,
+        Some(
+            engine::opts::ContainerCreateOpts {
+                network: Some(network.name()),
+                ..Default::default()
+            }
+            .into(),
+        ),
+    )
+    .present(Some(widget));
 }

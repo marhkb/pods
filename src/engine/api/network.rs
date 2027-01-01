@@ -22,6 +22,25 @@ impl Network {
         }
     }
 
+    pub(crate) async fn json(&self) -> anyhow::Result<String> {
+        match self {
+            Self::Docker { docker, id } => docker
+                .inspect_network(id, None)
+                .await
+                .map_err(anyhow::Error::from)
+                .and_then(|response| {
+                    serde_json::to_string_pretty(&response).map_err(anyhow::Error::from)
+                }),
+            Self::Podman(network) => network
+                .inspect()
+                .await
+                .map_err(anyhow::Error::from)
+                .and_then(|response| {
+                    serde_json::to_string_pretty(&response).map_err(anyhow::Error::from)
+                }),
+        }
+    }
+
     pub(crate) async fn disconnect_container(&self, container_id: String) -> anyhow::Result<()> {
         match self {
             Self::Docker { docker, id } => docker
