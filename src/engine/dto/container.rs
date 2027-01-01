@@ -30,6 +30,7 @@ pub(crate) struct ContainerSummary {
     pub(crate) is_infra: bool,
     pub(crate) mounts: engine::dto::Mounts,
     pub(crate) name: String,
+    pub(crate) networks: Vec<String>,
     pub(crate) pod_id: Option<String>,
     pub(crate) ports: Vec<engine::dto::PortBinding>,
     pub(crate) status: engine::dto::ContainerStatus,
@@ -61,6 +62,12 @@ impl From<bollard::plugin::ContainerSummary> for ContainerSummary {
                     name
                 })
                 .unwrap_or_default(),
+            networks: network_names(
+                value
+                    .network_settings
+                    .and_then(|settings| settings.networks)
+                    .map(HashMap::into_keys),
+            ),
             pod_id: None,
             ports: value
                 .ports
@@ -95,6 +102,7 @@ impl From<podman_api::models::ListContainer> for ContainerSummary {
                     }
                 })
                 .unwrap_or_default(),
+            networks: network_names(value.networks),
             pod_id: value.pod,
             ports: value
                 .ports
@@ -109,6 +117,14 @@ impl From<podman_api::models::ListContainer> for ContainerSummary {
             status: PodmanContainerStatus(value.state).into(),
         }
     }
+}
+
+fn network_names(names: Option<impl IntoIterator<Item = String>>) -> Vec<String> {
+    let mut names = names
+        .map(|names| names.into_iter().collect::<Vec<_>>())
+        .unwrap_or_default();
+    names.sort_unstable();
+    names
 }
 
 #[derive(Debug)]
@@ -155,6 +171,11 @@ impl ContainerInspection {
             })
             .unwrap_or_default();
 
+        let (networks, ports) = inspection
+            .network_settings
+            .map(|settings| (settings.networks, settings.ports))
+            .unwrap_or_default();
+
         Self {
             summary: engine::dto::ContainerSummary {
                 created: inspection
@@ -180,10 +201,9 @@ impl ContainerInspection {
                         name
                     })
                     .unwrap_or_default(),
+                networks: network_names(networks.map(HashMap::into_keys)),
                 pod_id: None,
-                ports: inspection
-                    .network_settings
-                    .and_then(|settings| settings.ports)
+                ports: ports
                     .map(PortBindings::from)
                     .map(PortBindings::into_inner)
                     .unwrap_or_default(),
@@ -235,6 +255,11 @@ impl From<podman_api::models::ContainerInspectResponseLibpod> for ContainerInspe
             })
             .unwrap_or_default();
 
+        let (networks, ports) = value
+            .network_settings
+            .map(|settings| (settings.networks, settings.ports))
+            .unwrap_or_default();
+
         Self {
             summary: engine::dto::ContainerSummary {
                 created: value
@@ -248,10 +273,9 @@ impl From<podman_api::models::ContainerInspectResponseLibpod> for ContainerInspe
                 is_infra: value.is_infra.unwrap_or(false),
                 mounts: value.mounts.map(|mounts| mounts.into()).unwrap_or_default(),
                 name: value.name.unwrap_or_default(),
+                networks: network_names(networks.map(HashMap::into_keys)),
                 pod_id: value.pod,
-                ports: value
-                    .network_settings
-                    .and_then(|settings| settings.ports)
+                ports: ports
                     .map(PortBindings::from)
                     .map(PortBindings::into_inner)
                     .unwrap_or_default(),

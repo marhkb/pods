@@ -51,6 +51,8 @@ mod imp {
 
         #[property(get, set, construct)]
         pub(super) name: RefCell<String>,
+        #[property(get, set)]
+        pub(super) network_names: RefCell<Vec<String>>,
         #[property(get = Self::pod_id, set, construct_only, nullable)]
         pub(super) pod_id: OnceCell<Option<String>>,
         #[property(get, set = Self::set_status, construct, explicit_notify, default)]
@@ -175,6 +177,7 @@ impl Container {
             .property("image-name", dto.image_name)
             .property("is-infra", dto.is_infra)
             .property("name", dto.name)
+            .property("network-names", dto.networks)
             .property("pod-id", dto.pod_id)
             .property("status", model::ContainerStatus::from(dto.status))
             .property(
@@ -198,6 +201,9 @@ impl Container {
     pub(crate) fn update_from_summary(&self, dto: engine::dto::ContainerSummary) {
         self.set_health_status(model::ContainerHealthStatus::from(dto.health_status));
         self.set_name(dto.name);
+        if self.network_names() != dto.networks {
+            self.set_network_names(dto.networks);
+        }
         self.set_status(model::ContainerStatus::from(dto.status));
         self.ports().update(dto.ports);
     }
