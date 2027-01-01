@@ -338,6 +338,11 @@ fn action_image(action: &model::Action) -> &str {
         "image-x-generic-symbolic"
     } else if action.downcast_ref::<model::PodCreateAction>().is_some() {
         "pods-symbolic"
+    } else if action
+        .downcast_ref::<model::NetworkCreateAction>()
+        .is_some()
+    {
+        "network-wired-symbolic"
     } else if action.downcast_ref::<model::VolumeCreateAction>().is_some() {
         "drive-harddisk-symbolic"
     } else if action
@@ -389,6 +394,8 @@ fn action_description(action: &model::Action) -> String {
         gettext_f("Push “{}”", [format!("{}:{}", opts.repo, opts.tag)])
     } else if action.downcast_ref::<model::ImagesPruneAction>().is_some() {
         gettext("Prune Images")
+    } else if let Some(action) = action.downcast_ref::<model::NetworkCreateAction>() {
+        gettext_f("Create “{}”", [&action.opts().name])
     } else if let Some(action) = action.downcast_ref::<model::VolumeCreateAction>() {
         match action.opts().name.as_deref() {
             Some(name) => gettext_f("Create “{}”", [name]),

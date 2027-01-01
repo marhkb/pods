@@ -11,6 +11,7 @@ use glib::Properties;
 use glib::clone;
 use glib::closure;
 use gtk::CompositeTemplate;
+use gtk::gdk;
 use gtk::gio;
 use gtk::glib;
 use smart_default::SmartDefault;
@@ -26,6 +27,7 @@ use crate::model::SelectableListExt;
 use crate::utils;
 use crate::view;
 
+const ACTION_CREATE_NETWORK: &str = "networks-panel.create-network";
 const ACTION_TOGGLE_NETWORKS_VIEW: &str = "networks-panel.toggle-networks-view";
 const ACTION_ENTER_SELECTION_MODE: &str = "networks-panel.enter-selection-mode";
 const ACTION_EXIT_SELECTION_MODE: &str = "networks-panel.exit-selection-mode";
@@ -183,6 +185,15 @@ mod imp {
         fn class_init(klass: &mut Self::Class) {
             klass.bind_template();
             klass.bind_template_callbacks();
+
+            klass.add_binding_action(
+                gdk::Key::N,
+                gdk::ModifierType::CONTROL_MASK,
+                ACTION_CREATE_NETWORK,
+            );
+            klass.install_action(ACTION_CREATE_NETWORK, None, move |widget, _, _| {
+                widget.show_create_dialog();
+            });
 
             klass.install_action(ACTION_TOGGLE_NETWORKS_VIEW, None, |widget, _, _| {
                 widget.toggle_networks_view();
@@ -607,12 +618,24 @@ impl Default for NetworksPanel {
 }
 
 impl NetworksPanel {
+    fn client(&self) -> Option<model::Client> {
+        self.network_list()
+            .as_ref()
+            .and_then(model::NetworkList::client)
+    }
+
     pub(crate) fn set_search_mode(&self, value: bool) {
         self.imp().search_bar.set_search_mode(value);
     }
 
     pub(crate) fn toggle_search_mode(&self) {
         self.set_search_mode(!self.imp().search_bar.is_search_mode());
+    }
+
+    pub(crate) fn show_create_dialog(&self) {
+        if let Some(client) = self.client() {
+            view::NetworkCreateOptsDialog::from(&client).present(Some(self));
+        }
     }
 
     pub(crate) fn toggle_networks_view(&self) {

@@ -209,6 +209,8 @@ impl From<model::Action> for ActionDialog {
             Self::from(action)
         } else if let Some(action) = value.downcast_ref::<model::PodsPruneAction>() {
             Self::from(action)
+        } else if let Some(action) = value.downcast_ref::<model::NetworkCreateAction>() {
+            Self::from(action)
         } else if let Some(action) = value.downcast_ref::<model::VolumeCreateAction>() {
             Self::from(action)
         } else if let Some(action) = value.downcast_ref::<model::VolumesPruneAction>() {
@@ -329,6 +331,8 @@ impl ActionDialog {
                 view::ContainerDetailsPage::from(container).upcast()
             } else if let Some(image) = artifact.downcast_ref::<model::Image>() {
                 view::ImageDetailsPage::from(image).upcast()
+            } else if let Some(network) = artifact.downcast_ref::<model::Network>() {
+                view::NetworkDetailsPage::from(network).upcast()
             } else if let Some(volume) = artifact.downcast_ref::<model::Volume>() {
                 view::VolumeDetailsPage::from(volume).upcast()
             } else {
@@ -419,6 +423,8 @@ impl ActionDialog {
             }
         } else if let Some(action) = action.downcast_ref::<model::ImagesPruneAction>() {
             view::ImagesPruneOptsDialog::new(&client, Some(action.opts())).upcast()
+        } else if let Some(action) = action.downcast_ref::<model::NetworkCreateAction>() {
+            view::NetworkCreateOptsDialog::new(&client, Some(action.opts())).upcast()
         } else if let Some(action) = action.downcast_ref::<model::VolumeCreateAction>() {
             view::VolumeCreateOptsDialog::new(&client, Some(action.opts())).upcast()
         } else if let Some(action) = action.downcast_ref::<model::VolumesPruneAction>() {

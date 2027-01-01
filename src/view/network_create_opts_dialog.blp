@@ -1,0 +1,114 @@
+using Gtk 4.0;
+using Adw 1;
+
+SizeGroup {
+  mode: horizontal;
+
+  widgets [
+    cancel_button,
+    create_button,
+  ]
+}
+
+template $PdsNetworkCreateOptsDialog: Adw.Dialog {
+  content-height: 640;
+  content-width: 480;
+  default-widget: create_button;
+  focus-widget: name_entry_row;
+  title: _("Create Network");
+  width-request: 360;
+
+  Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
+      show-end-title-buttons: false;
+      show-start-title-buttons: false;
+
+      [start]
+      Button cancel_button {
+        action-name: "win.close";
+        label: _("_Cancel");
+        use-underline: true;
+      }
+
+      [end]
+      Button create_button {
+        styles [
+          "suggested-action",
+        ]
+
+        action-name: "network-create-opts-dialog.create-network";
+        label: _("_Create");
+        use-underline: true;
+      }
+    }
+
+    Adw.PreferencesPage {
+      Adw.PreferencesGroup {
+        $PdsRandomNameEntryRow name_entry_row {
+          notify::text => $on_name_entry_row_notify_text() swapped;
+          activates-default: "True";
+          title: _("Name");
+        }
+      }
+
+      Adw.PreferencesGroup {
+        Adw.ComboRow driver_combo_row {
+          title: _("Driver");
+
+          model: StringList {
+            strings [
+              "bridge",
+              "macvlan",
+              "ipvlan",
+            ]
+          };
+        }
+
+        Adw.EntryRow network_interface_entry_row {
+          activates-default: true;
+          title: bind $interface_title(driver_combo_row.selected) as <string>;
+        }
+      }
+
+      Adw.PreferencesGroup {
+        title: _("Addresses");
+        description: _("Addresses are assigned automatically if no subnet is specified");
+
+        Adw.EntryRow subnet_entry_row {
+          activates-default: true;
+          title: _("Subnet (e.g. 10.10.0.0/24)");
+        }
+
+        Adw.EntryRow gateway_entry_row {
+          activates-default: true;
+          sensitive: bind $is_not_empty(subnet_entry_row.text) as <bool>;
+          title: _("Gateway");
+        }
+
+        Adw.SwitchRow ipv6_switch_row {
+          title: _("IPv6");
+          subtitle: _("Assign IPv6 addresses to containers");
+        }
+      }
+
+      Adw.PreferencesGroup {
+        Adw.SwitchRow internal_switch_row {
+          title: _("Internal");
+          subtitle: _("Restrict external access to the network");
+        }
+
+        Adw.SwitchRow dns_switch_row {
+          sensitive: bind $is_bridge(driver_combo_row.selected) as <bool>;
+          title: _("DNS");
+          subtitle: _("Let containers resolve each other by name (bridge driver only)");
+          visible: bind template
+            .client as <$PdsClient>
+            .engine as <$PdsEngine>
+            .capabilities as <$PdsEngineCapabilities>
+            .network_dns;
+        }
+      }
+    }
+  }
+}

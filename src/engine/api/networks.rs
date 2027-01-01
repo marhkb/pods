@@ -18,6 +18,24 @@ impl Networks {
 }
 
 impl Networks {
+    pub(crate) async fn create(
+        &self,
+        opts: engine::opts::NetworkCreateOpts,
+    ) -> anyhow::Result<String> {
+        match self {
+            Self::Docker(docker) => docker
+                .create_network(opts.into())
+                .await
+                .map_err(anyhow::Error::from)
+                .map(|response| response.id),
+            Self::Podman(networks) => networks
+                .create(&opts.into())
+                .await
+                .map_err(anyhow::Error::from)
+                .map(|network| network.id.unwrap()),
+        }
+    }
+
     pub(crate) async fn list(&self) -> anyhow::Result<Vec<engine::dto::Network>> {
         match self {
             Self::Docker(docker) => docker

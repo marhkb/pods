@@ -37,6 +37,7 @@ mod info;
 mod key_val;
 mod mount;
 mod network;
+mod network_create_action;
 mod network_list;
 mod opts;
 mod pod;
@@ -126,6 +127,7 @@ export_gobjects![
     pub(crate) use self::mount::Mount;
     pub(crate) use self::network::BoxedNetworkSubnets;
     pub(crate) use self::network::Network;
+    pub(crate) use self::network_create_action::NetworkCreateAction;
     pub(crate) use self::network_list::NetworkList;
     pub(crate) use self::opts::BoxedContainerCommitOpts;
     pub(crate) use self::opts::BoxedContainerCreateOpts;
@@ -135,6 +137,7 @@ export_gobjects![
     pub(crate) use self::opts::BoxedImagePullOpts;
     pub(crate) use self::opts::BoxedImagePushOpts;
     pub(crate) use self::opts::BoxedImagesPruneOpts;
+    pub(crate) use self::opts::BoxedNetworkCreateOpts;
     pub(crate) use self::opts::BoxedPodCreateOpts;
     pub(crate) use self::opts::BoxedVolumeCreateOpts;
     pub(crate) use self::opts::BoxedVolumesPruneOpts;

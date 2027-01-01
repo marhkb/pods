@@ -60,6 +60,8 @@ mod key_val_row;
 mod mount_row;
 mod network;
 mod network_card;
+mod network_create_action_view;
+mod network_create_opts_dialog;
 mod network_details_page;
 mod network_row;
 mod networks_grid_view;
@@ -166,6 +168,8 @@ export_gobjects![
     pub(crate) use self::key_val_row::KeyValRow;
     pub(crate) use self::mount_row::MountRow;
     pub(crate) use self::network_card::NetworkCard;
+    pub(crate) use self::network_create_action_view::NetworkCreateActionView;
+    pub(crate) use self::network_create_opts_dialog::NetworkCreateOptsDialog;
     pub(crate) use self::network_details_page::NetworkDetailsPage;
     pub(crate) use self::network_row::NetworkRow;
     pub(crate) use self::networks_grid_view::NetworksGridView;

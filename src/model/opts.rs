@@ -17,3 +17,5 @@ monad_boxed_type!(pub(crate) BoxedImagePushOpts(engine::opts::ImagePushOpts) imp
 
 monad_boxed_type!(pub(crate) BoxedVolumesPruneOpts(engine::opts::VolumesPruneOpts) impls Default);
 monad_boxed_type!(pub(crate) BoxedVolumeCreateOpts(engine::opts::VolumeCreateOpts) impls Default);
+
+monad_boxed_type!(pub(crate) BoxedNetworkCreateOpts(engine::opts::NetworkCreateOpts) impls Default);

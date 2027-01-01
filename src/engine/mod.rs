@@ -23,6 +23,7 @@ pub(crate) struct Capabilities {
     pub(crate) manual_health_check: bool,
     /// list of image formats if there exist more than a standard format
     pub(crate) image_formats: Option<Vec<&'static str>>,
+    pub(crate) network_dns: bool,
     pub(crate) pods: bool,
     pub(crate) prune_external_images: bool,
     pub(crate) push_image_tls_verify: bool,
@@ -61,6 +62,7 @@ impl Engine {
                 kube_generation: false,
                 manual_health_check: false,
                 image_formats: None,
+                network_dns: false,
                 pods: false,
                 prune_external_images: false,
                 push_image_tls_verify: false,
@@ -71,6 +73,7 @@ impl Engine {
                 kube_generation: true,
                 manual_health_check: true,
                 image_formats: Some(vec!["oci", "docker"]),
+                network_dns: true,
                 pods: true,
                 prune_external_images: true,
                 push_image_tls_verify: true,

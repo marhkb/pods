@@ -26,6 +26,8 @@ mod imp {
         _manual_health_check: PhantomData<bool>,
         #[property(get = Self::image_formats, nullable)]
         image_formats: OnceCell<Option<gtk::StringList>>,
+        #[property(get = Self::network_dns)]
+        _network_dns: PhantomData<bool>,
         #[property(get = Self::pods)]
         _pods: PhantomData<bool>,
         #[property(get = Self::prune_external_images)]
@@ -77,6 +79,10 @@ mod imp {
                         .map(gtk::StringList::new)
                 })
                 .to_owned()
+        }
+
+        pub(super) fn network_dns(&self) -> bool {
+            self.obj().inner().network_dns
         }
 
         pub(super) fn pods(&self) -> bool {

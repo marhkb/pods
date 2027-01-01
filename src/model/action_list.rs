@@ -220,6 +220,13 @@ impl ActionList {
         self.insert_action(model::ContainerCreateAction::new(self, opts, run, |_| {}))
     }
 
+    pub(crate) fn create_network(
+        &self,
+        opts: engine::opts::NetworkCreateOpts,
+    ) -> model::NetworkCreateAction {
+        self.insert_action(model::NetworkCreateAction::new(self, opts))
+    }
+
     pub(crate) fn create_pod(&self, opts: engine::opts::PodCreateOpts) -> model::PodCreateAction {
         self.insert_action(model::PodCreateAction::new(self, opts))
     }

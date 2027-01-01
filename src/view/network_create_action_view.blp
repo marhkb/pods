@@ -1,0 +1,15 @@
+using Gtk 4.0;
+
+template $PdsNetworkCreateActionView: Widget {
+  layout-manager: BinLayout {};
+
+  Image {
+    styles [
+      "dimmed",
+    ]
+
+    icon-name: "network-wired-symbolic";
+    pixel-size: 96;
+    accessible-role: presentation;
+  }
+}
