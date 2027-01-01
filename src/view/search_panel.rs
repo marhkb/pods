@@ -27,6 +27,7 @@ mod imp {
         pub(super) pods_model: RefCell<Option<gio::ListModel>>,
         pub(super) images_model: RefCell<Option<gio::ListModel>>,
         pub(super) volumes_model: RefCell<Option<gio::ListModel>>,
+        pub(super) networks_model: RefCell<Option<gio::ListModel>>,
         #[property(get, set = Self::set_client, explicit_notify, nullable)]
         pub(super) client: glib::WeakRef<model::Client>,
         #[template_child]
@@ -49,6 +50,10 @@ mod imp {
         pub(super) volumes_group: TemplateChild<adw::PreferencesGroup>,
         #[template_child]
         pub(super) volumes_list_box: TemplateChild<gtk::ListBox>,
+        #[template_child]
+        pub(super) networks_group: TemplateChild<adw::PreferencesGroup>,
+        #[template_child]
+        pub(super) networks_list_box: TemplateChild<gtk::ListBox>,
     }
 
     #[glib::object_subclass]
@@ -109,6 +114,9 @@ mod imp {
                         image.id().contains(&term) || image.repo_tags().contains(&term)
                     } else if let Some(volume) = item.downcast_ref::<model::Volume>() {
                         volume.name().to_lowercase().contains(&term)
+                    } else if let Some(network) = item.downcast_ref::<model::Network>() {
+                        network.name().to_lowercase().contains(&term)
+                            || network.id().contains(&term)
                     } else {
                         unreachable!();
                     }
@@ -139,6 +147,9 @@ mod imp {
                 } else if let Some(volume1) = obj1.downcast_ref::<model::Volume>() {
                     let volume2 = obj2.downcast_ref::<model::Volume>().unwrap();
                     volume1.name().cmp(&volume2.name()).into()
+                } else if let Some(network1) = obj1.downcast_ref::<model::Network>() {
+                    let network2 = obj2.downcast_ref::<model::Network>().unwrap();
+                    network1.name().cmp(&network2.name()).into()
                 } else {
                     unreachable!();
                 }
@@ -215,6 +226,13 @@ mod imp {
                     self.volumes_list_box.get(),
                     |item| view::VolumeRow::from(item.downcast_ref().unwrap()).upcast(),
                     &self.volumes_model,
+                );
+
+                obj.setup_model(
+                    client.networks().upcast(),
+                    self.networks_list_box.get(),
+                    |item| view::NetworkRow::from(item.downcast_ref().unwrap()).upcast(),
+                    &self.networks_model,
                 );
 
                 client.containers().connect_container_name_changed(clone!(
@@ -315,11 +333,20 @@ impl SearchPanel {
                 .unwrap_or(false),
         );
 
+        imp.networks_group.set_visible(
+            imp.networks_model
+                .borrow()
+                .as_ref()
+                .map(|model| model.n_items() > 0)
+                .unwrap_or(false),
+        );
+
         imp.main_stack.set_visible_child_name(
             if imp.containers_group.is_visible()
                 || imp.pods_group.is_visible()
                 || imp.images_group.is_visible()
                 || imp.volumes_group.is_visible()
+                || imp.networks_group.is_visible()
             {
                 "results"
             } else if imp.search_entry.text().is_empty() {
