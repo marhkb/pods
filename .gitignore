@@ -1,6 +1,10 @@
 target/
 build/
 _build/
+_build-appimage/
+_build-appimage-tools/
+AppDir/
+*.AppImage
 builddir/
 build-aux/app
 **/.flatpak-builder/

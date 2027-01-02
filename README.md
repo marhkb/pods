@@ -67,6 +67,19 @@ You can also grab the latest CI build from [here](https://nightly.link/marhkb/po
 Then you need to unzip the archive's content and install the application with the command `flatpak install pods.flatpak`.
 Keep in mind that you have to manually repeat this procedure to update the application.
 
+### AppImage
+
+Releases also ship an AppImage, which runs without a Flatpak installation and without installing any dependencies (a glibc at least as new as the build system's is still required).
+Download it from the release page (or from the CI artifacts linked above), then run it:
+
+```shell
+chmod +x Pods-*-x86_64.AppImage
+./Pods-*-x86_64.AppImage
+```
+
+Unlike the Flatpak build, the AppImage runs unsandboxed, so it can access the Podman and Docker sockets directly.
+Keep in mind that you have to manually repeat this procedure to update the application.
+
 ## 🏗️ Developing
 
 ### Devcontainer
@@ -119,6 +132,18 @@ cd pods
 meson _build --prefix=/usr/local
 ninja -C _build install
 ```
+
+#### AppImage Build Instruction
+
+With the Meson prerequisites installed, an AppImage can be built with:
+
+```shell
+build-aux/build-appimage.sh
+```
+
+This builds Pods into a staging `AppDir`, bundles the required libraries with [linuxdeploy](https://github.com/linuxdeploy/linuxdeploy) and its GTK plugin, and writes `Pods-<version>-<arch>.AppImage` to the repository root.
+See the header of the script for additional prerequisites and environment variables.
+The CI `appimage` job builds the AppImage on Fedora 44 and uploads it as an artifact; the release workflow attaches it to the release draft.
 
 ## 🙌 Help translate Pods
 

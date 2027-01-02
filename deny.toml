@@ -2,6 +2,9 @@
 yanked = "deny"
 ignore = [
     "RUSTSEC-2024-0436",
+    # astral-tokio-tar is unmaintained but has no patched release; it is only
+    # used for in-memory tar creation when copying files out of a container.
+    "RUSTSEC-2026-0440",
 ]
 
 [bans]
