@@ -62,6 +62,13 @@ mod imp {
         fn set_property(&self, id: usize, value: &glib::Value, pspec: &glib::ParamSpec) {
             self.derived_set_property(id, value, pspec);
         }
+
+        fn constructed(&self) {
+            self.parent_constructed();
+
+            self.obj()
+                .connect_creating_new_connection_notify(|obj| obj.notify_connecting());
+        }
     }
 
     impl ListModelImpl for ConnectionManager {
@@ -212,11 +219,11 @@ impl ConnectionManager {
 
         let engine = create_engine(self.abort_registration(), connection.url().to_owned())
             .exec()
-            .await?;
+            .await;
 
         self.set_creating_new_connection(false);
 
-        match engine {
+        match engine? {
             Ok(engine) => {
                 let (position, _) = imp
                     .connections
