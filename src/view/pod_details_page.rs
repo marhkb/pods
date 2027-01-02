@@ -109,7 +109,7 @@ mod imp {
                 view::pod::resume(widget, widget.pod());
             });
             klass.install_action(ACTION_DELETE, None, |widget, _, _| {
-                view::pod::delete(widget, widget.pod());
+                view::pod::show_delete_confirmation_dialog(widget, widget.pod());
             });
 
             klass.install_action(ACTION_INSPECT_POD, None, |widget, _, _| {
