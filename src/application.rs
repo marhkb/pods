@@ -229,11 +229,11 @@ impl Application {
         dialog.present(Some(&self.main_window()));
     }
 
-    pub(crate) fn run(&self) {
+    pub(crate) fn run(&self) -> glib::ExitCode {
         log::info!("Pods ({})", config::APP_ID);
         log::info!("Version: {} ({})", config::VERSION, config::PROFILE);
         log::info!("Datadir: {}", config::PKGDATADIR);
 
-        ApplicationExtManual::run(self);
+        ApplicationExtManual::run(self)
     }
 }
