@@ -428,7 +428,6 @@ impl ContainerList {
     ) where
         F: FnOnce(anyhow::Error) + Clone + 'static,
     {
-        log::error!("{id}: {health_status}");
         self.upsert_container_with(
             id,
             |container| {
