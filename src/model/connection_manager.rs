@@ -15,7 +15,6 @@ use gtk::gdk;
 use gtk::gio;
 use gtk::glib;
 use indexmap::IndexMap;
-use tokio::io::AsyncWriteExt;
 
 use crate::engine;
 use crate::gettext::gettext_f;
@@ -61,6 +60,13 @@ mod imp {
 
         fn set_property(&self, id: usize, value: &glib::Value, pspec: &glib::ParamSpec) {
             self.derived_set_property(id, value, pspec);
+        }
+
+        fn constructed(&self) {
+            self.parent_constructed();
+
+            self.obj()
+                .connect_creating_new_connection_notify(|obj| obj.notify_connecting());
         }
     }
 
@@ -171,21 +177,16 @@ impl ConnectionManager {
 
         let buf = serde_json::to_vec_pretty(&value).unwrap();
 
-        rt::Promise::new(async move {
-            if !utils::config_dir().exists() {
-                tokio::fs::create_dir_all(&config_dir()).await?;
-            }
+        async move {
+            std::fs::create_dir_all(config_dir())?;
 
-            let mut file = tokio::fs::OpenOptions::new()
-                .write(true)
-                .create(true)
-                .truncate(true)
-                .open(path())
-                .await?;
-
-            file.write_all(&buf).await.map_err(anyhow::Error::from)
-        })
-        .exec()
+            // Replaces the file atomically, so that it is never left truncated.
+            gio::File::for_path(path())
+                .replace_contents_future(buf, None, false, gio::FileCreateFlags::NONE)
+                .await
+                .map(|_| ())
+                .map_err(|(_, e)| anyhow::Error::from(e))
+        }
         .await
         .inspect_err(|e| log::error!("Failed to sync connections to disk: {e}"))
     }
@@ -212,11 +213,11 @@ impl ConnectionManager {
 
         let engine = create_engine(self.abort_registration(), connection.url().to_owned())
             .exec()
-            .await?;
+            .await;
 
         self.set_creating_new_connection(false);
 
-        match engine {
+        match engine? {
             Ok(engine) => {
                 let (position, _) = imp
                     .connections

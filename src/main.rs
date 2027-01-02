@@ -29,7 +29,7 @@ use self::gettext::gettext;
 pub(crate) static APPLICATION_OPTS: OnceLock<ApplicationOptions> = OnceLock::new();
 pub(crate) static KEYRING: OnceLock<oo7::Keyring> = OnceLock::new();
 
-fn main() {
+fn main() -> glib::ExitCode {
     let app = setup_cli(Application::default());
 
     // Command line handling
@@ -41,10 +41,15 @@ fn main() {
             ControlFlow::Break(glib::ExitCode::new(0))
         } else {
             let (log_level_filter, log_level) = match dict.lookup::<String>("log-level").unwrap() {
-                Some(level) => (
-                    log::LevelFilter::from_str(&level).expect("Error on parsing log-level-filter"),
-                    log::Level::from_str(&level).expect("Error on parsing log-level"),
-                ),
+                Some(level) => match log::Level::from_str(&level) {
+                    Ok(level) => (level.to_level_filter(), level),
+                    Err(_) => {
+                        eprintln!(
+                            "Invalid log level “{level}”. Use one of: error, warn, info, debug, trace"
+                        );
+                        return ControlFlow::Break(glib::ExitCode::FAILURE);
+                    }
+                },
                 // Standard log levels if not specified by user
                 #[cfg(debug_assertions)]
                 None => (log::LevelFilter::Debug, log::Level::Debug),
@@ -145,7 +150,7 @@ fn main() {
     })
     .block_on();
 
-    app.run();
+    app.run()
 }
 
 /// Global options for the application

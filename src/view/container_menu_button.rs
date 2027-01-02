@@ -65,7 +65,7 @@ mod imp {
             });
 
             klass.install_action(ACTION_DELETE, None, |widget, _, _| {
-                view::container::remove(widget, widget.container());
+                view::container::safe_remove(widget, widget.container());
             });
         }
 
